@@ -1,0 +1,9 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798512397633,124,Iniciar sesión,200,OK,Usuarios concurrentes 1-1,text,true,,412,241,2,2,http://127.0.0.1:3000/api/login,123,0,9
+1798512398073,96,Iniciar sesión,200,OK,Usuarios concurrentes 1-2,text,true,,412,241,2,2,http://127.0.0.1:3000/api/login,96,0,1
+1798512398762,14,Consultar listado,200,OK,Usuarios concurrentes 1-1,text,true,,389,311,2,2,http://127.0.0.1:3000/api/incidencias,14,0,1
+1798512399173,15,Consultar listado,200,OK,Usuarios concurrentes 1-2,text,true,,389,311,2,2,http://127.0.0.1:3000/api/incidencias,15,0,4
+1798512399781,12,Consultar listado,200,OK,Usuarios concurrentes 1-1,text,true,,389,311,2,2,http://127.0.0.1:3000/api/incidencias,11,0,0
+1798512400194,11,Consultar listado,200,OK,Usuarios concurrentes 1-2,text,true,,389,311,2,2,http://127.0.0.1:3000/api/incidencias,11,0,0
+1798512400797,10,Consultar listado,200,OK,Usuarios concurrentes 1-1,text,true,,389,311,2,2,http://127.0.0.1:3000/api/incidencias,10,0,0
+1798512401215,10,Consultar listado,200,OK,Usuarios concurrentes 1-2,text,true,,389,311,1,1,http://127.0.0.1:3000/api/incidencias,10,0,0

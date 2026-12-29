@@ -1,0 +1,67 @@
+
+> test
+> vitest run tests/dominio --coverage --coverage.include=src/incidencia.ts --coverage.include=src/gestor.ts
+
+
+ RUN  v3.2.7 /home/claude/w
+      Coverage enabled with v8
+
+ ✓ tests/dominio.test.ts (17 tests) 14ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  16:33:00
+   Duration  737ms (transform 107ms, setup 0ms, collect 125ms, tests 14ms, environment 0ms, prepare 145ms)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |    95.83 |     100 |     100 |                   
+ gestor.ts     |     100 |      100 |     100 |     100 |                   
+ incidencia.ts |     100 |    93.93 |     100 |     100 | 56,74             
+---------------|---------|----------|---------|---------|-------------------
+
+> test:int
+> vitest run tests/api
+
+
+ RUN  v3.2.7 /home/claude/w
+
+stdout | tests/api.int.test.ts > CP-I01 registra y guarda hash
+{"metodo":"POST","ruta":"/api/registro","estado":201,"ms":113}
+
+stdout | tests/api.int.test.ts > CP-I02 inicia sesión
+{"metodo":"POST","ruta":"/api/login","estado":200,"ms":89}
+
+stdout | tests/api.int.test.ts > CP-I03 crea y consulta una incidencia persistida
+{"metodo":"POST","ruta":"/api/incidencias","estado":201,"ms":6}
+
+stdout | tests/api.int.test.ts > CP-I03 crea y consulta una incidencia persistida
+{"metodo":"GET","ruta":"/api/incidencias/1","estado":200,"ms":4}
+
+stdout | tests/api.int.test.ts > CP-I04 cambia estado y guarda historial
+{"metodo":"PUT","ruta":"/api/incidencias/1/estado","estado":200,"ms":5}
+
+stdout | tests/api.int.test.ts > CP-I04 cambia estado y guarda historial
+{"metodo":"GET","ruta":"/api/incidencias/1/historial","estado":200,"ms":3}
+
+stdout | tests/api.int.test.ts > CP-I05 usuario sin rol admin no elimina
+{"metodo":"DELETE","ruta":"/api/incidencias/1","estado":403,"ms":3}
+
+stdout | tests/api.int.test.ts > CP-S01 /health responde
+{"metodo":"GET","ruta":"/health","estado":200,"ms":2}
+
+stdout | tests/api.int.test.ts > CP-S02 cerrar sesión invalida el token
+{"metodo":"POST","ruta":"/api/logout","estado":204,"ms":4}
+
+stdout | tests/api.int.test.ts > CP-S02 cerrar sesión invalida el token
+{"metodo":"GET","ruta":"/incidencias","estado":401,"ms":2}
+
+ ✓ tests/api.int.test.ts (7 tests) 340ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:33:02
+   Duration  961ms (transform 127ms, setup 0ms, collect 325ms, tests 340ms, environment 0ms, prepare 119ms)
+

@@ -1,0 +1,23 @@
+
+> test
+> vitest run --coverage
+
+
+ RUN  v3.2.7 /home/claude/w
+      Coverage enabled with v8
+
+ ✓ tests/dominio.test.ts (17 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  16:24:42
+   Duration  669ms (transform 108ms, setup 0ms, collect 132ms, tests 13ms, environment 0ms, prepare 149ms)
+
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------|---------|----------|---------|---------|-------------------
+All files      |     100 |    95.74 |     100 |     100 |                   
+ gestor.ts     |     100 |      100 |     100 |     100 |                   
+ incidencia.ts |     100 |    93.75 |     100 |     100 | 55,73             
+---------------|---------|----------|---------|---------|-------------------

@@ -1,0 +1,50 @@
+{
+  "Consultar listado" : {
+    "transaction" : "Consultar listado",
+    "sampleCount" : 3480,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 12.867528735632188,
+    "medianResTime" : 11.0,
+    "minResTime" : 1.0,
+    "maxResTime" : 69.0,
+    "pct1ResTime" : 21.0,
+    "pct2ResTime" : 25.0,
+    "pct3ResTime" : 40.0,
+    "throughput" : 19.709120565447872,
+    "receivedKBytesPerSec" : 7.487156152303927,
+    "sentKBytesPerSec" : 5.985875484232703
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 3500,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 17.884285714285664,
+    "medianResTime" : 11.0,
+    "minResTime" : 1.0,
+    "maxResTime" : 1396.0,
+    "pct1ResTime" : 21.0,
+    "pct2ResTime" : 25.0,
+    "pct3ResTime" : 54.98999999999978,
+    "throughput" : 19.60718407224407,
+    "receivedKBytesPerSec" : 7.450948777632124,
+    "sentKBytesPerSec" : 5.947257200038094
+  },
+  "Iniciar sesión" : {
+    "transaction" : "Iniciar sesión",
+    "sampleCount" : 20,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 890.8000000000001,
+    "medianResTime" : 861.0,
+    "minResTime" : 668.0,
+    "maxResTime" : 1396.0,
+    "pct1ResTime" : 1002.3000000000002,
+    "pct2ResTime" : 1376.6499999999996,
+    "pct3ResTime" : 1396.0,
+    "throughput" : 12.658227848101266,
+    "receivedKBytesPerSec" : 5.092958860759493,
+    "sentKBytesPerSec" : 2.9791337025316453
+  }
+}

@@ -8,17 +8,14 @@ en curso para que las tareas sin evidencia no se marquen como terminadas. Esta e
 la organización sugerida para consolidar el proyecto; no constituye prueba de que
 se hayan celebrado reuniones o seguido un tablero histórico.
 
-## Roles de referencia
+## Roles del equipo
 
-La siguiente asignación aparece en el README del proyecto y debe confirmarse por
-el equipo antes de la defensa:
-
-| Integrante | Responsabilidad de referencia |
-|---|---|
-| Emily | Frontend y usabilidad |
-| Alejandro | API y autenticación |
-| Danny | Docker, automatización y pruebas JMeter |
-| Mate | QA, pruebas y documentación |
+| Integrante | Rol | Responsabilidades principales |
+|---|---|---|
+| Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, usabilidad y capturas |
+| Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST, dominio OO, PostgreSQL, bcrypt/JWT revocable y RBAC |
+| Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose, scripts Bash, CI/CD GitHub Actions y pruebas JMeter |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan V&V, matriz de 38 casos, pruebas automatizadas, defectos e informe técnico |
 
 ## Backlog
 

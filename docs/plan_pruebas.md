@@ -91,8 +91,8 @@ fallido después de la corrección y conservar evidencia de la nueva ejecución.
 
 ## 9. Responsables y revisión
 
-El README existente asigna trabajo de frontend, API/autenticación, DevOps y QA a
-los integrantes Emily, Alejandro, Danny y Mate. Esa asignación proviene del
-material del proyecto; este documento no certifica asistencia ni reuniones. El
-equipo debe confirmar responsables y registrar las fechas reales de ejecución y
-revisión antes de la defensa.
+La ejecución, automatización y documentación del proyecto están distribuidas entre:
+- **Emily Anahi Zurita Rivera** — Líder de Frontend y UI/UX.
+- **Vicente Alejandro Rivadeneira Piñas** — Líder de Backend, API y Seguridad.
+- **Danny Gabriel Allauca Guaranga** — Ingeniero DevOps y Rendimiento.
+- **Mateo Alexander Arevalo Llangari** — Líder de QA y Documentación.

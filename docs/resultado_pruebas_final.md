@@ -52,5 +52,4 @@ El escenario obligatorio de carga cumple en este equipo el criterio RNF02 (p95 =
 ## Pendiente externo
 
 - Subir los commits locales a GitHub y verificar la ejecución remota exitosa del workflow `.github/workflows/ci.yml` con sus 5 jobs (`Calidad, CRLF y Build`, `Pruebas unitarias e integración`, `Auditoría de dependencias`, `Docker, Compose y Smoke Test` y `Empaquetado CD y manifiesto`).
-- Confirmar los nombres completos y roles del equipo en `README.md`, `docs/organizacion_agil.md` y portada del informe.
 - Registrar los Issues correspondientes en la pestaña **Issues** de GitHub.

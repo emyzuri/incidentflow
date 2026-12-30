@@ -7,16 +7,14 @@
 **Fecha de consolidación:** 30 de diciembre de 2026  
 **Versión entregable PDF:** [`docs/informe_tecnico.pdf`](./informe_tecnico.pdf) (19 páginas formateadas con diagramas SVG, tablas completas y 7 capturas reales de la aplicación)
 
-> **Nota sobre integrantes:** Los nombres completos y roles definitivos deben confirmarse antes de la entrega final en el `README.md`, `docs/organizacion_agil.md` y la portada del PDF.
+## Equipo y roles
 
-## Equipo de referencia
-
-| Integrante | Rol / responsabilidad de referencia |
-|---|---|
-| Emily | Frontend y usabilidad |
-| Alejandro | API y autenticación |
-| Danny | Docker, automatización y pruebas JMeter |
-| Mate | QA, pruebas y documentación |
+| Integrante | Rol | Responsabilidades principales |
+|---|---|---|
+| Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, usabilidad y evidencias visuales |
+| Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST Node.js/Express, modelo OO, PostgreSQL, autenticación JWT revocable y RBAC |
+| Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose (`dev`/`test`/`prod`), scripts Bash, CI/CD GitHub Actions y pruebas JMeter |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan V&V, matriz de 38 casos, Vitest/Supertest, registro de defectos e informe técnico |
 
 ## Resumen ejecutivo
 
@@ -215,11 +213,10 @@ Consultar la tabla completa en [`registro_defectos.md`](./registro_defectos.md):
 IncidentFlow cumple los requerimientos funcionales y no funcionales evaluables en un entorno académico reproducible, con evidencia automatizada, capturas actualizadas del módulo de usuarios, pipeline CI/CD completo y pruebas de rendimiento satisfactorias.
 
 Para el cierre formal en GitHub se recomienda:
-1. Confirmar nombres completos y roles del equipo en `README.md`, `docs/organizacion_agil.md` y portada del PDF.
-2. Subir los commits locales a `origin/main` y comprobar que los 5 jobs de GitHub Actions terminen en verde; registrar la URL del run.
-3. Crear los Issues trazables en GitHub utilizando las plantillas añadidas en `.github/ISSUE_TEMPLATE/`.
-4. Rotar cualquier credencial real que hubiera estado en el commit inicial `705c22b` y revisar periódicamente `npm audit`.
-5. Conservar `docs/informe_tecnico.pdf` como versión imprimible final (19 páginas verificadas).
+1. Subir los commits locales a `origin/main` y comprobar que los 5 jobs de GitHub Actions terminen en verde; registrar la URL del run.
+2. Crear los Issues trazables en GitHub utilizando las plantillas añadidas en `.github/ISSUE_TEMPLATE/`.
+3. Rotar cualquier credencial real que hubiera estado en el commit inicial `705c22b` y revisar periódicamente `npm audit`.
+4. Conservar `docs/informe_tecnico.pdf` como versión imprimible final (19 páginas verificadas).
 
 ## 17. Referencias
 

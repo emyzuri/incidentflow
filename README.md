@@ -8,15 +8,12 @@ y workflow de CI/CD.
 
 ## Equipo y roles
 
-Asignación de referencia tomada de la organización del proyecto; cada integrante
-debe confirmarla antes de la entrega final.
-
-| Integrante | Rol / responsabilidad |
-|---|---|
-| Emily | Frontend y usabilidad |
-| Alejandro | API y autenticación |
-| Danny | Docker, automatización y pruebas JMeter |
-| Mate | QA, pruebas y documentación |
+| Integrante | Rol | Responsabilidades principales |
+|---|---|---|
+| Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, accesibilidad, corrección de defectos visuales (DF-002/DF-003) y evidencias visuales |
+| Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST Node.js/Express, modelo OO, persistencia PostgreSQL, autenticación JWT revocable, bcrypt y RBAC |
+| Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose (`dev`/`test`/`prod`), scripts Bash, normalización LF, pipeline CI/CD en GitHub Actions y pruebas Apache JMeter |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan de pruebas V&V, matriz de 38 casos, suite Vitest/Supertest, registro de defectos, organización ágil e informe técnico |
 
 ## Requisitos
 

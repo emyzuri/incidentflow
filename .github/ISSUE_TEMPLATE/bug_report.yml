@@ -1,0 +1,57 @@
+name: Reporte de defecto
+description: Registrar un error funcional, de seguridad, UI o infraestructura en IncidentFlow.
+title: "[Bug]: "
+labels: ["bug", "qa"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa esta plantilla para documentar defectos trazables (referenciar el caso `CP-*` si aplica).
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo afectado
+      options:
+        - Frontend (Resumen / Incidencias / Usuarios / Perfil)
+        - Backend API / Autenticación
+        - Base de datos PostgreSQL
+        - Docker / Compose / Scripts
+        - GitHub Actions CI/CD
+        - Documentación
+    validations:
+      required: true
+  - type: dropdown
+    id: severidad
+    attributes:
+      label: Severidad
+      options:
+        - Crítica
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción y pasos para reproducir
+      placeholder: |
+        1. Iniciar sesión como...
+        2. Ir a...
+        3. Ejecutar...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado vs. obtenido
+      placeholder: |
+        - **Esperado:** ...
+        - **Obtenido:** ...
+    validations:
+      required: true
+  - type: input
+    id: evidencia
+    attributes:
+      label: Caso de prueba o evidencia (CP-*, log, captura)
+      placeholder: "Ej.: CP-I09, docs/capturas/..."

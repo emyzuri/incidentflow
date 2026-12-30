@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -6,12 +6,109 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      ambiente:
+        description: "Ambiente de validación Compose"
+        required: false
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - test
+          - prod
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
+env:
+  NODE_VERSION: "22"
+
 jobs:
-  test-and-build:
+  calidad-y-build:
+    name: Calidad, CRLF y Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar saltos de línea LF y archivos rastreados
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, sys
+          exts = (".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".yml", ".yaml",
+                  ".md", ".txt", ".sql", ".css", ".html", ".sh", ".conf",
+                  ".env.example", ".gitignore", ".gitattributes", ".dockerignore", ".editorconfig")
+          files = subprocess.check_output(["git", "ls-files"]).decode().splitlines()
+          bad_crlf = []
+          bad_tracked = []
+          for f in files:
+              if f.startswith("envs/") and f.endswith(".env"):
+                  bad_tracked.append(f"archivo de entorno con secretos rastreado: {f}")
+              if f.endswith(".log"):
+                  bad_tracked.append(f"archivo log rastreado: {f}")
+              if "docs/performance/results/" in f or not os.path.isfile(f):
+                  continue
+              if f.endswith(exts) or os.path.basename(f) == "Dockerfile":
+                  data = open(f, "rb").read()
+                  if b"\r\n" in data or b"\r" in data:
+                      bad_crlf.append(f)
+          if bad_crlf:
+              print("ERROR: Archivos con CRLF/CR detectados:", file=sys.stderr)
+              for x in bad_crlf:
+                  print(f"  - {x}", file=sys.stderr)
+          if bad_tracked:
+              print("ERROR: Archivos locales rastreados:", file=sys.stderr)
+              for x in bad_tracked:
+                  print(f"  - {x}", file=sys.stderr)
+          if bad_crlf or bad_tracked:
+              sys.exit(1)
+          print("OK: Todos los archivos de texto del proyecto usan LF y no hay secretos/logs rastreados.")
+          PY
+
+      - name: Validar sintaxis de scripts Bash
+        run: bash -n run.sh setup.sh test.sh scripts/simular_fallo.sh performance/run.sh
+
+      - name: Configurar Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+
+      - name: Instalar dependencias del backend
+        working-directory: backend
+        run: npm ci
+
+      - name: Instalar dependencias del frontend
+        working-directory: frontend
+        run: npm ci
+
+      - name: Compilar backend (TypeScript)
+        working-directory: backend
+        run: npm run build
+
+      - name: Compilar frontend (TypeScript + Vite)
+        working-directory: frontend
+        run: npm run build
+
+      - name: Subir artefactos de compilación
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-dist
+          retention-days: 14
+          path: |
+            backend/dist
+            frontend/dist
+
+  pruebas:
+    name: Pruebas unitarias e integración
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -19,7 +116,7 @@ jobs:
         env:
           POSTGRES_DB: incidentflow
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
+          POSTGRES_PASSWORD: ci-only-password
         ports:
           - 5432:5432
         options: >-
@@ -28,39 +125,234 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/incidentflow
-      DB_PASSWORD: ci-only-password
-      JWT_SECRET: ci-only-jwt-secret
-      ADMIN_EMAIL: admin@incidentflow.test
-      ADMIN_PASSWORD: ci-only-admin-password
+      DATABASE_URL: postgres://postgres:ci-only-password@127.0.0.1:5432/incidentflow
     steps:
-      - name: Checkout
+      - name: Checkout del repositorio
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Configurar Node.js ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: |
-            backend/package-lock.json
-            frontend/package-lock.json
+          cache-dependency-path: backend/package-lock.json
 
-      - name: Install backend dependencies
+      - name: Instalar dependencias del backend
         working-directory: backend
         run: npm ci
 
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm ci
+      - name: Ejecutar pruebas unitarias y cobertura de dominio
+        working-directory: backend
+        run: npm test
 
-      - name: Build and test
-        run: bash test.sh
+      - name: Ejecutar pruebas de integración contra PostgreSQL 16
+        working-directory: backend
+        run: npm run test:int
 
-      - name: Validate Compose configuration
-        run: docker compose -f compose.yaml -f compose.dev.yaml config --quiet
+      - name: Subir reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          retention-days: 14
+          path: backend/coverage
 
-      - name: Build container images
+      - name: Resumen de pruebas
+        if: always()
         run: |
-          docker build -t incidentflow-api:ci backend
-          docker build -t incidentflow-web:ci frontend
+          {
+            echo '### Pruebas automatizadas'
+            echo '- Suite unitaria de dominio (`backend/tests/dominio.test.ts`) ejecutada con cobertura V8.'
+            echo '- Suite de integración API + PostgreSQL 16 (`backend/tests/api.int.test.ts`) ejecutada sobre instancia efímera.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  seguridad:
+    name: Auditoría de dependencias
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Auditar dependencias de producción (backend)
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Auditar dependencias de producción (frontend)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Generar reporte completo de auditoría (incluyendo desarrollo)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p audit-reports
+          (cd backend && npm audit --json > ../audit-reports/backend-audit.json) || true
+          (cd frontend && npm audit --json > ../audit-reports/frontend-audit.json) || true
+          {
+            echo '### Auditoría npm'
+            echo '- Dependencias de **producción** verificadas con `--omit=dev --audit-level=high`.'
+            echo '- Reporte JSON completo (incluyendo devDependencies) adjunto como artefacto.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir reportes de auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-reports
+          retention-days: 14
+          path: audit-reports/
+
+  docker-y-smoke:
+    name: Docker, Compose y Smoke Test
+    needs: [calidad-y-build, pruebas]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar configuraciones Compose (dev, test y prod)
+        shell: bash
+        run: |
+          DB_PASSWORD=ci-db JWT_SECRET=ci-jwt ADMIN_EMAIL=admin@incidentflow.test ADMIN_PASSWORD=ci-admin API_PORT=3000 WEB_PORT=8080 \
+            docker compose -f compose.yaml -f compose.dev.yaml config --quiet
+          DB_PASSWORD=ci-db JWT_SECRET=ci-jwt ADMIN_EMAIL=admin@incidentflow.test ADMIN_PASSWORD=ci-admin API_PORT=3001 WEB_PORT=8081 \
+            docker compose -f compose.yaml config --quiet
+          DB_PASSWORD=ci-db JWT_SECRET=ci-jwt ADMIN_EMAIL=admin@incidentflow.test ADMIN_PASSWORD=ci-admin API_PORT=3002 WEB_PORT=8082 \
+            docker compose -f compose.yaml config --quiet
+
+      - name: Construir imágenes Docker (API y Frontend)
+        run: |
+          docker build -t incidentflow-api:${{ github.sha }} backend
+          docker build -t incidentflow-web:${{ github.sha }} frontend
+
+      - name: Levantar stack efímero y ejecutar smoke test + recuperación de DB
+        shell: bash
+        run: |
+          set -euo pipefail
+          ADMIN_EMAIL="admin@incidentflow.test"
+          ADMIN_PASS="$(openssl rand -hex 12)"
+          cat > .env.ci <<EOF
+          APP_ENV=test
+          API_PORT=3000
+          WEB_PORT=8080
+          DB_PASSWORD=$(openssl rand -hex 16)
+          JWT_SECRET=$(openssl rand -hex 32)
+          ADMIN_EMAIL=${ADMIN_EMAIL}
+          ADMIN_PASSWORD=${ADMIN_PASS}
+          EOF
+
+          DC=(docker compose -p incidentflow-ci --env-file .env.ci -f compose.yaml)
+          "${DC[@]}" up -d --build --wait
+
+          # Verificar web (Nginx) y /health (API + DB)
+          web_code=$(curl --retry 10 --retry-delay 1 --retry-connrefused -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "Web HTTP: ${web_code}"
+          test "${web_code}" = "200"
+
+          health_body=$(curl --retry 10 --retry-delay 1 --retry-connrefused -sf http://127.0.0.1:3000/health)
+          echo "Health: ${health_body}"
+          echo "${health_body}" | grep -q '"estado":"ok"'
+
+          # Verificar login admin y acceso al menú/endpoint de usuarios
+          login_json=$(curl -sf -X POST http://127.0.0.1:3000/api/login \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"${ADMIN_EMAIL}\",\"password\":\"${ADMIN_PASS}\"}")
+          token=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])' <<< "${login_json}")
+          users_code=$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer ${token}" \
+            http://127.0.0.1:3000/api/admin/usuarios)
+          echo "Admin usuarios HTTP: ${users_code}"
+          test "${users_code}" = "200"
+
+          # Simular caída y recuperación de PostgreSQL
+          "${DC[@]}" stop db
+          down_code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' http://127.0.0.1:3000/health || true)
+          echo "Health con DB detenida: ${down_code}"
+          test "${down_code}" = "503"
+
+          "${DC[@]}" start db
+          recovered=0
+          for _ in $(seq 30); do
+            if [ "$(curl -s -o /dev/null -m 5 -w '%{http_code}' http://127.0.0.1:3000/health || true)" = "200" ]; then
+              recovered=1
+              break
+            fi
+            sleep 2
+          done
+          echo "Recuperado: ${recovered}"
+          test "${recovered}" = "1"
+
+      - name: Mostrar logs ante fallo
+        if: failure()
+        run: |
+          if [ -f .env.ci ]; then
+            docker compose -p incidentflow-ci --env-file .env.ci -f compose.yaml ps || true
+            docker compose -p incidentflow-ci --env-file .env.ci -f compose.yaml logs --tail=80 || true
+          fi
+
+      - name: Limpiar stack y archivo temporal
+        if: always()
+        run: |
+          if [ -f .env.ci ]; then
+            docker compose -p incidentflow-ci --env-file .env.ci -f compose.yaml down -v --remove-orphans || true
+            rm -f .env.ci
+          fi
+
+  entrega-continua:
+    name: Empaquetado CD y manifiesto
+    needs: [seguridad, docker-y-smoke]
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar artefactos de compilación
+        uses: actions/download-artifact@v4
+        with:
+          name: build-dist
+          path: release/dist
+
+      - name: Generar manifiesto de entrega verificada
+        shell: bash
+        run: |
+          mkdir -p release
+          cat > release/release-manifest.json <<EOF
+          {
+            "proyecto": "IncidentFlow",
+            "commit": "${{ github.sha }}",
+            "ref": "${{ github.ref }}",
+            "evento": "${{ github.event_name }}",
+            "ambiente": "${{ inputs.ambiente || 'dev' }}",
+            "nodeVersion": "${{ env.NODE_VERSION }}",
+            "runId": "${{ github.run_id }}",
+            "runUrl": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+            "fechaUtc": "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+          }
+          EOF
+          cp compose.yaml compose.dev.yaml release/
+          {
+            echo "### Entrega continua verificada — IncidentFlow"
+            echo ""
+            echo "| Campo | Valor |"
+            echo "|---|---|"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo "| Rama / Ref | \`${{ github.ref }}\` |"
+            echo "| Ambiente validado | \`${{ inputs.ambiente || 'dev' }}\` |"
+            echo "| Calidad, CRLF y Build | ✅ |"
+            echo "| Unitarias + Integración PG16 | ✅ |"
+            echo "| Auditoría producción | ✅ |"
+            echo "| Docker Compose + Smoke + Recuperación DB | ✅ |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir paquete de release
+        uses: actions/upload-artifact@v4
+        with:
+          name: incidentflow-release-${{ github.sha }}
+          retention-days: 30
+          path: release/

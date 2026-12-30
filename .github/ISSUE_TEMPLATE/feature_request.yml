@@ -1,0 +1,28 @@
+name: Tarea / Mejora
+description: Planificar una funcionalidad, mejora técnica o tarea del backlog Kanban.
+title: "[Tarea]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: backlog
+    attributes:
+      label: ID de backlog / requisito (RF/RNF)
+      placeholder: "Ej.: B07 / RF01"
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo y alcance
+      description: ¿Qué problema resuelve y qué archivos o módulos involucra?
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      placeholder: |
+        - [ ] Implementado sin errores de compilación
+        - [ ] Pruebas unitarias / integración actualizadas
+        - [ ] CI/CD en verde
+        - [ ] Documentación actualizada si aplica
+    validations:
+      required: true

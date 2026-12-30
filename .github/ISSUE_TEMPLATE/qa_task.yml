@@ -1,0 +1,25 @@
+name: Tarea QA / DevOps
+description: Seguimiento de pruebas, evidencia visual, auditoría de seguridad o CI/CD.
+title: "[QA/DevOps]: "
+labels: ["qa", "devops"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Pruebas funcionales / matriz CP
+        - Pruebas de rendimiento (JMeter)
+        - CI/CD GitHub Actions
+        - Docker y ambientes (dev/test/prod)
+        - Seguridad / npm audit
+        - Informe y capturas
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Actividad y evidencia esperada
+      placeholder: Describe la verificación y qué archivo, captura o enlace demuestra su cierre.
+    validations:
+      required: true

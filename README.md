@@ -1,8 +1,22 @@
 # IncidentFlow
 
+[![CI](https://github.com/emyzuri/incidentflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emyzuri/incidentflow/actions/workflows/ci.yml)
+
 Plataforma web de gestión de incidencias para TechSolutions. Incluye frontend
 React, API REST en Node/Express, PostgreSQL, Docker Compose, scripts de ambiente
 y workflow de CI/CD.
+
+## Equipo y roles
+
+Asignación de referencia tomada de la organización del proyecto; cada integrante
+debe confirmarla antes de la entrega final.
+
+| Integrante | Rol / responsabilidad |
+|---|---|
+| Emily | Frontend y usabilidad |
+| Alejandro | API y autenticación |
+| Danny | Docker, automatización y pruebas JMeter |
+| Mate | QA, pruebas y documentación |
 
 ## Requisitos
 
@@ -49,6 +63,11 @@ Cada uno tiene proyecto/volumen Compose propios. `dev` publica PostgreSQL para
 depuración; `test` y `prod` no lo publican. PROD es demostración local, no un
 despliegue público endurecido ni protegido con HTTPS.
 
+Los archivos `envs/*.env` son locales e ignorados por Git. En este repositorio
+se habían versionado archivos de ambiente en el commit inicial: rota todas las
+contraseñas y secretos que hayan tenido valores reales, aunque luego elimines
+los archivos del último commit, porque Git conserva el historial.
+
 ## Pruebas y builds
 
 ```bash
@@ -86,11 +105,17 @@ hardware, versión Docker, datos y porcentaje de error.
 
 ## DevOps / CI
 
-El pipeline está en `.github/workflows/ci.yml`. Ejecuta build y pruebas, valida
-Compose, levanta TEST, verifica health/web, simula detención y recuperación de DB,
-guarda reporte/logs como artifact y apaga el ambiente. El archivo configurado
-no prueba por sí mismo que se haya ejecutado en GitHub: adjuntar el enlace y los
-artifacts de un run real.
+El workflow [CI](.github/workflows/ci.yml) se ejecuta en `push` y `pull_request`
+a `main`, y manualmente desde GitHub Actions. Usa PostgreSQL 16 temporal para
+builds y pruebas unitarias/de integración, valida la configuración Compose y
+construye las imágenes Docker. Requiere que el commit esté subido para que GitHub
+lo ejecute; la existencia del YAML o del badge no demuestra un run exitoso.
+La simulación de caída/recuperación se realiza aparte en local con
+`scripts/simular_fallo.sh`.
+
+No se deben confundir los reportes de pruebas locales con la ejecución remota.
+Tras subir los cambios, revisar el run real y registrar su URL/resultado en el
+informe.
 
 Para evidencias locales:
 
@@ -120,6 +145,10 @@ bash scripts/simular_fallo.sh dev
 - [Registro de defectos y riesgos](docs/registro_defectos.md)
 - [Organización ágil y backlog](docs/organizacion_agil.md)
 - [Informe técnico](docs/informe_tecnico.md)
+
+Las capturas actuales están en [docs/capturas](docs/capturas). Falta una captura
+auténtica de la vista **Usuarios** con una sesión administradora; no sustituirla
+por datos o una imagen simulados.
 
 La evidencia de ejecución debe reflejar la versión y fecha correctas. Los casos de
 la matriz marcados pendientes, el rendimiento, el run remoto de CI, las actas

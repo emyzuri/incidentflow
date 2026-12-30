@@ -1,0 +1,9 @@
+envs/*.env
+!envs/*.env.example
+
+node_modules/
+**/dist/
+**/coverage/
+
+*.log
+.DS_Store

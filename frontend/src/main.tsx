@@ -115,7 +115,7 @@ function Panel({ salir }: { salir: () => void }) {
           <section className="bloque"><h2>Por prioridad ({ind.total} en total)</h2>
             {Object.entries(PRIOS).map(([k, t]) => <div className="medida" key={k}><span>{t}</span><i><b className={`prio-${k}`} style={{ width: `${(ind.porPrioridad[k] / (ind.total || 1)) * 100}%` }} /></i>{ind.porPrioridad[k]}</div>)}</section>
           <section className="bloque"><h2>Actividad reciente</h2>
-            {actividad.length ? <ul>{actividad.map(a => <li key={a.id}>{a.detalle}: <strong>{a.titulo}</strong><small>{a.usuario}, {new Date(a.fecha).toLocaleString('es')}</small></li>)}</ul> : <p>Sin actividad reciente.</p>}
+            {actividad.length ? <ul>{actividad.map(a => <li key={a.id}>{a.detalle.replace(/Responsable: (\d+)/, (_: string, id: string) => 'Responsable: ' + nombre(Number(id)))}: <strong>{a.titulo}</strong><small>{a.usuario}, {new Date(a.fecha).toLocaleString('es')}</small></li>)}</ul> : <p>Sin actividad reciente.</p>}
           </section>
           <h2>Incidencias recientes</h2></>}
         {vista === 'usuarios' && s.rol === 'admin' && <table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
@@ -141,10 +141,10 @@ function Panel({ salir }: { salir: () => void }) {
           {filtro('prioridad', 'Todas las prioridades', <Opciones de={PRIOS} />)}
           {filtro('responsableId', 'Todos los responsables', usuarios.filter(u => u.activo).map(u => <option key={u.id} value={u.id}>{u.nombre}</option>))}
         </div>}
-        {!lista ? <p className="vacio">Cargando incidencias…</p> : !filas.length ? <p className="vacio">No hay incidencias que mostrar. Crea una o cambia los filtros.</p> :
+        {vista !== 'usuarios' && (!lista ? <p className="vacio">Cargando incidencias…</p> : !filas.length ? <p className="vacio">No hay incidencias que mostrar. Crea una o cambia los filtros.</p> :
           <table><thead><tr><th>Incidencia</th><th>Estado</th><th>Prioridad</th><th>Responsable</th><th>Registro</th></tr></thead><tbody>
             {filas.map(i => <tr key={i.id}><td><button className="enlace" onClick={() => abrir(i.id)}>{i.titulo}</button></td><td><Marca tipo="estado" v={i.estado} /></td><td><Marca tipo="prio" v={i.prioridad} /></td><td>{nombre(i.responsableId)}</td><td>{new Date(i.fechaRegistro).toLocaleDateString('es')}</td></tr>)}
-          </tbody></table>}
+          </tbody></table>)}
         {vista === 'lista' && <div className="paginas"><button disabled={!actual} onClick={() => setPag(actual - 1)}>Anterior</button>Página {actual + 1} de {paginas}<button disabled={actual >= paginas - 1} onClick={() => setPag(actual + 1)}>Siguiente</button></div>}
       </main>
     </div>

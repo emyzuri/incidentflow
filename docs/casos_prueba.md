@@ -57,6 +57,8 @@ La ejecución formal debe usar [listado.jmx](../performance/listado.jmx) y
 | CP-P03 | RNF02 | 40 usuarios | 60 s | Comparar degradación con CP-P02 | Pasó: p95 22 ms; 37.99 req/s; 0 errores |
 | CP-P04 | RNF02 | 60 usuarios | 60 s | Identificar punto de degradación | Pasó con advertencia: p95 34 ms; 55.94 req/s; 0 errores; máximo 2290 ms |
 
-La ejecución fue `bash test.sh` el 28-12-2026: 17 unitarias y 17 de integración
-aprobadas. El test de carga/estrés se ejecutó localmente con JMeter 5.6.3; métricas
-completas y entorno se encuentran en [informe_tecnico.md](./informe_tecnico.md).
+La última ejecución local fue el **30-12-2026**: 17 pruebas unitarias (100 % cobertura
+de líneas en `incidencia.ts` y `gestor.ts`) y 17 de integración aprobadas contra
+PostgreSQL real. El test de carga/estrés se ejecutó localmente con JMeter 5.6.3;
+métricas completas y entorno se encuentran en [informe_tecnico.md](./informe_tecnico.md)
+y [informe_tecnico.pdf](./informe_tecnico.pdf).

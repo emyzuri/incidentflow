@@ -1,6 +1,6 @@
 # IncidentFlow
 
-[![CI](https://github.com/emyzuri/incidentflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emyzuri/incidentflow/actions/workflows/ci.yml)
+[![CI/CD](https://github.com/emyzuri/incidentflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/emyzuri/incidentflow/actions/workflows/ci.yml)
 
 Plataforma web de gestión de incidencias para TechSolutions. Incluye frontend
 React, API REST en Node/Express, PostgreSQL, Docker Compose, scripts de ambiente
@@ -103,19 +103,21 @@ activo y `envs/dev.env`. HTML/JTL se generan en `docs/performance/results/`.
 Antes de informar RNF02, comparar el p95 medido contra 2 segundos y documentar
 hardware, versión Docker, datos y porcentaje de error.
 
-## DevOps / CI
+## DevOps / CI-CD
 
-El workflow [CI](.github/workflows/ci.yml) se ejecuta en `push` y `pull_request`
-a `main`, y manualmente desde GitHub Actions. Usa PostgreSQL 16 temporal para
-builds y pruebas unitarias/de integración, valida la configuración Compose y
-construye las imágenes Docker. Requiere que el commit esté subido para que GitHub
-lo ejecute; la existencia del YAML o del badge no demuestra un run exitoso.
-La simulación de caída/recuperación se realiza aparte en local con
-`scripts/simular_fallo.sh`.
+El workflow [CI/CD](.github/workflows/ci.yml) se ejecuta en `push` y `pull_request`
+a `main`, y manualmente con `workflow_dispatch`. Consta de **5 jobs**:
 
-No se deben confundir los reportes de pruebas locales con la ejecución remota.
-Tras subir los cambios, revisar el run real y registrar su URL/resultado en el
-informe.
+1. **`calidad-y-build`:** verifica saltos de línea LF (sin CRLF), bloquea archivos `.env`/`*.log` rastreados, valida sintaxis Bash (`bash -n`), compila backend/frontend y sube `build-dist`.
+2. **`pruebas`:** levanta PostgreSQL 16 efímero, ejecuta las 17 pruebas unitarias con cobertura V8 y las 17 de integración, y sube `backend-coverage`.
+3. **`seguridad`:** ejecuta `npm audit --omit=dev --audit-level=high` en backend/frontend y publica `npm-audit-reports` (incluyendo `devDependencies`).
+4. **`docker-y-smoke`:** valida Compose (`dev`, `test`, `prod`), construye imágenes Docker, levanta un stack temporal, verifica HTTP 200 web, `/health`, login admin, `/api/admin/usuarios` y simula caída (503) / recuperación (200) de PostgreSQL.
+5. **`entrega-continua`:** en `push` a `main` o `workflow_dispatch`, genera `release-manifest.json`, resume el resultado en Actions y publica `incidentflow-release-<sha>`.
+
+El repositorio incluye además `.gitattributes` y `.editorconfig` (LF obligatorio),
+plantillas de Issues en `.github/ISSUE_TEMPLATE/` y plantilla de Pull Request en
+`.github/pull_request_template.md`. Tras subir los commits a `main`, revisar la
+ejecución remota en GitHub Actions y registrar su enlace en el informe.
 
 Para evidencias locales:
 
@@ -144,13 +146,15 @@ bash scripts/simular_fallo.sh dev
 - [Matriz de casos](docs/casos_prueba.md)
 - [Registro de defectos y riesgos](docs/registro_defectos.md)
 - [Organización ágil y backlog](docs/organizacion_agil.md)
-- [Informe técnico](docs/informe_tecnico.md)
+- [Informe técnico (Markdown)](docs/informe_tecnico.md)
+- [Informe técnico (PDF, 19 páginas)](docs/informe_tecnico.pdf)
+- [Resultado de validación local](docs/resultado_pruebas_final.md)
 
-Las capturas actuales están en [docs/capturas](docs/capturas). Falta una captura
-auténtica de la vista **Usuarios** con una sesión administradora; no sustituirla
-por datos o una imagen simulados.
+Las **7 capturas actualizadas** de la aplicación real (incluyendo **Resumen**,
+**Incidencias** en escritorio y móvil, **Detalle**, **Mi perfil**, **Acceso** y
+**Administración de usuarios** con el menú lateral **Usuarios**) están en
+[docs/capturas](docs/capturas).
 
-La evidencia de ejecución debe reflejar la versión y fecha correctas. Los casos de
-la matriz marcados pendientes, el rendimiento, el run remoto de CI, las actas
-reales y la revisión de `npm audit` requieren ejecución/evidencia del equipo; no
-se deben presentar como resultados realizados.
+La ejecución remota del pipeline actualizado de 5 jobs en GitHub Actions y la
+creación de Issues en la pestaña **Issues** de GitHub deben verificarse tras
+publicar los commits en `origin/main`.

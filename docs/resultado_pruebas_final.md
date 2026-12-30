@@ -1,43 +1,56 @@
 # Resultado de validación local
 
-**Fecha:** 28-12-2026  
-**Código:** versión con CRUD de usuarios, perfil y actividad reciente.
+**Fecha de última verificación:** 30-12-2026  
+**Versión:** build con menú/CRUD administrativo de usuarios, perfil, actividad reciente, correcciones visuales DF-002/DF-003, `.gitattributes` LF y workflow CI/CD completo.
 
-## Automatización
+## Automatización local (30-12-2026)
 
 | Comprobación | Resultado |
 |---|---|
-| `cd backend && npm run build` | Pasó |
-| `cd backend && npm test` | 17/17; cobertura de líneas de lógica de negocio 100 % |
-| `cd frontend && npm run build` | Pasó; Vite advirtió sobre directivas `use client` ignoradas de `lucide-react` |
-| `bash test.sh` | Pasó: 17 unitarias + 17 integración |
+| Verificación de saltos de línea LF en archivos de proyecto | Pasó (0 CRLF en código/scripts/docs) |
+| Validación de sintaxis Bash (`bash -n`) en 5 scripts | Pasó |
+| Validación YAML de `.github/workflows/ci.yml`, plantillas e `compose*.yaml` | Pasó |
+| `cd backend && npm run build` | Pasó (`tsc` sin errores) |
+| `cd backend && npm test` | Pasó: 17/17 pruebas unitarias (100 % líneas/sentencias/funciones, 95.83 % ramas en `incidencia.ts` y `gestor.ts`) |
+| `cd backend && npm run test:int` (PostgreSQL temporal local) | Pasó: 17/17 pruebas de integración API + DB |
+| `cd frontend && npm run build` | Pasó tras corregir DF-002 y DF-003 (advertencia informativa `use client` de `lucide-react`) |
+| Capturas reales en Chromium headless (2× Retina) | 7 capturas actualizadas en `docs/capturas/`, incluyendo **Administración de usuarios** |
+
+### Cobertura V8 de dominio (30-12-2026)
+
+| Archivo | % Stmts | % Branch | % Funcs | % Lines | Líneas con rama no cubierta |
+|---|---:|---:|---:|---:|---|
+| `gestor.ts` | 100 | 100 | 100 | 100 | — |
+| `incidencia.ts` | 100 | 93.93 | 100 | 100 | 56, 74 |
+| **Total dominio** | **100** | **95.83** | **100** | **100** | — |
+
+## Validación previa de contenedores (28-12-2026)
+
+| Comprobación | Resultado |
+|---|---|
 | `docker compose ... config --quiet` | Pasó |
-| Frontend DEV | HTTP 200 en `http://localhost:8080/` |
-| API `/health` | HTTP 200, `{"estado":"ok"}` |
-| Contenedores | DB y API saludables; web ejecutándose |
-| Ambiente TEST | Web HTTP 200 en 8081; API `/health` ok en 3001; servicios saludables |
-| Ambiente PROD/demo | Web HTTP 200 en 8082; API `/health` ok en 3002; servicios saludables |
-| Recuperación controlada DEV y TEST | Al detener DB: `/health` 503; tras iniciarla: `/health` 200 |
+| Frontend DEV (`http://localhost:8080/`) | HTTP 200 |
+| API `/health` (`http://localhost:3000/health`) | HTTP 200, `{"estado":"ok"}` |
+| Ambiente TEST (8081 / 3001) | Web HTTP 200; API `/health` ok; servicios saludables |
+| Ambiente PROD/demo (8082 / 3002) | Web HTTP 200; API `/health` ok; servicios saludables |
+| Recuperación controlada DEV y TEST | DB detenida: `/health` 503; DB iniciada: `/health` 200 |
 | JMeter smoke | 8 solicitudes, 0 errores |
 
-## Rendimiento
+## Rendimiento JMeter 5.6.3 (28-12-2026)
 
-| Escenario | VU / duración | Solicitudes totales | Errores | p95 listado | Throughput listado |
-|---|---|---:|---:|---:|---:|
-| Carga | 20 / 180 s | 3500 | 0 | 25 ms | 19.50 req/s |
-| Estrés | 20 / 60 s | 1155 | 0 | 18 ms | 19.38 req/s |
-| Estrés | 40 / 60 s | 2279 | 0 | 22 ms | 37.99 req/s |
-| Estrés | 60 / 60 s | 3354 | 0 | 34 ms | 55.94 req/s |
+| Escenario | VU / duración | Consultas válidas | Errores totales | p95 listado | Promedio listado | Throughput listado |
+|---|---|---:|---:|---:|---:|---:|
+| Carga | 20 / 180 s | 3480 | 0 / 3500 | 25 ms | 12.87 ms | 19.71 req/s |
+| Estrés | 20 / 60 s | 1135 | 0 / 1155 | 18 ms | 9.86 ms | 19.77 req/s |
+| Estrés | 40 / 60 s | 2239 | 0 / 2279 | 22 ms | 14.74 ms | 38.75 req/s |
+| Estrés | 60 / 60 s | 3294 | 0 / 3354 | 34 ms | 28.74 ms | 57.01 req/s |
 
-El escenario de carga cumple en este equipo el criterio p95 < 2000 ms. El escenario
-de 60 VU alcanzó 2290 ms de máximo aunque mantuvo p95 en 34 ms y no registró
-errores; se interpreta como degradación puntual de cola, no una falla sostenida.
-Consultar [el análisis y entorno](./informe_tecnico.md#10-resultados-de-pruebas)
-y los reportes HTML enlazados en esa sección.
+*(Nota: los valores exactos de throughput corresponden a `statistics.json` de los reportes HTML generados por Apache JMeter 5.6.3 en `docs/performance/results/`.)*
+
+El escenario obligatorio de carga cumple en este equipo el criterio RNF02 (p95 = 25 ms < 2000 ms, 0 errores). A 60 VU se registró un pico máximo puntual de 2290 ms manteniendo p95 en 34 ms y 0 errores.
 
 ## Pendiente externo
 
-No se declara completado el run remoto de GitHub Actions: hace falta publicar el
-código en su repositorio, ejecutar el workflow y conservar el URL/artifact. La
-auditoría de producción informó 0 vulnerabilidades; el detalle de las alertas de
-desarrollo requiere conectividad al registro npm.
+- Subir los commits locales a GitHub y verificar la ejecución remota exitosa del workflow `.github/workflows/ci.yml` con sus 5 jobs (`Calidad, CRLF y Build`, `Pruebas unitarias e integración`, `Auditoría de dependencias`, `Docker, Compose y Smoke Test` y `Empaquetado CD y manifiesto`).
+- Confirmar los nombres completos y roles del equipo en `README.md`, `docs/organizacion_agil.md` y portada del informe.
+- Registrar los Issues correspondientes en la pestaña **Issues** de GitHub.

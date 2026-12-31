@@ -11,7 +11,7 @@
 | Validación de sintaxis Bash (`bash -n`) en 5 scripts | Pasó |
 | Validación YAML de `.github/workflows/ci.yml`, plantillas e `compose*.yaml` | Pasó |
 | `cd backend && npm run build` | Pasó (`tsc` sin errores) |
-| `cd backend && npm test` | Pasó: 17/17 pruebas unitarias (100 % líneas/sentencias/funciones, 95.83 % ramas en `incidencia.ts` y `gestor.ts`) |
+| `cd backend && npm test` | Pasó: 17/17 pruebas unitarias (100 % líneas y funciones, 98,5 % sentencias, 95,34 % ramas en `incidencia.ts` y `gestor.ts`) |
 | `cd backend && npm run test:int` (PostgreSQL temporal local) | Pasó: 17/17 pruebas de integración API + DB |
 | `cd frontend && npm run build` | Pasó tras corregir DF-002 y DF-003 (advertencia informativa `use client` de `lucide-react`) |
 | Capturas reales en Chromium headless (2× Retina) | 7 capturas actualizadas en `docs/capturas/`, incluyendo **Administración de usuarios** |
@@ -21,8 +21,8 @@
 | Archivo | % Stmts | % Branch | % Funcs | % Lines | Líneas con rama no cubierta |
 |---|---:|---:|---:|---:|---|
 | `gestor.ts` | 100 | 100 | 100 | 100 | — |
-| `incidencia.ts` | 100 | 93.93 | 100 | 100 | 56, 74 |
-| **Total dominio** | **100** | **95.83** | **100** | **100** | — |
+| `incidencia.ts` | 97.72 | 93.54 | 100 | 100 | 56, 74 |
+| **Total dominio** | **98.5** | **95.34** | **100** | **100** | — |
 
 ## Validación previa de contenedores (28-12-2026)
 
@@ -62,6 +62,4 @@ El escenario obligatorio de carga cumple en este equipo el criterio RNF02 (p95 =
 
 Las salidas originales están en [evidencias](./evidencias).
 
-## Pendiente
-
-- Actualizar `vitest` para resolver 7 alertas en dependencias de desarrollo (RT-001).
+La cobertura corresponde a `vitest` 4.1.12, que cuenta sentencias y ramas con más detalle que la versión 3 usada antes.

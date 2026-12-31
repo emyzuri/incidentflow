@@ -1,7 +1,7 @@
 # Plan de Verificación y Validación (V&V)
 
 **Producto:** IncidentFlow  
-**Versión evaluada:** código del proyecto al 28-12-2026  
+**Versión evaluada:** código del proyecto al 30-12-2026  
 **Base:** requisitos del Proyecto Integrador de Fin de Curso  
 **Estado:** plan aplicable; la ejecución queda diferenciada en la matriz de casos.
 
@@ -34,6 +34,7 @@ estos puntos hayan sido probados.
 | RNF02 | Escenario JMeter `carga-20-usuarios-180s` |
 | RNF03 | CP-I01 comprueba hash; revisión de autenticación |
 | RNF05 | Revisión de módulos/clases y CP-O01–CP-O03 |
+| Usabilidad y compatibilidad | CP-S07–CP-S09 |
 | RNF06 | Workflow `.github/workflows/ci.yml` |
 | RNF07 | Esta matriz y referencias CP-* en las pruebas |
 
@@ -42,6 +43,7 @@ estos puntos hayan sido probados.
 - **Unitarias:** Vitest sobre `Incidencia` y `GestorIncidencias`; repositorio simulado
   para aislar reglas de dominio.
 - **Integración/API:** Vitest + Supertest + PostgreSQL temporal real.
+- **Compatibilidad y usabilidad:** Playwright sobre Chromium, Firefox y WebKit, en escritorio y móvil.
 - **Sistema:** llamadas HTTP a los flujos principales, permisos y health check.
 - **Negativas y límites:** validaciones de datos, autorización, estado y fechas.
 - **Orientación a objetos:** estado, métodos, excepciones e interacción gestor/repositorio.
@@ -81,7 +83,7 @@ cumplido RNF02 si p95 no queda bajo 2 s.
 | Carga de 20–60 usuarios satura el portátil | Correr en DEV y documentar el entorno; el resultado medido tuvo p95 bajo 2 s y cero errores. |
 | Credenciales de demo expuestas | Ignorar `envs/*.env`, no incluir claves en JMX, logs o commits. |
 | Dependencias muestran alertas de auditoría | Revisar `npm audit` y actualizar en cambio controlado. |
-| Workflow no ejecutado en GitHub | Registrar como pendiente hasta una ejecución real con enlace/log. |
+| El pipeline falla en GitHub | Reproducir el paso en un clon limpio y registrar el defecto (caso DF-005). |
 
 ## 8. Defectos
 

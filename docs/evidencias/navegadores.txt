@@ -1,0 +1,33 @@
+[chromium] versión 148.0.7778.96
+[chromium] PASA  credenciales erróneas muestran un mensaje
+[chromium] PASA  inicio de sesión
+[chromium] PASA  formulario sin título no se envía
+[chromium] PASA  registrar incidencia
+[chromium] PASA  buscar, abrir e iniciar atención
+[chromium] PASA  eliminar con confirmación
+[chromium] PASA  menú Usuarios
+[chromium] PASA  móvil 390 px sin desborde horizontal
+[chromium] PASA  cerrar sesión
+[chromium] PASA  sin errores JavaScript
+[firefox] versión 150.0.2
+[firefox] PASA  credenciales erróneas muestran un mensaje
+[firefox] PASA  inicio de sesión
+[firefox] PASA  formulario sin título no se envía
+[firefox] PASA  registrar incidencia
+[firefox] PASA  buscar, abrir e iniciar atención
+[firefox] PASA  eliminar con confirmación
+[firefox] PASA  menú Usuarios
+[firefox] PASA  móvil 390 px sin desborde horizontal
+[firefox] PASA  cerrar sesión
+[firefox] PASA  sin errores JavaScript
+[webkit] versión 26.4
+[webkit] PASA  credenciales erróneas muestran un mensaje
+[webkit] PASA  inicio de sesión
+[webkit] PASA  formulario sin título no se envía
+[webkit] PASA  registrar incidencia
+[webkit] PASA  buscar, abrir e iniciar atención
+[webkit] PASA  eliminar con confirmación
+[webkit] PASA  menú Usuarios
+[webkit] PASA  móvil 390 px sin desborde horizontal
+[webkit] PASA  cerrar sesión
+[webkit] PASA  sin errores JavaScript

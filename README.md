@@ -13,7 +13,7 @@ y workflow de CI/CD.
 | Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, accesibilidad, corrección de defectos visuales (DF-002/DF-003) y evidencias visuales |
 | Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST Node.js/Express, modelo OO, persistencia PostgreSQL, autenticación JWT revocable, bcrypt y RBAC |
 | Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose (`dev`/`test`/`prod`), scripts Bash, normalización LF, pipeline CI/CD en GitHub Actions y pruebas Apache JMeter |
-| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan de pruebas V&V, matriz de 38 casos, suite Vitest/Supertest, registro de defectos, organización ágil e informe técnico |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan de pruebas V&V, matriz de 41 casos, suite Vitest/Supertest, registro de defectos, organización ágil e informe técnico |
 
 ## Requisitos
 
@@ -60,10 +60,10 @@ Cada uno tiene proyecto/volumen Compose propios. `dev` publica PostgreSQL para
 depuración; `test` y `prod` no lo publican. PROD es demostración local, no un
 despliegue público endurecido ni protegido con HTTPS.
 
-Los archivos `envs/*.env` son locales e ignorados por Git. En este repositorio
-se habían versionado archivos de ambiente en el commit inicial: rota todas las
-contraseñas y secretos que hayan tenido valores reales, aunque luego elimines
-los archivos del último commit, porque Git conserva el historial.
+Los archivos `envs/*.env` son locales e ignorados por Git. El commit inicial los
+incluyó por error; esos secretos se rotaron el 30-12-2026. Si tu copia local es
+anterior a esa fecha, borra tus `envs/*.env` y los volúmenes de prueba, y ejecuta
+`bash setup.sh` de nuevo.
 
 ## Pruebas y builds
 
@@ -82,6 +82,16 @@ Ejecución directa:
 cd backend && npm test
 cd backend && npm run build
 cd frontend && npm run build
+```
+
+### Navegadores
+
+Con el ambiente TEST activo, comprueba el flujo completo, los formularios y la vista
+móvil en Chromium, Firefox y WebKit:
+
+```bash
+pip install playwright && playwright install chromium firefox webkit
+python3 scripts/prueba_navegadores.py
 ```
 
 ## Rendimiento
@@ -113,8 +123,8 @@ a `main`, y manualmente con `workflow_dispatch`. Consta de **5 jobs**:
 
 El repositorio incluye además `.gitattributes` y `.editorconfig` (LF obligatorio),
 plantillas de Issues en `.github/ISSUE_TEMPLATE/` y plantilla de Pull Request en
-`.github/pull_request_template.md`. Tras subir los commits a `main`, revisar la
-ejecución remota en GitHub Actions y registrar su enlace en el informe.
+`.github/pull_request_template.md`. Ejecución correcta de los
+5 jobs: [run 52867091984](https://github.com/emyzuri/incidentflow/actions/runs/52867091984).
 
 Para evidencias locales:
 
@@ -144,14 +154,16 @@ bash scripts/simular_fallo.sh dev
 - [Registro de defectos y riesgos](docs/registro_defectos.md)
 - [Organización ágil y backlog](docs/organizacion_agil.md)
 - [Informe técnico (Markdown)](docs/informe_tecnico.md)
-- [Informe técnico (PDF, 19 páginas)](docs/informe_tecnico.pdf)
-- [Resultado de validación local](docs/resultado_pruebas_final.md)
+- [Informe técnico (PDF, 20 páginas)](docs/informe_tecnico.pdf)
+- [Resultado de validación](docs/resultado_pruebas_final.md)
+- [Evidencias: pipeline, contenedores, pruebas, navegadores y recuperación](docs/evidencias)
+- [Guion de defensa](docs/guion_defensa.md)
 
 Las **7 capturas actualizadas** de la aplicación real (incluyendo **Resumen**,
 **Incidencias** en escritorio y móvil, **Detalle**, **Mi perfil**, **Acceso** y
 **Administración de usuarios** con el menú lateral **Usuarios**) están en
 [docs/capturas](docs/capturas).
 
-La ejecución remota del pipeline actualizado de 5 jobs en GitHub Actions y la
-creación de Issues en la pestaña **Issues** de GitHub deben verificarse tras
-publicar los commits en `origin/main`.
+Los defectos, riesgos y tareas se registran en **Issues** con
+`bash scripts/crear_issues.sh` (requiere GitHub CLI autenticado). El PDF se regenera
+con `python3 scripts/generar_pdf.py`.

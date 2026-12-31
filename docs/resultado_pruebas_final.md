@@ -49,7 +49,19 @@
 
 El escenario obligatorio de carga cumple en este equipo el criterio RNF02 (p95 = 25 ms < 2000 ms, 0 errores). A 60 VU se registró un pico máximo puntual de 2290 ms manteniendo p95 en 34 ms y 0 errores.
 
-## Pendiente externo
+## Verificación de cierre (30-12-2026)
 
-- Subir los commits locales a GitHub y verificar la ejecución remota exitosa del workflow `.github/workflows/ci.yml` con sus 5 jobs (`Calidad, CRLF y Build`, `Pruebas unitarias e integración`, `Auditoría de dependencias`, `Docker, Compose y Smoke Test` y `Empaquetado CD y manifiesto`).
-- Registrar los Issues correspondientes en la pestaña **Issues** de GitHub.
+| Comprobación | Resultado |
+|---|---|
+| Pipeline remoto, commit `0338ee8` | [5 jobs en verde](https://github.com/emyzuri/incidentflow/actions/runs/52867091984), 2 min 33 s |
+| DEV, TEST y PROD activos a la vez | Web, `/health` e inicio de sesión: HTTP 200 en los tres |
+| Caída y recuperación de la base en DEV | `/health`: 200 → 503 → 200 |
+| Navegadores (Chromium 148, Firefox 150, WebKit 26.4) | 30/30 comprobaciones |
+| JMeter con 1000 incidencias, 20 VU × 60 s, en TEST | 1126 consultas, 0 errores, p95 33 ms, 19,59 req/s |
+| `npm audit` de producción | 0 vulnerabilidades en backend y frontend |
+
+Las salidas originales están en [evidencias](./evidencias).
+
+## Pendiente
+
+- Actualizar `vitest` para resolver 7 alertas en dependencias de desarrollo (RT-001).

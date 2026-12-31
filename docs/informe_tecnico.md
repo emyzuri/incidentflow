@@ -5,7 +5,7 @@
 **Carrera:** Ingeniería de Software — Octavo nivel  
 **Asignaturas:** Desarrollo y Operaciones de Software; Verificación y Validación de Software  
 **Fecha de consolidación:** 30 de diciembre de 2026  
-**Versión entregable PDF:** [`docs/informe_tecnico.pdf`](./informe_tecnico.pdf) (19 páginas formateadas con diagramas SVG, tablas completas y 7 capturas reales de la aplicación)
+**Versión entregable PDF:** [`docs/informe_tecnico.pdf`](./informe_tecnico.pdf) (20 páginas formateadas con diagramas SVG, tablas completas y 7 capturas reales de la aplicación)
 
 ## Equipo y roles
 
@@ -14,7 +14,7 @@
 | Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, usabilidad y evidencias visuales |
 | Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST Node.js/Express, modelo OO, PostgreSQL, autenticación JWT revocable y RBAC |
 | Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose (`dev`/`test`/`prod`), scripts Bash, CI/CD GitHub Actions y pruebas JMeter |
-| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan V&V, matriz de 38 casos, Vitest/Supertest, registro de defectos e informe técnico |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan V&V, matriz de 41 casos, Vitest/Supertest, registro de defectos e informe técnico |
 
 ## Resumen ejecutivo
 
@@ -33,7 +33,7 @@ La verificación ejecutada al **30 de diciembre de 2026** confirmó:
 
 ## 1. Introducción
 
-La gestión eficiente de incidencias operativas requiere trazabilidad completa, control de acceso basado en roles y visibilidad en tiempo real del estado de atención. IncidentFlow integra prácticas de **Desarrollo y Operaciones (DevOps)** —separación de ambientes, contenerización reproducible, automatización mediante scripts y pipeline CI/CD— con técnicas formales de **Verificación y Validación (V&V)** —pruebas unitarias de dominio, integración API/DB, matriz trazable de 38 casos, defectos registrados y pruebas de rendimiento con JMeter—.
+La gestión eficiente de incidencias operativas requiere trazabilidad completa, control de acceso basado en roles y visibilidad en tiempo real del estado de atención. IncidentFlow integra prácticas de **Desarrollo y Operaciones (DevOps)** —separación de ambientes, contenerización reproducible, automatización mediante scripts y pipeline CI/CD— con técnicas formales de **Verificación y Validación (V&V)** —pruebas unitarias de dominio, integración API/DB, matriz trazable de 41 casos, defectos registrados y pruebas de rendimiento con JMeter—.
 
 ## 2. Descripción del problema y objetivos
 
@@ -48,7 +48,7 @@ Desarrollar, contenerizar, automatizar y verificar una plataforma web de gestió
 2. Exponer una API REST segura con JWT revocable, contraseñas con bcrypt y persistencia PostgreSQL 16.
 3. Proveer una interfaz React responsiva con Resumen, Incidencias, Detalle/Historial, Mi perfil y Administración de usuarios.
 4. Automatizar preparación, ejecución, pruebas, recuperación ante fallos y CI/CD con Docker Compose y GitHub Actions.
-5. Ejecutar y documentar una estrategia V&V con matriz de 38 casos, cobertura V8, defectos resueltos y pruebas JMeter.
+5. Ejecutar y documentar una estrategia V&V con matriz de 41 casos, cobertura V8, defectos resueltos y pruebas JMeter.
 
 ## 3. Requerimientos y trazabilidad
 
@@ -78,7 +78,7 @@ Desarrollar, contenerizar, automatizar y verificar una plataforma web de gestió
 | RNF04 | Portabilidad | Imágenes Docker Compose reproducibles para `dev`, `test` y `prod` |
 | RNF05 | Mantenibilidad | Dominio OO desacoplado (`Incidencia`, `GestorIncidencias`, `Repositorio`) |
 | RNF06 | Automatización | Scripts Bash (`setup/run/test/simular_fallo/performance`) y workflow GitHub Actions |
-| RNF07 | Trazabilidad | Matriz de 38 casos CP-* vinculada a pruebas automatizadas y defectos |
+| RNF07 | Trazabilidad | Matriz de 41 casos CP-* vinculada a pruebas automatizadas y defectos |
 | RNF08 | Observabilidad | Logs JSON estructurados por solicitud (método, ruta, estado, ms) sin credenciales |
 
 ## 4. Arquitectura y separación de responsabilidades
@@ -113,7 +113,7 @@ Las operaciones de creación y actualización en `RepositorioPg` se ejecutan den
 
 ## 7. Contrato de API REST
 
-La API expone 18 rutas (1 operativa, 2 públicas y 15 autenticadas; de estas, 4 exclusivas de administrador):
+La API expone 21 rutas (1 operativa, 2 públicas y 18 autenticadas; de estas, 6 exclusivas de administrador):
 
 | Método | Ruta | Acceso | Propósito | Códigos HTTP |
 |---|---|---|---|---|
@@ -138,8 +138,6 @@ La API expone 18 rutas (1 operativa, 2 públicas y 15 autenticadas; de estas, 4 
 | PUT | `/api/incidencias/:id/estado` | Autorizado | Transición de estado con auditoría | 200, 400, 403, 404 |
 | PUT | `/api/incidencias/:id/responsable` | Admin | Asignar responsable válido | 204, 400, 403, 404 |
 | DELETE | `/api/incidencias/:id` | Admin | Eliminar incidencia y su historial | 204, 400, 403, 404 |
-
-*(Nota: total de 21 rutas incluyendo `/health`, `/api/perfil` GET/PATCH, `/api/admin/usuarios` CRUD completo y `/api/incidencias` CRUD + estado/responsable/historial.)*
 
 ## 8. Metodología ágil y trazabilidad
 
@@ -168,14 +166,14 @@ El workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) ejecuta **
 
 Se implementan bcrypt (cost 10), JWT expirables (2 h) con revocación por `version` en base de datos, validación de estado `activo=TRUE` en cada petición protegida, autorización RBAC estricta en servidor, consultas SQL parametrizadas y lista blanca de columnas en `PATCH /api/admin/usuarios/:id`.
 
-Riesgos residuales documentados: los archivos `envs/*.env` se retiraron del árbol en `48fc596`, pero el commit inicial `705c22b` conserva el historial (rotar cualquier credencial real); no se incluyen TLS público, rate limiting ni auditoría externa de penetración en este ambiente académico local.
+Riesgos residuales documentados: los archivos `envs/*.env` se retiraron del árbol en `48fc596`, pero el commit inicial `705c22b` conserva el historial (secretos rotados el 30-12-2026); no se incluyen TLS público, rate limiting ni auditoría externa de penetración en este ambiente académico local.
 
 ## 12. Estrategia y resultados de V&V (30-12-2026)
 
 Ver detalle completo en [`plan_pruebas.md`](./plan_pruebas.md), [`casos_prueba.md`](./casos_prueba.md) y [`resultado_pruebas_final.md`](./resultado_pruebas_final.md):
 - **Unitarias (Vitest):** 17/17 aprobadas en 250 ms; **100 % Stmts / 95.83 % Branch / 100 % Funcs / 100 % Lines** en `gestor.ts` e `incidencia.ts`.
 - **Integración (Vitest + Supertest + PostgreSQL):** 17/17 aprobadas en 1.01 s cubriendo registro, login, CRUD, historial, permisos, perfil, actividad, filtros, CRUD administrativo de usuarios, revocación y preservación de trazabilidad.
-- **Matriz completa:** 38 casos trazados (`CP-U01`–`U08`, `CP-I01`–`I09`, `CP-S01`–`S06`, `CP-N01`–`N06`, `CP-L01`–`L02`, `CP-O01`–`O03`, `CP-P01`–`P04`).
+- **Matriz completa:** 41 casos trazados (`CP-U01`–`U08`, `CP-I01`–`I09`, `CP-S01`–`S09`, `CP-N01`–`N06`, `CP-L01`–`L02`, `CP-O01`–`O03`, `CP-P01`–`P04`).
 
 ## 13. Pruebas de rendimiento (Apache JMeter 5.6.3)
 
@@ -185,6 +183,8 @@ Ver detalle completo en [`plan_pruebas.md`](./plan_pruebas.md), [`casos_prueba.m
 | Estrés | 20 | 60 s | 1135 | 0 | 2 ms | 9.86 ms | 15 ms | **18 ms** | 30 ms | 44 ms | 19.77 |
 | Estrés | 40 | 60 s | 2239 | 0 | 1 ms | 14.74 ms | 18 ms | **22 ms** | 44 ms | 1073 ms | 38.75 |
 | Estrés | 60 | 60 s | 3294 | 0 | 0 ms | 28.74 ms | 29 ms | **34 ms** | 429 ms | 2290 ms | 57.01 |
+
+**Representatividad:** 20 usuarios concurrentes son adecuados para un equipo de soporte pequeño; cada uno consulta cerca de una vez por segundo, más rápido que una persona. Como el listado original casi no tenía datos (0,4 KB), se repitió en TEST con 1000 incidencias durante 60 s: 0 errores, p95 de 33 ms y 19,59 req/s, con respuestas de unos 194 KB.
 
 Todos los escenarios registraron **0 errores**. El escenario obligatorio de carga cumple RNF02 (**25 ms < 2000 ms**). Los reportes HTML/JTL completos se encuentran en `docs/performance/results/`.
 
@@ -206,17 +206,20 @@ Consultar la tabla completa en [`registro_defectos.md`](./registro_defectos.md):
 - **DF-001 (Resuelto):** Conflicto en puerto host 5432 resuelto con `DB_HOST_PORT`.
 - **DF-002 (Resuelto):** Tabla de incidencias renderizada debajo de la vista **Usuarios**; corregido en `frontend/src/main.tsx`.
 - **DF-003 (Resuelto):** IDs numéricos sin resolver en **Actividad reciente**; corregido en `frontend/src/main.tsx`.
-- **RT-001–RT-005:** Auditoría `devDependencies`, cierre de rendimiento, verificación remota de Actions, creación de Issues en GitHub y rotación de secretos del commit inicial.
+- **DF-004 (Resuelto):** `db` no volvía a iniciar tras reiniciar Docker; se añadió una política de reinicio.
+- **DF-005 (Resuelto):** el pipeline fallaba por archivos `jmeter.log` versionados.
+- **RT-001–RT-005:** queda abierta la actualización de `vitest`. Los secretos del commit inicial se rotaron.
 
 ## 16. Conclusiones y recomendaciones
 
 IncidentFlow cumple los requerimientos funcionales y no funcionales evaluables en un entorno académico reproducible, con evidencia automatizada, capturas actualizadas del módulo de usuarios, pipeline CI/CD completo y pruebas de rendimiento satisfactorias.
 
-Para el cierre formal en GitHub se recomienda:
-1. Subir los commits locales a `origin/main` y comprobar que los 5 jobs de GitHub Actions terminen en verde; registrar la URL del run.
-2. Crear los Issues trazables en GitHub utilizando las plantillas añadidas en `.github/ISSUE_TEMPLATE/`.
-3. Rotar cualquier credencial real que hubiera estado en el commit inicial `705c22b` y revisar periódicamente `npm audit`.
-4. Conservar `docs/informe_tecnico.pdf` como versión imprimible final (19 páginas verificadas).
+El pipeline de 5 jobs terminó en verde en [GitHub Actions](https://github.com/emyzuri/incidentflow/actions/runs/52867091984), los tres ambientes respondieron a la vez y la interfaz pasó 30/30 comprobaciones en Chromium, Firefox y WebKit.
+
+Se recomienda:
+1. Actualizar `vitest` para resolver las 7 alertas de desarrollo (RT-001).
+2. Paginar `GET /api/incidencias` en el servidor.
+3. Añadir HTTPS, límite de intentos de acceso y respaldos antes de un uso público.
 
 ## 17. Referencias
 

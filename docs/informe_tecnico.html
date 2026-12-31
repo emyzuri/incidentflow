@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe técnico — IncidentFlow</title>
+<style>
+  @page {
+    size: letter;
+    margin: 13.5mm 13.5mm 13.5mm 13.5mm;
+    @top-left {
+      content: "ESPOCH · Ingeniería de Software · IncidentFlow";
+      font: 8pt "IBM Plex Sans", -apple-system, Helvetica, Arial, sans-serif;
+      color: #647084;
+    }
+    @top-right {
+      content: "Informe Técnico — Proyecto Integrador";
+      font: 8pt "IBM Plex Sans", -apple-system, Helvetica, Arial, sans-serif;
+      color: #647084;
+    }
+    @bottom-left {
+      content: "Desarrollo y Operaciones / Verificación y Validación";
+      font: 8pt "IBM Plex Sans", -apple-system, Helvetica, Arial, sans-serif;
+      color: #647084;
+    }
+    @bottom-right {
+      content: "Página " counter(page) " de " counter(pages);
+      font: 8pt "IBM Plex Sans", -apple-system, Helvetica, Arial, sans-serif;
+      color: #245c73;
+      font-weight: 600;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 8.5pt/1.36 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #172033;
+    background: #fff;
+  }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Cover */
+  .cover {
+    height: 278.5mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, #132a3a 0%, #193a50 58%, #245c73 100%);
+    color: #fff;
+    padding: 22mm 20mm 16mm 20mm;
+  }
+  .cover-top { border-left: 4px solid #6ec1d6; padding-left: 14px; }
+  .cover-inst { font-size: 11pt; letter-spacing: 0.08em; text-transform: uppercase; color: #b7d7e2; font-weight: 600; }
+  .cover-fac { font-size: 10pt; color: #dcebf0; margin-top: 4px; }
+  .cover-mid { margin: 18mm 0; }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(110,193,214,0.18);
+    border: 1px solid rgba(110,193,214,0.5);
+    color: #d8f2f8;
+    font-size: 9pt;
+    padding: 5px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .cover h1 { font-size: 40pt; margin: 0 0 8px 0; line-height: 1.05; letter-spacing: -0.02em; }
+  .cover-sub { font-size: 14pt; color: #d6e7ee; margin: 0 0 18px 0; max-width: 150mm; line-height: 1.38; }
+  .cover-line { width: 64mm; height: 3px; background: #6ec1d6; margin: 14px 0 18px 0; }
+  .cover-meta {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 9.5pt;
+  }
+  .cover-meta table { width: 100%; border-collapse: collapse; margin: 0; background: transparent; }
+  .cover-meta th, .cover-meta td {
+    border: 0; border-bottom: 1px solid rgba(255,255,255,0.14);
+    padding: 6px 8px; color: #fff; text-align: left; font-size: 9.2pt;
+  }
+  .cover-meta tr:last-child td { border-bottom: 0; }
+  .cover-meta th { color: #9ecbd8; font-weight: 600; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cover-note { font-size: 8pt; color: #b7d7e2; margin-top: 8px; }
+  .cover-footer {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; font-size: 9pt; color: #cde2ea;
+  }
+
+  /* Headings */
+  h2.sec {
+    font-size: 13.5pt;
+    color: #132a3a;
+    border-bottom: 2px solid #245c73;
+    padding-bottom: 3.5px;
+    margin: 0 0 7px 0;
+    letter-spacing: -0.01em;
+    page-break-after: avoid;
+  }
+  h2.sec span.num {
+    display: inline-block;
+    background: #132a3a;
+    color: #fff;
+    padding: 1.5px 7px;
+    border-radius: 4px;
+    font-size: 10pt;
+    margin-right: 7px;
+    vertical-align: 1px;
+  }
+  h3 {
+    font-size: 9.8pt;
+    color: #245c73;
+    margin: 8px 0 3.5px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 5px 0; text-align: justify; }
+  ul, ol { margin: 3px 0 6px 0; padding-left: 16px; }
+  li { margin-bottom: 2px; }
+  code {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 7.4pt;
+    background: #f1f4f7;
+    color: #132a3a;
+    padding: 0.5px 3px;
+    border-radius: 3px;
+    border: 1px solid #e2e7ed;
+  }
+  pre {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 7pt;
+    line-height: 1.3;
+    background: #0f2230;
+    color: #e4eef4;
+    padding: 7px 9px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 4px 0 7px 0;
+    white-space: pre-wrap;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 7px 0;
+    font-size: 7.4pt;
+    line-height: 1.26;
+  }
+  table.compact { font-size: 6.35pt; line-height: 1.16; }
+  table.compact th, table.compact td { padding: 2.3px 4px; }
+  th {
+    background: #132a3a;
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 4px 5.5px;
+    border: 1px solid #132a3a;
+  }
+  td {
+    padding: 3.4px 5.5px;
+    border: 1px solid #dce1e8;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  .num { text-align: right; white-space: nowrap; }
+
+  /* Cards / Callouts */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px 0; }
+  .kpi {
+    border: 1px solid #dce1e8; border-top: 3.5px solid #245c73;
+    border-radius: 6px; padding: 9px 11px; background: #fbfcfd;
+  }
+  .kpi.ok { border-top-color: #24784a; }
+  .kpi.warn { border-top-color: #a86b00; }
+  .kpi strong { display: block; font-size: 16pt; color: #132a3a; line-height: 1.1; }
+  .kpi small { color: #5d697c; font-size: 7.5pt; }
+  .callout {
+    background: #eef5f8;
+    border-left: 4px solid #245c73;
+    padding: 8px 12px;
+    border-radius: 0 5px 5px 0;
+    margin: 7px 0 9px 0;
+    font-size: 8.6pt;
+  }
+  .callout.warn { background: #fdf6e7; border-left-color: #a86b00; }
+  .callout.ok { background: #edf7f1; border-left-color: #24784a; }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 3px;
+    font-size: 7pt; font-weight: 600; white-space: nowrap;
+  }
+  .b-ok { background: #e3f4ea; color: #1d603b; border: 1px solid #9fd3b5; }
+  .b-warn { background: #fdf3dc; color: #8c5900; border: 1px solid #e6c680; }
+  .b-info { background: #e6f0f7; color: #1c4d66; border: 1px solid #a7cadc; }
+  .b-bad { background: #fbeaea; color: #9a242a; border: 1px solid #e6a9ac; }
+
+  /* Grid */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .svg-box {
+    border: 1px solid #dce1e8; border-radius: 7px; padding: 8px;
+    background: #fbfcfd; margin: 7px 0 10px 0; text-align: center;
+  }
+  .svg-cap { font-size: 7.6pt; color: #5d697c; margin-top: 4px; font-style: italic; text-align: center; }
+
+  /* TOC */
+  .toc { list-style: none; padding: 0; margin: 5px 0; }
+  .toc li {
+    display: flex; justify-content: space-between;
+    border-bottom: 1px dotted #cbd4df; padding: 2.4px 0; font-size: 8.1pt;
+  }
+  .toc li.sub { padding-left: 16px; color: #465366; font-size: 8.1pt; }
+  .toc b { color: #132a3a; }
+
+  /* Figures */
+  figure { margin: 6px 0 10px 0; text-align: center; page-break-inside: avoid; }
+  figure img {
+    max-width: 100%; border: 1px solid #cfd8e3; border-radius: 5px;
+    box-shadow: 0 1px 4px rgba(19,42,58,0.08);
+  }
+  figcaption { font-size: 7.6pt; color: #526072; margin-top: 3px; font-style: italic; }
+  .fig-grid-2 { display: grid; grid-template-columns: 1.55fr 0.72fr; gap: 10px; align-items: start; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PÁGINA 1: PORTADA ==================== -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="cover-inst">Escuela Superior Politécnica de Chimborazo</div>
+    <div class="cover-fac">Facultad de Informática y Electrónica · Carrera de Ingeniería de Software · Octavo nivel</div>
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-badge">Proyecto Integrador de Fin de Curso · Informe Técnico</div>
+    <h1>IncidentFlow</h1>
+    <p class="cover-sub">Plataforma web modular para el registro, seguimiento, auditoría y administración de incidencias de soporte técnico de TechSolutions, con integración continua, contenerización y verificación integral de calidad.</p>
+    <div class="cover-line"></div>
+
+    <div class="cover-meta">
+      <table>
+        <thead>
+          <tr><th>Integrante</th><th>Rol asignado</th><th>Responsabilidades clave</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Emily Anahi Zurita Rivera</td><td>Líder de Frontend y UI/UX</td><td>React/TS/Vite, responsividad y evidencias visuales</td></tr>
+          <tr><td>Vicente Alejandro Rivadeneira Piñas</td><td>Líder de Backend, API y Seguridad</td><td>API REST, dominio OO, PostgreSQL, JWT y RBAC</td></tr>
+          <tr><td>Danny Gabriel Allauca Guaranga</td><td>Ingeniero DevOps y Rendimiento</td><td>Docker Compose, CI/CD GitHub Actions y JMeter</td></tr>
+          <tr><td>Mateo Alexander Arevalo Llangari</td><td>Líder de QA y Documentación</td><td>Plan V&amp;V, 41 casos, Vitest/Supertest e informe</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div>
+      <strong>Asignaturas:</strong> Desarrollo y Operaciones de Software · Verificación y Validación de Software<br>
+      <strong>Repositorio:</strong> github.com/emyzuri/incidentflow
+    </div>
+    <div style="text-align:right">
+      <strong>Riobamba, Ecuador</strong><br>
+      30 de diciembre de 2026
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 2: RESUMEN EJECUTIVO E ÍNDICE ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">0</span> Resumen ejecutivo e índice</h2>
+  <p><strong>IncidentFlow</strong> centraliza la operación de soporte técnico de TechSolutions mediante un monolito modular desplegado en tres contenedores Docker Compose: interfaz web en React/TypeScript servida por Nginx, API REST en Node.js 22/Express 5/TypeScript y base de datos relacional PostgreSQL 16. El proyecto articula prácticas de ingeniería DevOps (ambientes aislados, scripts reproducibles, normalización LF, monitoreo por salud y pipeline CI/CD en GitHub Actions) con un proceso formal de Verificación y Validación (pruebas unitarias con cobertura de dominio, integración real sobre PostgreSQL, matriz trazable de 41 casos, registro de defectos y pruebas de carga/estrés en Apache JMeter).</p>
+
+  <div class="kpi-row">
+    <div class="kpi ok"><strong>17 / 17</strong><small>Pruebas unitarias aprobadas<br>100 % cobertura de líneas</small></div>
+    <div class="kpi ok"><strong>17 / 17</strong><small>Pruebas de integración PG<br>CRUD, usuarios y sesiones</small></div>
+    <div class="kpi ok"><strong>25 ms</strong><small>p95 listado (20 VU × 180 s)<br>Umbral RNF02: &lt; 2000 ms</small></div>
+    <div class="kpi"><strong>5 Jobs</strong><small>Pipeline CI/CD GitHub Actions<br>7 capturas reales actualizadas</small></div>
+  </div>
+
+  <h3>Ficha técnica del sistema</h3>
+  <table>
+    <tbody>
+      <tr><th style="width:26%">Nombre del proyecto</th><td>IncidentFlow — Gestión de incidencias para TechSolutions</td><th style="width:22%">Fecha de corte</th><td>30 de diciembre de 2026</td></tr>
+      <tr><th>Frontend</th><td>React 19.3, TypeScript 5.9, Vite 6.4, Lucide Icons, Nginx 1.27</td><th>Backend / API</th><td>Node.js 22, Express 5.3, TypeScript 5.9, bcryptjs, JWT</td></tr>
+      <tr><th>Persistencia</th><td>PostgreSQL 16 Alpine (3 tablas, transacciones ACID)</td><th>Testing</th><td>Vitest 3.2, Supertest 7.3, cobertura V8</td></tr>
+      <tr><th>Rendimiento</th><td>Apache JMeter 5.6.3 (smoke, carga 20 VU, estrés 20/40/60 VU)</td><th>CI/CD &amp; Infra</th><td>Docker Compose, Bash, GitHub Actions (5 jobs)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Tabla de contenido</h3>
+  <ul class="toc">
+    <li><span><b>1.</b> Introducción</span><span>3</span></li>
+    <li><span><b>2.</b> Descripción del problema, justificación y objetivos</span><span>3</span></li>
+    <li><span><b>3.</b> Requerimientos funcionales, no funcionales y trazabilidad</span><span>4</span></li>
+    <li><span><b>4.</b> Arquitectura del sistema y diseño modular</span><span>5</span></li>
+    <li><span><b>5.</b> Modelo de datos y persistencia PostgreSQL</span><span>6</span></li>
+    <li><span><b>6.</b> Reglas de negocio del dominio y máquina de estados</span><span>7</span></li>
+    <li><span><b>7.</b> Contrato completo de API REST y manejo de errores</span><span>8</span></li>
+    <li><span><b>8.</b> Metodología ágil Kanban, backlog y trazabilidad con Issues</span><span>9</span></li>
+    <li><span><b>9.</b> Infraestructura, ambientes, scripts y normalización LF</span><span>10</span></li>
+    <li><span><b>10.</b> Pipeline de CI/CD completo en GitHub Actions</span><span>11</span></li>
+    <li><span><b>11.</b> Seguridad, privacidad y análisis de amenazas</span><span>12</span></li>
+    <li><span><b>12.</b> Estrategia de Verificación y Validación y resultados locales</span><span>13</span></li>
+    <li><span><b>13.</b> Matriz completa de casos de prueba (41 casos)</span><span>14</span></li>
+    <li><span><b>14.</b> Pruebas de carga y estrés con Apache JMeter 5.6.3</span><span>15</span></li>
+    <li><span><b>15.</b> Evidencia visual actualizada de la aplicación</span><span>16–18</span></li>
+    <li><span><b>16.</b> Registro de defectos y riesgos técnicos</span><span>18</span></li>
+    <li><span><b>17.</b> Verificación del despliegue y evidencias de cierre</span><span>19</span></li>
+    <li><span><b>18.</b> Conclusiones, recomendaciones y plan de cierre</span><span>20</span></li>
+    <li><span><b>19.</b> Anexos y comandos reproducibles</span><span>20</span></li>
+  </ul>
+
+  <div class="callout">
+    <strong>Transparencia de evidencias:</strong> Todos los resultados de compilación, pruebas unitarias, pruebas de integración, cobertura V8 y las 7 capturas de pantalla fueron verificados el <strong>30-12-2026</strong> sobre la compilación actual del repositorio. Las métricas de JMeter provienen de la ejecución registrada en <code>docs/performance/results/</code> del <strong>28-12-2026</strong>. El pipeline de 5 jobs se ejecutó correctamente en GitHub Actions el mismo día (sección 17).
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 3: INTRODUCCIÓN, PROBLEMA, OBJETIVOS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">1</span> Introducción</h2>
+  <p>En entornos de soporte técnico de pequeñas y medianas organizaciones de tecnología, la velocidad y la confiabilidad con la que se atiende una incidencia impactan directamente en la productividad del equipo y en la percepción de calidad por parte del usuario final. Cuando el registro se dispersa entre correos electrónicos, mensajería informal y hojas de cálculo sin control de concurrencia, los equipos pierden trazabilidad sobre quién creó cada reporte, qué prioridad se le asignó, quién es responsable de atenderlo y cómo evolucionó su estado hasta el cierre.</p>
+  <p><strong>IncidentFlow</strong> surge como proyecto integrador de octavo nivel para resolver esa problemática aplicando de forma conjunta los fundamentos de <strong>Desarrollo y Operaciones de Software (DevOps)</strong> y <strong>Verificación y Validación de Software (V&amp;V)</strong>. Más allá de entregar una interfaz funcional, el proyecto demuestra cómo estructurar reglas de negocio desacopladas, proteger la persistencia mediante restricciones relacionales y transacciones, empaquetar servicios reproducibles con Docker Compose, automatizar controles de calidad en GitHub Actions y respaldar cada afirmación con pruebas automatizadas, métricas de rendimiento y capturas reales de la aplicación en ejecución.</p>
+
+  <h2 class="sec" style="margin-top:7px"><span class="num">2</span> Descripción del problema y objetivos</h2>
+  <h3>2.1 Situación problemática en TechSolutions</h3>
+  <p>TechSolutions recibe reportes internos y externos relacionados con conectividad, impresión, acceso a carpetas compartidas, fallos en exportación de reportes, mantenimiento de certificados y degradación de servicios. El flujo tradicional basado en correos y hojas de cálculo presentaba cinco deficiencias críticas:</p>
+  <ul>
+    <li><strong>Falta de centralización:</strong> las solicitudes quedaban fragmentadas en bandejas individuales sin un repositorio único de consulta.</li>
+    <li><strong>Ausencia de ciclo de vida controlado:</strong> no existían reglas automáticas que impidieran saltos de estado inválidos ni fechas de resolución inconsistentes.</li>
+    <li><strong>Trazabilidad insuficiente:</strong> los cambios de prioridad, responsable o título no generaban una bitácora inmutable asociada al usuario actor.</li>
+    <li><strong>Gestión de usuarios frágil:</strong> no había separación clara entre perfiles estándar y administrativos ni mecanismos para desactivar cuentas revocando sesiones activas sin perder el historial.</li>
+    <li><strong>Carencias en indicadores y calidad operativa:</strong> calcular cuántas incidencias estaban pendientes o críticas exigía conteos manuales propensos a error; además, no existían pruebas automatizadas ni pipelines de integración continua.</li>
+  </ul>
+
+  <h3>2.2 Objetivo general</h3>
+  <p>Diseñar, implementar, contenerizar, automatizar y validar integralmente <strong>IncidentFlow</strong>, una plataforma web de gestión de incidencias con control de acceso basado en roles, auditoría persistente, separación de ambientes, pipeline CI/CD y evidencias cuantitativas de verificación funcional y rendimiento.</p>
+
+  <h3>2.3 Objetivos específicos</h3>
+  <ol>
+    <li><strong>Arquitectura y dominio OO:</strong> encapsular validaciones, transiciones de estado y políticas de autorización en las clases <code>Incidencia</code> y <code>GestorIncidencias</code>, desacoplándolas de Express y PostgreSQL mediante la interfaz <code>Repositorio</code>.</li>
+    <li><strong>Seguridad y administración:</strong> implementar registro, autenticación con contraseñas derivadas por <code>bcryptjs</code>, tokens JWT revocables mediante control de <code>version</code>, perfil editable y CRUD administrativo de usuarios con desactivación reversible.</li>
+    <li><strong>Operación reproducible:</strong> separar los ambientes <code>dev</code>, <code>test</code> y <code>prod</code> local mediante Docker Compose, archivos de entorno ignorados por Git, scripts Bash ejecutables, normalización de saltos de línea LF y monitoreo por logs JSON y endpoint <code>/health</code>.</li>
+    <li><strong>CI/CD completo:</strong> estructurar un workflow de GitHub Actions con etapas de calidad/CRLF, compilación, pruebas unitarias e integración contra PostgreSQL 16 efímero, auditoría de dependencias, smoke test con recuperación de DB y empaquetado de artefactos CD.</li>
+    <li><strong>Verificación y validación integral:</strong> ejecutar una estrategia V&amp;V documentada con 41 casos de prueba trazables, cobertura de código V8, registro de defectos reales detectados durante la inspección visual y pruebas de carga/estrés con Apache JMeter 5.6.3.</li>
+  </ol>
+
+  <h3>2.4 Alcance y exclusiones</h3>
+  <table class="compact">
+    <thead><tr><th style="width:50%">Incluido en esta entrega</th><th>Fuera de alcance del entorno académico local</th></tr></thead>
+    <tbody>
+      <tr><td>Autenticación JWT revocable, registro, perfil y CRUD admin de usuarios con desactivación lógica reversible.</td><td>Despliegue en nube pública con certificados TLS/HTTPS administrados y dominio propio.</td></tr>
+      <tr><td>CRUD completo de incidencias, ciclo de estados, asignación, filtros, búsqueda, paginación e historial auditable.</td><td>Alta disponibilidad multi-nodo, balanceadores de carga externos y backups automatizados en almacenamiento remoto.</td></tr>
+      <tr><td>Contenedores Docker Compose (<code>dev/test/prod</code>), scripts Bash, simulación de caída/recuperación DB y CI/CD de 5 jobs.</td><td>Pruebas de penetración externas certificadas, WAF o rate limiting distribuido.</td></tr>
+      <tr><td>34 pruebas automatizadas (17 unit + 17 int), matriz de 41 casos, JMeter (carga/estrés) y 7 capturas reales.</td><td>Pruebas de usuario con personal externo y certificación formal de accesibilidad.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PÁGINA 4: REQUERIMIENTOS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">3</span> Requerimientos y matriz de trazabilidad</h2>
+  <p>Los requerimientos del sistema se agrupan en once requerimientos funcionales (<code>RF01–RF11</code>) y ocho requerimientos no funcionales (<code>RNF01–RNF08</code>). Cada uno se enlaza directamente con los casos de prueba (<code>CP-*</code>) implementados en <code>backend/tests/</code> o ejecutados con JMeter.</p>
+
+  <h3>3.1 Requerimientos funcionales</h3>
+  <table class="compact">
+    <thead><tr><th style="width:8%">ID</th><th style="width:20%">Módulo</th><th>Descripción funcional</th><th style="width:24%">Casos de prueba</th></tr></thead>
+    <tbody>
+      <tr><td><code>RF01</code></td><td>Usuarios y perfil</td><td>Registro de cuentas con correo único, hash de contraseña y consulta/actualización del nombre propio en <code>/api/perfil</code>.</td><td>CP-I01, CP-I06, CP-S05, CP-N05</td></tr>
+      <tr><td><code>RF02</code></td><td>Autenticación</td><td>Inicio y cierre de sesión con JWT temporal (2 h) y revocación inmediata incrementando <code>version</code> en base de datos.</td><td>CP-I02, CP-S02</td></tr>
+      <tr><td><code>RF03</code></td><td>Alta de incidencias</td><td>Creación de incidencias con título obligatorio (1–150 caracteres), descripción opcional y prioridad del dominio permitido.</td><td>CP-U01, CP-U02, CP-U03, CP-I03, CP-L01, CP-N06</td></tr>
+      <tr><td><code>RF04</code></td><td>Consulta</td><td>Obtención del listado completo y consulta detallada por identificador válido, devolviendo HTTP 404 si no existe.</td><td>CP-I03, CP-N04</td></tr>
+      <tr><td><code>RF05</code></td><td>Edición y permisos</td><td>Modificación de título, descripción y prioridad permitida únicamente a admin, creador o responsable sobre incidencias abiertas.</td><td>CP-N01, CP-N02, CP-O01, CP-O02</td></tr>
+      <tr><td><code>RF06</code></td><td>Asignación</td><td>Asignación de responsable reservada exclusivamente al rol <code>admin</code>, validando que el usuario destino exista.</td><td>CP-U05, CP-N01, CP-O03</td></tr>
+      <tr><td><code>RF07</code></td><td>Ciclo de estados</td><td>Transiciones válidas (<code>pendiente ↔ en_proceso ↔ resuelta ↔ cerrada</code>), fecha de resolución coherente y reapertura.</td><td>CP-U04, CP-I04, CP-N03, CP-L02, CP-O01</td></tr>
+      <tr><td><code>RF08</code></td><td>Filtros y búsqueda</td><td>Filtrado en API por <code>estado</code>, <code>prioridad</code> y <code>responsableId</code>; búsqueda por título y paginación en frontend.</td><td>CP-U07, CP-S06</td></tr>
+      <tr><td><code>RF09</code></td><td>Auditoría e historial</td><td>Registro transaccional de eventos por incidencia y feed de los 10 eventos más recientes en <code>/api/actividad</code>.</td><td>CP-I04, CP-S03</td></tr>
+      <tr><td><code>RF10</code></td><td>Indicadores</td><td>Cálculo consolidado del total de incidencias y distribución exacta por estado y prioridad en el dashboard.</td><td>CP-U08</td></tr>
+      <tr><td><code>RF11</code></td><td>Admin. de usuarios</td><td>Listado, creación, edición, cambio de rol y desactivación/reactivación reversible preservando incidencias e historial.</td><td>CP-S04, CP-I07, CP-I08, CP-I09</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Requerimientos no funcionales</h3>
+  <table class="compact">
+    <thead><tr><th style="width:9%">ID</th><th style="width:18%">Atributo</th><th>Criterio verificable</th><th style="width:30%">Mecanismo / Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td><code>RNF01</code></td><td>Disponibilidad</td><td>Detectar pérdida de conectividad con DB y recuperarse automáticamente al restablecer el servicio.</td><td><code>GET /health</code> (200/503), <code>scripts/simular_fallo.sh</code> y job CI <code>docker-y-smoke</code>.</td></tr>
+      <tr><td><code>RNF02</code></td><td>Rendimiento</td><td>Percentil 95 de consulta autenticada al listado &lt; 2000 ms con 20 usuarios concurrentes por 180 s.</td><td>JMeter 5.6.3: <strong>p95 = 25 ms</strong>, 0 errores en 3500 solicitudes (CP-P01).</td></tr>
+      <tr><td><code>RNF03</code></td><td>Seguridad</td><td>Almacenar solo hashes bcrypt, proteger rutas con JWT revocable y aplicar RBAC en el servidor.</td><td>CP-I01, CP-I05, CP-I07–I09, CP-S02, CP-S04; SQL parametrizado.</td></tr>
+      <tr><td><code>RNF04</code></td><td>Portabilidad</td><td>Ejecutar la pila completa de forma idéntica en cualquier equipo con Docker Desktop y Compose.</td><td>Dockerfiles multi-stage (<code>node:22-alpine</code>, <code>nginx:1.27-alpine</code>), <code>compose.yaml</code>.</td></tr>
+      <tr><td><code>RNF05</code></td><td>Mantenibilidad</td><td>Separación limpia de capas e inversión de dependencias para permitir pruebas unitarias sin DB.</td><td><code>Incidencia</code>, <code>GestorIncidencias</code>, interfaz <code>Repositorio</code> y <code>RepositorioPg</code>.</td></tr>
+      <tr><td><code>RNF06</code></td><td>Automatización</td><td>Automatizar aprovisionamiento, build, pruebas, auditoría, smoke tests y validación de saltos de línea.</td><td>5 scripts Bash (<code>+x</code>, LF), <code>.gitattributes</code> y workflow <code>.github/workflows/ci.yml</code>.</td></tr>
+      <tr><td><code>RNF07</code></td><td>Trazabilidad</td><td>Cada caso de prueba, defecto y cambio se vincula a requerimientos y evidencias reproducibles.</td><td>Matriz de 41 casos CP-*, <code>registro_defectos.md</code> y plantillas de Issues/PR.</td></tr>
+      <tr><td><code>RNF08</code></td><td>Observabilidad</td><td>Registrar cada petición HTTP en formato JSON con método, ruta, estado y duración sin exponer secretos.</td><td>Middleware Express en <code>backend/src/app.ts</code> (líneas 24–28).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Perfiles y matriz de permisos</h3>
+  <table class="compact">
+    <thead><tr><th>Acción en IncidentFlow</th><th style="text-align:center">Público</th><th style="text-align:center">Rol <code>usuario</code></th><th style="text-align:center">Rol <code>admin</code></th></tr></thead>
+    <tbody>
+      <tr><td>Registrarse e iniciar sesión (<code>/api/registro</code>, <code>/api/login</code>)</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+      <tr><td>Ver y editar su propio nombre de perfil / cerrar sesión</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+      <tr><td>Crear incidencias, consultar listado, detalle, historial, indicadores y actividad</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+      <tr><td>Editar o cambiar estado de una incidencia abierta</td><td style="text-align:center">—</td><td style="text-align:center">Solo creador/responsable</td><td style="text-align:center">✓</td></tr>
+      <tr><td>Asignar responsable o eliminar una incidencia</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td></tr>
+      <tr><td>Acceder al menú <strong>Usuarios</strong> (crear, editar, cambiar rol, desactivar/reactivar)</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓ (no auto-degradarse)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PÁGINA 5: ARQUITECTURA ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">4</span> Arquitectura del sistema y diseño modular</h2>
+  <p>La solución adopta una arquitectura de <strong>monolito modular contenerizado</strong> compuesta por tres servicios orquestados con Docker Compose sobre una red interna privada. Esta decisión ofrece un equilibrio óptimo para TechSolutions: minimiza la complejidad operativa frente a microservicios innecesarios, mantiene un despliegue reproducible y preserva fronteras claras entre presentación, lógica de negocio y persistencia.</p>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 760 270" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#245c73"/>
+        </marker>
+      </defs>
+      <!-- Outer Docker network box -->
+      <rect x="165" y="18" width="580" height="232" rx="10" fill="#f1f6f9" stroke="#9ab8c8" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <text x="180" y="36" font-size="10" font-weight="bold" fill="#245c73">Red privada Docker Compose (incidentflow-&lt;ambiente&gt;)</text>
+
+      <!-- Client -->
+      <rect x="12" y="88" width="118" height="84" rx="8" fill="#132a3a"/>
+      <text x="71" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Cliente Web</text>
+      <text x="71" y="133" text-anchor="middle" font-size="9" fill="#b7d7e2">Navegador / JMeter</text>
+      <text x="71" y="150" text-anchor="middle" font-size="8.5" fill="#9ecbd8">HTTP :8080 / :3000</text>
+
+      <!-- Web container -->
+      <rect x="188" y="64" width="150" height="132" rx="8" fill="#fff" stroke="#245c73" stroke-width="2"/>
+      <rect x="188" y="64" width="150" height="26" rx="6" fill="#245c73"/>
+      <text x="263" y="81" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Servicio web (Nginx)</text>
+      <text x="263" y="109" text-anchor="middle" font-size="9" font-weight="bold" fill="#132a3a">SPA React 19 + TS</text>
+      <text x="263" y="124" text-anchor="middle" font-size="8.2" fill="#526072">Bundle estático Vite 6</text>
+      <text x="263" y="142" text-anchor="middle" font-size="8.2" fill="#526072">/ → try_files index.html</text>
+      <text x="263" y="157" text-anchor="middle" font-size="8.2" fill="#526072">/api/ → proxy_pass api:3000</text>
+      <text x="263" y="181" text-anchor="middle" font-size="7.8" fill="#245c73">nginx:1.27-alpine · :80</text>
+
+      <!-- API container -->
+      <rect x="378" y="54" width="172" height="156" rx="8" fill="#fff" stroke="#132a3a" stroke-width="2"/>
+      <rect x="378" y="54" width="172" height="26" rx="6" fill="#132a3a"/>
+      <text x="464" y="71" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Servicio api (Node.js 22)</text>
+      <rect x="392" y="90" width="144" height="24" rx="4" fill="#e6f0f7" stroke="#a7cadc"/>
+      <text x="464" y="105" text-anchor="middle" font-size="8.3" fill="#132a3a">Express 5 + JWT + RBAC (app.ts)</text>
+      <rect x="392" y="120" width="144" height="24" rx="4" fill="#edf7f1" stroke="#9fd3b5"/>
+      <text x="464" y="135" text-anchor="middle" font-size="8.3" fill="#1d603b">Dominio: Incidencia &amp; Gestor</text>
+      <rect x="392" y="150" width="144" height="24" rx="4" fill="#fdf3dc" stroke="#e6c680"/>
+      <text x="464" y="165" text-anchor="middle" font-size="8.3" fill="#8c5900">RepositorioPg (transacciones)</text>
+      <text x="464" y="195" text-anchor="middle" font-size="7.8" fill="#526072">USER node · HEALTHCHECK /health</text>
+
+      <!-- DB container -->
+      <rect x="590" y="64" width="138" height="132" rx="8" fill="#fff" stroke="#24784a" stroke-width="2"/>
+      <rect x="590" y="64" width="138" height="26" rx="6" fill="#24784a"/>
+      <text x="659" y="81" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Servicio db (PG 16)</text>
+      <text x="659" y="110" text-anchor="middle" font-size="8.7" font-weight="bold" fill="#132a3a">Tablas relacionales</text>
+      <text x="659" y="126" text-anchor="middle" font-size="8.2" fill="#526072">usuarios · incidencias</text>
+      <text x="659" y="140" text-anchor="middle" font-size="8.2" fill="#526072">historial (FK + CHECK)</text>
+      <text x="659" y="161" text-anchor="middle" font-size="7.8" fill="#1d603b">Volumen: datos</text>
+      <text x="659" y="177" text-anchor="middle" font-size="7.8" fill="#526072">pg_isready · :5432 interna</text>
+
+      <!-- Volume pill -->
+      <rect x="598" y="212" width="122" height="26" rx="5" fill="#e3f4ea" stroke="#24784a"/>
+      <text x="659" y="229" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#1d603b">Persistencia /pgdata</text>
+
+      <!-- Arrows -->
+      <line x1="130" y1="130" x2="184" y2="130" stroke="#245c73" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="157" y="122" text-anchor="middle" font-size="7.5" fill="#245c73">HTTP</text>
+
+      <line x1="338" y1="130" x2="374" y2="130" stroke="#245c73" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="356" y="122" text-anchor="middle" font-size="7.5" fill="#245c73">/api/</text>
+
+      <line x1="550" y1="130" x2="586" y2="130" stroke="#245c73" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="568" y="122" text-anchor="middle" font-size="7.5" fill="#245c73">TCP</text>
+
+      <line x1="659" y1="196" x2="659" y2="210" stroke="#24784a" stroke-width="1.6" marker-end="url(#arr)"/>
+
+      <!-- Direct port note for API/JMeter -->
+      <path d="M 71 172 L 71 228 L 464 228 L 464 214" fill="none" stroke="#647084" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+      <text x="275" y="241" text-anchor="middle" font-size="7.5" fill="#526072">Acceso local directo para /health y pruebas JMeter (127.0.0.1:API_PORT)</text>
+    </svg>
+    <div class="svg-cap">Figura 1. Arquitectura de despliegue de tres servicios en Docker Compose con red privada y proxy inverso Nginx.</div>
+  </div>
+
+  <h3>4.1 Responsabilidades por módulo de código</h3>
+  <table>
+    <thead><tr><th style="width:28%">Archivo</th><th style="width:16%">Capa</th><th>Responsabilidad principal</th></tr></thead>
+    <tbody>
+      <tr><td><code>frontend/src/main.tsx</code></td><td>Presentación</td><td>SPA completa con vistas <em>Acceso</em>, <em>Resumen</em>, <em>Incidencias</em>, <em>Administración de usuarios</em>, modales <em>Detalle</em>, <em>Nueva incidencia</em>, <em>Usuario</em> y <em>Mi perfil</em>.</td></tr>
+      <tr><td><code>frontend/src/styles.css</code></td><td>Estilos / UX</td><td>Sistema de diseño con variables CSS, tabla responsiva adaptada a tarjetas móviles (<code>@media max-width:760px</code>) y estados accesibles.</td></tr>
+      <tr><td><code>frontend/nginx.conf</code></td><td>Proxy inverso</td><td>Sirve artefactos estáticos de Vite y redirige <code>/api/</code> hacia <code>http://api:3000</code> evitando problemas CORS en el navegador.</td></tr>
+      <tr><td><code>backend/src/server.ts</code></td><td>Bootstrap</td><td>Valida variables de entorno obligatorias, inicializa pool <code>pg</code>, asegura columna <code>activo</code> y siembra la cuenta administradora inicial.</td></tr>
+      <tr><td><code>backend/src/app.ts</code></td><td>HTTP / Seguridad</td><td>Middleware de logging JSON, <code>/health</code>, bcrypt/JWT/revocación, RBAC <code>soloAdmin</code>, rutas REST y manejador centralizado de errores.</td></tr>
+      <tr><td><code>backend/src/incidencia.ts</code></td><td>Dominio OO</td><td>Clase <code>Incidencia</code>, constantes de prioridad, mapa de transiciones válidas, validación atómica y registro de cambios en memoria.</td></tr>
+      <tr><td><code>backend/src/gestor.ts</code></td><td>Aplicación OO</td><td><code>GestorIncidencias</code> e interfaz <code>Repositorio</code>: coordina obtención, asignación, eliminación, filtrado e indicadores sin depender de SQL.</td></tr>
+      <tr><td><code>backend/src/repositorio.ts</code></td><td>Infraestructura</td><td>Implementación <code>RepositorioPg</code>: mapeo fila↔entidad y transacciones explícitas <code>BEGIN/COMMIT/ROLLBACK</code> para incidencias e historial.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Beneficios de la arquitectura multi-stage Docker</h3>
+  <p>Tanto el backend como el frontend emplean compilación en dos etapas (<em>multi-stage builds</em>): la primera etapa instala dependencias de desarrollo con <code>npm ci</code> y transpila TypeScript o construye el paquete Vite; la segunda etapa produce imágenes mínimas (solo <code>dist/</code> y dependencias de producción en backend bajo usuario no privilegiado <code>USER node</code>, y solo estáticos bajo <code>nginx:1.27-alpine</code> en frontend). Esto reduce la superficie de ataque, acelera la descarga en CI y garantiza reproducibilidad estricta usando <code>package-lock.json</code>.</p>
+</div>
+
+<!-- ==================== PÁGINA 6: MODELO DE DATOS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">5</span> Modelo de datos y persistencia PostgreSQL</h2>
+  <p>El esquema relacional definido en <code>backend/db/001_schema.sql</code> se compone de tres entidades normalizadas que implementan una segunda capa de defensa mediante restricciones <code>CHECK</code>, <code>NOT NULL</code>, <code>UNIQUE</code> y claves foráneas. De esta manera, incluso si se ejecutaran consultas SQL directas fuera de la API, PostgreSQL rechazaría estados inválidos o correos duplicados.</p>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 740 245" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+      <!-- usuarios -->
+      <rect x="18" y="28" width="205" height="184" rx="6" fill="#fff" stroke="#132a3a" stroke-width="1.8"/>
+      <rect x="18" y="28" width="205" height="27" rx="5" fill="#132a3a"/>
+      <text x="120" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">usuarios</text>
+      <text x="28" y="72" font-size="8.6" font-weight="bold" fill="#245c73">PK  id : SERIAL</text>
+      <text x="28" y="91" font-size="8.5" fill="#172033">nombre : VARCHAR(100) NOT NULL</text>
+      <text x="28" y="110" font-size="8.5" fill="#172033">email : VARCHAR(150) UNIQUE</text>
+      <text x="28" y="129" font-size="8.5" fill="#172033">password_hash : TEXT NOT NULL</text>
+      <text x="28" y="148" font-size="8.5" fill="#172033">version : INT DEFAULT 0</text>
+      <text x="28" y="167" font-size="8.5" fill="#172033">rol : VARCHAR(10) CHECK</text>
+      <text x="38" y="180" font-size="7.6" fill="#5d697c">IN ('admin','usuario')</text>
+      <text x="28" y="199" font-size="8.5" fill="#172033">activo : BOOLEAN DEFAULT TRUE</text>
+
+      <!-- incidencias -->
+      <rect x="275" y="16" width="225" height="214" rx="6" fill="#fff" stroke="#245c73" stroke-width="1.8"/>
+      <rect x="275" y="16" width="225" height="27" rx="5" fill="#245c73"/>
+      <text x="387" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">incidencias</text>
+      <text x="285" y="59" font-size="8.6" font-weight="bold" fill="#245c73">PK  id : SERIAL</text>
+      <text x="285" y="78" font-size="8.5" fill="#172033">titulo : VARCHAR(150) CHECK(&gt;0)</text>
+      <text x="285" y="97" font-size="8.5" fill="#172033">descripcion : TEXT DEFAULT ''</text>
+      <text x="285" y="116" font-size="8.5" fill="#172033">prioridad : VARCHAR(10) CHECK</text>
+      <text x="295" y="129" font-size="7.6" fill="#5d697c">baja | media | alta | critica</text>
+      <text x="285" y="147" font-size="8.5" fill="#172033">estado : VARCHAR(12) CHECK</text>
+      <text x="295" y="160" font-size="7.6" fill="#5d697c">pendiente | en_proceso | resuelta | cerrada</text>
+      <text x="285" y="178" font-size="8.5" font-weight="bold" fill="#1d603b">FK  creador_id : INT NOT NULL</text>
+      <text x="285" y="196" font-size="8.5" font-weight="bold" fill="#1d603b">FK  responsable_id : INT NULL</text>
+      <text x="285" y="214" font-size="8.3" fill="#172033">fecha_registro / fecha_resolucion (TZ)</text>
+
+      <!-- historial -->
+      <rect x="548" y="48" width="174" height="145" rx="6" fill="#fff" stroke="#24784a" stroke-width="1.8"/>
+      <rect x="548" y="48" width="174" height="27" rx="5" fill="#24784a"/>
+      <text x="635" y="66" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">historial</text>
+      <text x="558" y="92" font-size="8.6" font-weight="bold" fill="#245c73">PK  id : SERIAL</text>
+      <text x="558" y="112" font-size="8.4" font-weight="bold" fill="#1d603b">FK  incidencia_id : INT</text>
+      <text x="568" y="125" font-size="7.4" fill="#a52a2a">ON DELETE CASCADE</text>
+      <text x="558" y="145" font-size="8.4" font-weight="bold" fill="#1d603b">FK  usuario_id : INT</text>
+      <text x="558" y="164" font-size="8.5" fill="#172033">detalle : TEXT NOT NULL</text>
+      <text x="558" y="182" font-size="8.5" fill="#172033">fecha : TIMESTAMPTZ</text>
+
+      <!-- Relations -->
+      <path d="M 223 115 L 275 174" stroke="#1d603b" stroke-width="1.5" fill="none"/>
+      <text x="234" y="137" font-size="7.5" fill="#1d603b">1:N crea</text>
+      <path d="M 223 145 L 275 192" stroke="#245c73" stroke-width="1.5" stroke-dasharray="4,2" fill="none"/>
+      <text x="228" y="184" font-size="7.2" fill="#245c73">0..1:N</text>
+      <path d="M 500 112 L 548 112" stroke="#24784a" stroke-width="1.6" fill="none"/>
+      <text x="524" y="105" text-anchor="middle" font-size="7.5" fill="#24784a">1:N</text>
+      <path d="M 120 212 L 120 238 L 635 238 L 635 193" stroke="#647084" stroke-width="1.3" stroke-dasharray="4,2" fill="none"/>
+      <text x="387" y="236" text-anchor="middle" font-size="7.2" fill="#526072">actor de auditoría (1:N usuario_id — preservado al desactivar cuenta)</text>
+    </svg>
+    <div class="svg-cap">Figura 2. Diagrama Entidad-Relación de la base de datos PostgreSQL 16 (backend/db/001_schema.sql).</div>
+  </div>
+
+  <h3>5.1 Diccionario de restricciones e integridad</h3>
+  <table>
+    <thead><tr><th style="width:18%">Tabla</th><th style="width:26%">Restricción SQL</th><th>Justificación de negocio y seguridad</th></tr></thead>
+    <tbody>
+      <tr><td><code>usuarios</code></td><td><code>UNIQUE(email)</code></td><td>Impide duplicidad de cuentas (correo normalizado a minúsculas en el API).</td></tr>
+      <tr><td><code>usuarios</code></td><td><code>CHECK (rol IN ('admin','usuario'))</code></td><td>Evita escalamiento o valores de rol no reconocidos.</td></tr>
+      <tr><td><code>usuarios</code></td><td><code>version INT DEFAULT 0</code></td><td>Permite revocar todos los JWT vigentes al hacer logout, cambiar contraseña o desactivar cuenta.</td></tr>
+      <tr><td><code>usuarios</code></td><td><code>activo BOOLEAN DEFAULT TRUE</code></td><td>Habilita baja lógica reversible conservando integridad referencial con incidencias e historial.</td></tr>
+      <tr><td><code>incidencias</code></td><td><code>CHECK (length(trim(titulo)) &gt; 0)</code></td><td>Impide registrar títulos compuestos exclusivamente por espacios en blanco.</td></tr>
+      <tr><td><code>incidencias</code></td><td><code>CHECK (prioridad/estado IN ...)</code></td><td>Garantiza que solo existan los valores oficiales definidos en el dominio.</td></tr>
+      <tr><td><code>incidencias</code></td><td><code>CHECK (fecha_resolucion &gt;= fecha_registro)</code></td><td>Protege la consistencia cronológica entre creación y resolución.</td></tr>
+      <tr><td><code>historial</code></td><td><code>ON DELETE CASCADE</code> (incidencia)</td><td>Al eliminar una incidencia (solo <code>admin</code>) no quedan eventos huérfanos en auditoría.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 Estrategia de transacciones y persistencia</h3>
+  <p>En <code>backend/src/repositorio.ts</code>, tanto <code>crear()</code> como <code>guardar()</code> adquieren un cliente dedicado del pool de PostgreSQL y envuelven la escritura de la incidencia y sus eventos de historial en una transacción explícita (<code>BEGIN</code> → <code>INSERT/UPDATE</code> → <code>COMMIT</code>). Ante cualquier excepción se ejecuta <code>ROLLBACK</code> y se libera el cliente en <code>finally</code>, evitando estados a medias donde cambie un estado o responsable sin su registro correspondiente en <code>historial</code>.</p>
+  <p>Para el entorno de pruebas automatizadas, <code>tests/api.int.test.ts</code> ejecuta <code>DROP SCHEMA public CASCADE; CREATE SCHEMA public</code> seguido del archivo <code>001_schema.sql</code> en el bloque <code>beforeAll</code>. Por seguridad, tanto <code>README.md</code> como <code>test.sh</code> advierten explícitamente que <code>DATABASE_URL</code> debe apuntar siempre a una base temporal o desechable.</p>
+</div>
+
+<!-- ==================== PÁGINA 7: REGLAS DE NEGOCIO ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">6</span> Reglas de negocio y máquina de estados</h2>
+  <p>Las reglas críticas residen en el núcleo del dominio (<code>backend/src/incidencia.ts</code> y <code>backend/src/gestor.ts</code>), no solo en validaciones HTML del cliente. Así, cualquier petición directa mediante <code>curl</code>, Postman, Supertest o scripts externos queda sujeta exactamente a las mismas invariantes.</p>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 740 165" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#132a3a"/>
+        </marker>
+        <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#b65a12"/>
+        </marker>
+      </defs>
+      <!-- Initial dot -->
+      <circle cx="28" cy="70" r="8" fill="#132a3a"/>
+      <line x1="36" y1="70" x2="72" y2="70" stroke="#132a3a" stroke-width="1.8" marker-end="url(#ar2)"/>
+      <text x="54" y="61" text-anchor="middle" font-size="7.2" fill="#526072">new</text>
+
+      <!-- States -->
+      <rect x="76" y="45" width="122" height="50" rx="8" fill="#fdf3dc" stroke="#a86b00" stroke-width="2"/>
+      <text x="137" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#8c5900">Pendiente</text>
+      <text x="137" y="82" text-anchor="middle" font-size="7.5" fill="#8c5900">estado inicial</text>
+
+      <rect x="248" y="45" width="128" height="50" rx="8" fill="#e6f0f7" stroke="#1d64c0" stroke-width="2"/>
+      <text x="312" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#184e94">En proceso</text>
+      <text x="312" y="82" text-anchor="middle" font-size="7.5" fill="#184e94">limpia resolución</text>
+
+      <rect x="426" y="45" width="122" height="50" rx="8" fill="#e3f4ea" stroke="#24784a" stroke-width="2"/>
+      <text x="487" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d603b">Resuelta</text>
+      <text x="487" y="82" text-anchor="middle" font-size="7.5" fill="#1d603b">fija fecha_resolucion</text>
+
+      <rect x="598" y="45" width="122" height="50" rx="8" fill="#eef1f5" stroke="#647084" stroke-width="2"/>
+      <text x="659" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#465161">Cerrada</text>
+      <text x="659" y="82" text-anchor="middle" font-size="7.5" fill="#465161">solo lectura / inmutable</text>
+
+      <!-- Forward arrows -->
+      <line x1="198" y1="62" x2="244" y2="62" stroke="#132a3a" stroke-width="1.8" marker-end="url(#ar2)"/>
+      <text x="221" y="55" text-anchor="middle" font-size="7.2" fill="#132a3a">iniciar</text>
+
+      <line x1="376" y1="62" x2="422" y2="62" stroke="#132a3a" stroke-width="1.8" marker-end="url(#ar2)"/>
+      <text x="399" y="55" text-anchor="middle" font-size="7.2" fill="#132a3a">resolver</text>
+
+      <line x1="548" y1="62" x2="594" y2="62" stroke="#132a3a" stroke-width="1.8" marker-end="url(#ar2)"/>
+      <text x="571" y="55" text-anchor="middle" font-size="7.2" fill="#132a3a">cerrar</text>
+
+      <!-- Backward arrows -->
+      <line x1="248" y1="80" x2="202" y2="80" stroke="#647084" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#ar2)"/>
+      <text x="225" y="92" text-anchor="middle" font-size="7" fill="#526072">devolver</text>
+
+      <line x1="426" y1="80" x2="380" y2="80" stroke="#647084" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#ar2)"/>
+      <text x="403" y="92" text-anchor="middle" font-size="7" fill="#526072">retomar</text>
+
+      <!-- Reopen curved arrow -->
+      <path d="M 659 95 L 659 135 L 312 135 L 312 99" fill="none" stroke="#b65a12" stroke-width="1.8" marker-end="url(#arG)"/>
+      <text x="486" y="129" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#b65a12">Reapertura obligatoria para volver a editar o asignar (limpia fecha_resolucion)</text>
+      <text x="486" y="152" text-anchor="middle" font-size="7.5" fill="#9a242a">Transiciones prohibidas (ej. pendiente → cerrada): lanzan ReglaError y responden HTTP 400</text>
+    </svg>
+    <div class="svg-cap">Figura 3. Máquina de estados implementada en Incidencia.TRANSICIONES (backend/src/incidencia.ts).</div>
+  </div>
+
+  <h3>6.1 Catálogo completo de reglas de dominio</h3>
+  <table>
+    <thead><tr><th style="width:16%">Regla</th><th>Comportamiento exigido</th><th style="width:26%">Manejo de error</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RN-01 Título</strong></td><td>Recortado con <code>trim()</code>; mínimo 1 y máximo 150 caracteres.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
+      <tr><td><strong>RN-02 Prioridad</strong></td><td>Solo se aceptan <code>baja</code>, <code>media</code>, <code>alta</code> o <code>critica</code>.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
+      <tr><td><strong>RN-03 Cierre</strong></td><td>Una incidencia en estado <code>cerrada</code> no admite edición ni asignación de responsable.</td><td>Exige reapertura previa (HTTP 400)</td></tr>
+      <tr><td><strong>RN-04 Transiciones</strong></td><td>Solo se permiten las flechas del mapa <code>TRANSICIONES</code>; cualquier salto directo se rechaza.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
+      <tr><td><strong>RN-05 Resolución</strong></td><td><code>fechaResolucion</code> no puede ser anterior a <code>fechaRegistro</code>; al pasar a estado distinto de resuelta/cerrada se limpia.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
+      <tr><td><strong>RN-06 Eliminación</strong></td><td>Solo un usuario con rol <code>admin</code> puede eliminar incidencias mediante el gestor.</td><td><code>ReglaError</code> → HTTP 403</td></tr>
+      <tr><td><strong>RN-07 Asignación</strong></td><td>Solo <code>admin</code> puede asignar; el responsable debe existir en la tabla <code>usuarios</code>.</td><td>HTTP 403 (rol) / 400 (inexistente)</td></tr>
+      <tr><td><strong>RN-08 Atomicidad</strong></td><td><code>editar()</code> valida título y prioridad antes de mutar atributos o registrar historial, evitando cambios parciales.</td><td>Verificado por <code>CP-O02</code></td></tr>
+      <tr><td><strong>RN-09 Cuentas</strong></td><td>Un administrador no puede degradar su propio rol ni desactivar su propia cuenta activa.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
+      <tr><td><strong>RN-10 Baja lógica</strong></td><td>Desactivar un usuario incrementa <code>version</code>, bloquea login y preserva incidencias e historial.</td><td>Verificado por <code>CP-I09</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 Fragmento de validación atómica en <code>Incidencia</code></h3>
+  <pre>editar(u: Usuario, datos: { titulo?: string; prioridad?: string; descripcion?: string }) {
+  this.autorizar(u);
+  this.exigirAbierta();
+  // Validar todo antes de modificar, para no dejar cambios a medias
+  const titulo = datos.titulo === undefined ? this.titulo : validarTitulo(datos.titulo);
+  const prioridad = datos.prioridad === undefined ? this.prioridad : validarPrioridad(datos.prioridad);
+  this.registrar(u, `Edición: "${this.titulo}" (${this.prioridad}) → "${titulo}" (${prioridad})`);
+  Object.assign(this, { titulo, prioridad, descripcion: datos.descripcion ?? this.descripcion });
+}</pre>
+</div>
+
+<!-- ==================== PÁGINA 8: CONTRATO DE API ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">7</span> Contrato completo de API REST y errores</h2>
+  <p>La API REST expone 20 operaciones HTTP en formato JSON bajo <code>/api</code>, más el endpoint operativo <code>/health</code> (21 en total). Todas las rutas protegidas pasan por el middleware de verificación JWT que confirma firma, expiración, coincidencia de <code>version</code> y estado <code>activo = TRUE</code> en PostgreSQL en cada solicitud.</p>
+
+  <table class="compact">
+    <thead><tr><th style="width:8%">Método</th><th style="width:27%">Ruta</th><th style="width:12%">Acceso</th><th>Descripción / Contrato</th><th style="width:16%">Códigos HTTP</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET</code></td><td><code>/health</code></td><td>Pública</td><td>Ejecuta <code>SELECT 1</code> para comprobar salud de la API y la base de datos.</td><td>200, 503</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/registro</code></td><td>Pública</td><td>Alta de usuario (<code>nombre, email, password</code> 8–72 chars). Hashea con bcrypt cost 10.</td><td>201, 400, 409</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/login</code></td><td>Pública</td><td>Valida credenciales de cuenta activa y retorna <code>{token, rol, nombre}</code> (JWT 2 h).</td><td>200, 401</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/logout</code></td><td>Autenticado</td><td>Incrementa <code>usuarios.version</code> para revocar de inmediato el token activo.</td><td>204, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/perfil</code></td><td>Autenticado</td><td>Retorna <code>id, nombre, email, rol</code> del usuario autenticado (sin hash).</td><td>200, 401</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/api/perfil</code></td><td>Autenticado</td><td>Actualiza el nombre propio (1–100 chars); el correo permanece inmutable.</td><td>200, 400, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/usuarios</code></td><td>Autenticado</td><td>Lista <code>id, nombre, rol, activo</code> para filtros y resolución de responsables.</td><td>200, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/admin/usuarios</code></td><td>Admin</td><td>Listado administrativo completo incluyendo <code>email</code>, rol y estado activo.</td><td>200, 401, 403</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/admin/usuarios</code></td><td>Admin</td><td>Crea cuenta con rol <code>usuario</code> o <code>admin</code> validando correo único.</td><td>201, 400, 403, 409</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/api/admin/usuarios/:id</code></td><td>Admin</td><td>Edita nombre, correo, rol, clave o estado <code>activo</code>; revoca sesiones si cambia clave o desactiva.</td><td>200, 400, 403, 404, 409</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/api/admin/usuarios/:id</code></td><td>Admin</td><td>Desactivación lógica reversible (<code>activo=FALSE, version+=1</code>); protege la propia cuenta.</td><td>200, 400, 403, 404</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/actividad</code></td><td>Autenticado</td><td>Devuelve los 10 eventos más recientes del historial unidos con título y actor.</td><td>200, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/indicadores</code></td><td>Autenticado</td><td>Devuelve <code>total</code>, <code>porEstado</code> y <code>porPrioridad</code> para el Resumen.</td><td>200, 401</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/incidencias</code></td><td>Autenticado</td><td>Crea incidencia en estado <code>pendiente</code> e inserta evento <em>Incidencia creada</em>.</td><td>201, 400, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/incidencias</code></td><td>Autenticado</td><td>Lista incidencias admitiendo query params <code>estado</code>, <code>prioridad</code>, <code>responsableId</code>.</td><td>200, 400, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/incidencias/:id</code></td><td>Autenticado</td><td>Devuelve el detalle completo de una incidencia por ID entero positivo.</td><td>200, 400, 401, 404</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/incidencias/:id/historial</code></td><td>Autenticado</td><td>Retorna cronológicamente los eventos de auditoría (<code>usuario_id, detalle, fecha</code>).</td><td>200, 400, 401, 404</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/api/incidencias/:id</code></td><td>Autorizado</td><td>Edita título, descripción y/o prioridad de una incidencia no cerrada.</td><td>200, 400, 403, 404</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/api/incidencias/:id/estado</code></td><td>Autorizado</td><td>Aplica transición válida y registra el cambio en historial.</td><td>200, 400, 403, 404</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/api/incidencias/:id/responsable</code></td><td>Admin</td><td>Asigna un usuario registrado a una incidencia abierta.</td><td>204, 400, 403, 404</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/api/incidencias/:id</code></td><td>Admin</td><td>Elimina definitivamente la incidencia y su historial por cascada.</td><td>204, 400, 403, 404</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.1 Mapeo centralizado de errores y observabilidad JSON</h3>
+  <p>Al final de <code>backend/src/app.ts</code>, un manejador global traduce excepciones de dominio (<code>ReglaError</code>) a códigos semánticos: patrones <em>no encontrado/no encontrada</em> devuelven <strong>404</strong>; mensajes de <em>autorización/administrador</em> devuelven <strong>403</strong>; cualquier otra violación de negocio devuelve <strong>400</strong>; y las colisiones únicas PostgreSQL (<code>23505</code>) devuelven <strong>409</strong>. Los errores inesperados se registran en stderr sin filtrar trazas internas al cliente.</p>
+  <pre>{ "metodo": "POST", "ruta": "/api/registro", "estado": 201, "ms": 62 }
+{ "metodo": "GET",  "ruta": "/api/admin/usuarios", "estado": 403, "ms": 1 }
+{ "metodo": "DELETE", "ruta": "/api/admin/usuarios/3", "estado": 200, "ms": 1 }
+{ "metodo": "GET",  "ruta": "/health", "estado": 200, "ms": 0 }</pre>
+  <div class="callout ok"><strong>Privacidad en logs:</strong> El middleware únicamente registra método, ruta, código HTTP y latencia en milisegundos. Nunca imprime encabezados <code>Authorization</code>, cuerpos JSON ni contraseñas.</div>
+</div>
+
+<!-- ==================== PÁGINA 9: METODOLOGÍA ÁGIL Y BACKLOG ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">8</span> Metodología ágil, backlog e Issues</h2>
+  <p>Se propuso el marco <strong>Kanban</strong> por adaptarse de forma natural a un equipo académico pequeño de cuatro integrantes con entregables paralelos de código, infraestructura, pruebas y documentación. El flujo de trabajo emplea cuatro columnas —<strong>Pendiente → En curso → En revisión → Hecho</strong>— bajo el principio de que una tarea solo pasa a <em>Hecho</em> cuando existe evidencia verificable asociada.</p>
+
+  <h3>8.1 Tablero / Backlog consolidado (B01–B12)</h3>
+  <table>
+    <thead><tr><th style="width:7%">ID</th><th style="width:9%">Prioridad</th><th>Tarea del backlog</th><th style="width:16%">Área</th><th style="width:28%">Estado verificable</th></tr></thead>
+    <tbody>
+      <tr><td><code>B01</code></td><td>Alta</td><td>Implementar dominio OO, reglas e historial</td><td>API / QA</td><td><span class="badge b-ok">Hecho</span> 17 unit tests (100 % líneas)</td></tr>
+      <tr><td><code>B02</code></td><td>Alta</td><td>Implementar API REST y persistencia PostgreSQL</td><td>API</td><td><span class="badge b-ok">Hecho</span> 21 rutas + transacciones</td></tr>
+      <tr><td><code>B03</code></td><td>Alta</td><td>Implementar login, registro, roles y logout revocable</td><td>API</td><td><span class="badge b-ok">Hecho</span> bcrypt + JWT + version</td></tr>
+      <tr><td><code>B04</code></td><td>Alta</td><td>Entregar dashboard, filtros y ciclo de incidencias</td><td>Frontend</td><td><span class="badge b-ok">Hecho</span> DF-002/DF-003 corregidos</td></tr>
+      <tr><td><code>B05</code></td><td>Alta</td><td>Contenerizar web, API y DB en ambientes aislados</td><td>DevOps</td><td><span class="badge b-ok">Hecho</span> dev/test/prod validados</td></tr>
+      <tr><td><code>B06</code></td><td>Alta</td><td>Ejecutar suite unitaria e integración en CI/CD</td><td>QA / DevOps</td><td><span class="badge b-ok">Hecho</span> 5 jobs en verde</td></tr>
+      <tr><td><code>B07</code></td><td>Alta</td><td>Agregar CRUD usuarios, perfil y actividad reciente</td><td>API / Frontend</td><td><span class="badge b-ok">Hecho</span> CP-I06..I09 + capturas</td></tr>
+      <tr><td><code>B08</code></td><td>Alta</td><td>Formalizar plan y matriz mínima de 25 casos</td><td>QA</td><td><span class="badge b-ok">Hecho</span> 41 casos en matriz</td></tr>
+      <tr><td><code>B09</code></td><td>Alta</td><td>Ejecutar carga 20 VU × 180 s y estrés 20/40/60</td><td>DevOps / QA</td><td><span class="badge b-ok">Hecho</span> Reportes HTML y JTL</td></tr>
+      <tr><td><code>B10</code></td><td>Media</td><td>Revisar alertas de dependencias con <code>npm audit</code></td><td>API / CI</td><td><span class="badge b-info">En CI</span> Bloqueo prod + JSON dev</td></tr>
+      <tr><td><code>B11</code></td><td>Media</td><td>Capturar evidencia visual con menú Usuarios</td><td>Frontend</td><td><span class="badge b-ok">Hecho</span> 7 capturas 2× Retina</td></tr>
+      <tr><td><code>B12</code></td><td>Media</td><td>Completar informe (20 pág.), README y roles</td><td>Equipo</td><td><span class="badge b-ok">Hecho</span> PDF 20 pág. y roles actualizados</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 Estandarización de trazabilidad en GitHub (Issues y PRs)</h3>
+  <p>Dado que el repositorio remoto carecía de Issues y plantillas de contribución, se incorporó la siguiente estructura dentro de <code>.github/</code> para formalizar la trazabilidad de defectos, mejoras y revisión por pares:</p>
+  <table>
+    <thead><tr><th style="width:36%">Archivo de plantilla</th><th>Propósito en el flujo de trabajo</th></tr></thead>
+    <tbody>
+      <tr><td><code>.github/ISSUE_TEMPLATE/bug_report.yml</code></td><td>Formulario estructurado para defectos: módulo, severidad, pasos de reproducción, esperado vs. obtenido y caso <code>CP-*</code>.</td></tr>
+      <tr><td><code>.github/ISSUE_TEMPLATE/feature_request.yml</code></td><td>Formulario para tareas del backlog (<code>B*</code>) y requerimientos (<code>RF/RNF</code>) con criterios de aceptación verificables.</td></tr>
+      <tr><td><code>.github/ISSUE_TEMPLATE/qa_task.yml</code></td><td>Formulario dedicado a actividades de V&amp;V, rendimiento JMeter, auditoría npm, Docker y CI/CD.</td></tr>
+      <tr><td><code>.github/ISSUE_TEMPLATE/config.yml</code></td><td>Habilita configuración estándar de plantillas en la interfaz de GitHub Issues.</td></tr>
+      <tr><td><code>.github/pull_request_template.md</code></td><td>Lista de control obligatoria previa a merge: vínculo <code>Closes #</code>, LF sin CRLF, sin secretos/logs, tests y Actions en verde.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>Nota sobre historial de Git e Issues remotos:</strong> Este informe no fabrica actas de reunión ni historial retrospectivo. Los defectos, riesgos abiertos y tareas pendientes se registran como Issues con <code>scripts/crear_issues.sh</code>; los ya resueltos se cierran enlazando su commit o evidencia.
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 10: INFRAESTRUCTURA Y AUTOMATIZACIÓN ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">9</span> Infraestructura, ambientes y automatización</h2>
+  <p>IncidentFlow separa explícitamente los ambientes <code>dev</code>, <code>test</code> y <code>prod</code> local mediante archivos <code>envs/*.env</code> (ignorados por Git) y proyectos Compose independientes (<code>incidentflow-dev</code>, <code>incidentflow-test</code>, <code>incidentflow-prod</code>). Solo las plantillas vacías <code>*.env.example</code> se versionan en el repositorio.</p>
+
+  <table>
+    <thead><tr><th>Ambiente</th><th>Proyecto Compose</th><th class="num">Puerto Web</th><th class="num">Puerto API</th><th>Publicación PostgreSQL</th><th>Propósito</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DEV</strong></td><td><code>incidentflow-dev</code></td><td class="num">8080</td><td class="num">3000</td><td><code>127.0.0.1:${DB_HOST_PORT:-5432}</code></td><td>Desarrollo local, depuración y JMeter</td></tr>
+      <tr><td><strong>TEST</strong></td><td><code>incidentflow-test</code></td><td class="num">8081</td><td class="num">3001</td><td>Solo red interna Compose</td><td>Validación aislada de despliegue y fallos</td></tr>
+      <tr><td><strong>PROD (demo)</strong></td><td><code>incidentflow-prod</code></td><td class="num">80 (8082 alt.)</td><td class="num">3002</td><td>Solo red interna Compose</td><td>Demostración local (no HTTPS público)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.1 Scripts de automatización (permisos ejecutables <code>+x</code> y LF)</h3>
+  <table>
+    <thead><tr><th style="width:28%">Script</th><th style="width:26%">Uso típico</th><th>Función automatizada</th></tr></thead>
+    <tbody>
+      <tr><td><code>setup.sh</code></td><td><code>bash setup.sh</code></td><td>Verifica <code>node</code>, <code>npm</code>, <code>openssl</code> y Docker; genera secretos aleatorios por ambiente sin sobrescribir <code>.env</code> existentes y ejecuta <code>npm ci</code>.</td></tr>
+      <tr><td><code>run.sh</code></td><td><code>bash run.sh dev [up|down|logs|ps]</code></td><td>Controla el ciclo de vida del ambiente seleccionado esperando los healthchecks (<code>--wait</code>) y respetando <code>WEB_PORT</code>.</td></tr>
+      <tr><td><code>test.sh</code></td><td><code>bash test.sh</code></td><td>Levanta un PostgreSQL 16 temporal en Docker (o usa <code>TEST_DATABASE_URL</code>), compila backend/frontend y corre pruebas unitarias y de integración.</td></tr>
+      <tr><td><code>scripts/simular_fallo.sh</code></td><td><code>bash scripts/simular_fallo.sh dev</code></td><td>Detiene el contenedor <code>db</code>, comprueba caída en <code>/health</code>, imprime logs de la API, reinicia <code>db</code> y espera la recuperación HTTP 200.</td></tr>
+      <tr><td><code>performance/run.sh</code></td><td><code>bash performance/run.sh [smoke|load|stress]</code></td><td>Inyecta credenciales en CSV temporal (eliminado en <code>EXIT</code>) y ejecuta JMeter 5.6.3 generando JTL y reporte HTML.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.2 Corrección definitiva de CRLF y limpieza de repositorio</h3>
+  <p>Se auditó la totalidad de archivos rastreados por Git para eliminar inconsistencias entre Windows/macOS/Linux (CRLF vs. LF):</p>
+  <ul>
+    <li><strong><code>.gitattributes</code> ampliado:</strong> fija explícitamente <code>text eol=lf</code> para scripts (<code>*.sh</code>), código fuente (<code>*.ts, *.tsx, *.js, *.json, *.css, *.html, *.sql</code>), configuración (<code>*.yml, *.yaml, Dockerfile, *.conf, *.env.example</code>) y documentación (<code>*.md, *.txt</code>); además marca explícitamente como <code>binary</code> imágenes (<code>*.png, *.jpg, *.ico</code>), PDF y fuentes tipográficas de los reportes JMeter (<code>*.ttf, *.otf, *.eot, *.woff, *.woff2</code>).</li>
+    <li><strong><code>.editorconfig</code> añadido:</strong> estandariza <code>charset = utf-8</code>, <code>end_of_line = lf</code>, <code>insert_final_newline = true</code> e indentación de 2 espacios para cualquier editor del equipo.</li>
+    <li><strong>Normalización de formato:</strong> se reformateó <code>frontend/package.json</code> con salto de línea final LF y se asignó permiso de ejecución <code>+x</code> a los 5 scripts Bash.</li>
+    <li><strong>Limpieza de archivos locales:</strong> se retiró el rastreo de <code>jmeter.log</code> (que contenía rutas y hostname local) alineándolo con <code>.gitignore</code> (<code>*.log</code>). Se confirmó que cero archivos de texto del proyecto contienen bytes <code>
+</code>.</li>
+  </ul>
+</div>
+
+<!-- ==================== PÁGINA 11: CI/CD GITHUB ACTIONS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">10</span> Pipeline CI/CD completo en GitHub Actions</h2>
+  <p>El workflow <code>.github/workflows/ci.yml</code> se amplió de un solo job básico a un <strong>pipeline CI/CD completo de 5 jobs</strong> disparado en <code>push</code> a <code>main</code>, <code>pull_request</code> hacia <code>main</code> y ejecución manual (<code>workflow_dispatch</code> con selector de ambiente). Incorpora control de concurrencia (<code>cancel-in-progress: true</code>), permisos mínimos (<code>contents: read</code>), caché de dependencias npm, artefactos descargables y resumen ejecutivo automático en <code>$GITHUB_STEP_SUMMARY</code>.</p>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 740 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+      <defs>
+        <marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#245c73"/>
+        </marker>
+      </defs>
+      <!-- Trigger -->
+      <rect x="10" y="72" width="100" height="58" rx="7" fill="#132a3a"/>
+      <text x="60" y="95" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Disparador</text>
+      <text x="60" y="109" text-anchor="middle" font-size="7.3" fill="#b7d7e2">push / PR (main)</text>
+      <text x="60" y="121" text-anchor="middle" font-size="7.3" fill="#b7d7e2">workflow_dispatch</text>
+
+      <!-- Stage 1 parallel jobs -->
+      <rect x="142" y="14" width="175" height="52" rx="6" fill="#fff" stroke="#245c73" stroke-width="1.8"/>
+      <text x="229" y="33" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#132a3a">1. Calidad, CRLF y Build</text>
+      <text x="229" y="46" text-anchor="middle" font-size="7.1" fill="#526072">LF check · bash -n · sin .env/.log</text>
+      <text x="229" y="57" text-anchor="middle" font-size="7.1" fill="#245c73">tsc + Vite · Artifact: build-dist</text>
+
+      <rect x="142" y="74" width="175" height="52" rx="6" fill="#fff" stroke="#24784a" stroke-width="1.8"/>
+      <text x="229" y="93" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1d603b">2. Pruebas (PG 16 efímero)</text>
+      <text x="229" y="106" text-anchor="middle" font-size="7.1" fill="#526072">17 unit (V8) + 17 int API/DB</text>
+      <text x="229" y="117" text-anchor="middle" font-size="7.1" fill="#24784a">Artifact: backend-coverage</text>
+
+      <rect x="142" y="134" width="175" height="52" rx="6" fill="#fff" stroke="#a86b00" stroke-width="1.8"/>
+      <text x="229" y="153" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#8c5900">3. Auditoría de seguridad</text>
+      <text x="229" y="166" text-anchor="middle" font-size="7.1" fill="#526072">npm audit --omit=dev (high)</text>
+      <text x="229" y="177" text-anchor="middle" font-size="7.1" fill="#a86b00">Artifact: npm-audit-reports</text>
+
+      <!-- Stage 2 -->
+      <rect x="358" y="34" width="186" height="80" rx="6" fill="#e6f0f7" stroke="#245c73" stroke-width="1.8"/>
+      <text x="451" y="54" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#132a3a">4. Docker, Compose y Smoke</text>
+      <text x="451" y="68" text-anchor="middle" font-size="7.1" fill="#465366">Config dev/test/prod · Build imágenes</text>
+      <text x="451" y="80" text-anchor="middle" font-size="7.1" fill="#465366">Web 200 · /health ok · Admin users 200</text>
+      <text x="451" y="92" text-anchor="middle" font-size="7.1" fill="#1d603b">Caída DB (503) → Recuperación (200)</text>
+      <text x="451" y="105" text-anchor="middle" font-size="6.9" fill="#526072">Cleanup garantizado (down -v)</text>
+
+      <!-- Stage 3 -->
+      <rect x="580" y="62" width="148" height="82" rx="6" fill="#132a3a" stroke="#132a3a" stroke-width="1.8"/>
+      <text x="654" y="83" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#fff">5. Empaquetado CD</text>
+      <text x="654" y="98" text-anchor="middle" font-size="7.1" fill="#d6e7ee">solo push main / manual</text>
+      <text x="654" y="112" text-anchor="middle" font-size="7.1" fill="#9ecbd8">release-manifest.json</text>
+      <text x="654" y="124" text-anchor="middle" font-size="7.1" fill="#9ecbd8">+ dist + compose*.yaml</text>
+      <text x="654" y="136" text-anchor="middle" font-size="6.9" fill="#6ec1d6">Retención: 30 días</text>
+
+      <!-- Lines -->
+      <path d="M 110 92 L 140 40" stroke="#245c73" stroke-width="1.5" fill="none" marker-end="url(#arC)"/>
+      <line x1="110" y1="100" x2="138" y2="100" stroke="#245c73" stroke-width="1.5" marker-end="url(#arC)"/>
+      <path d="M 110 108 L 140 160" stroke="#245c73" stroke-width="1.5" fill="none" marker-end="url(#arC)"/>
+
+      <path d="M 317 40 L 354 62" stroke="#245c73" stroke-width="1.5" fill="none" marker-end="url(#arC)"/>
+      <path d="M 317 100 L 354 84" stroke="#245c73" stroke-width="1.5" fill="none" marker-end="url(#arC)"/>
+
+      <path d="M 544 74 L 576 92" stroke="#245c73" stroke-width="1.5" fill="none" marker-end="url(#arC)"/>
+      <path d="M 317 160 L 558 160 L 576 118" stroke="#a86b00" stroke-width="1.5" fill="none" marker-end="url(#arC)"/>
+    </svg>
+    <div class="svg-cap">Figura 4. Flujo de dependencias y artefactos del workflow .github/workflows/ci.yml.</div>
+  </div>
+
+  <h3>10.1 Detalle de validaciones y artefactos por job</h3>
+  <table>
+    <thead><tr><th style="width:22%">Job</th><th style="width:16%">Depende de</th><th>Controles ejecutados</th><th style="width:22%">Artefacto generado</th></tr></thead>
+    <tbody>
+      <tr><td><code>calidad-y-build</code></td><td>—</td><td>Chequeo Python anti-CRLF y anti-<code>.env/.log</code> rastreados, <code>bash -n</code> en 5 scripts, <code>npm ci</code>, <code>tsc</code> backend y <code>tsc &amp;&amp; vite build</code> frontend.</td><td><code>build-dist</code> (14 días)</td></tr>
+      <tr><td><code>pruebas</code></td><td>—</td><td>Servicio <code>postgres:16-alpine</code> con healthcheck, suite unitaria con cobertura V8 y suite de integración API + PostgreSQL real.</td><td><code>backend-coverage</code> (14 días)</td></tr>
+      <tr><td><code>seguridad</code></td><td>—</td><td><code>npm audit --omit=dev --audit-level=high</code> bloqueante en producción y exportación JSON de vulnerabilidades de desarrollo.</td><td><code>npm-audit-reports</code> (14 días)</td></tr>
+      <tr><td><code>docker-y-smoke</code></td><td>calidad + pruebas</td><td>Validación <code>compose config</code> (dev/test/prod), build de imágenes, login admin, <code>/api/admin/usuarios</code> HTTP 200 y simulación real de caída (503) / recuperación (200) de DB.</td><td>Logs en caso de fallo</td></tr>
+      <tr><td><code>entrega-continua</code></td><td>seguridad + docker</td><td>Genera <code>release-manifest.json</code> (SHA, rama, fecha UTC, URL del run), tabla resumen en Actions y empaqueta artefactos + Compose.</td><td><code>incidentflow-release-&lt;sha&gt;</code> (30 días)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>10.2 Criterios de aceptación del workflow</h3>
+  <ul>
+    <li>Cada <code>push</code> a <code>main</code> debe completar los 5 jobs en estado <strong>Success (verde)</strong>, sin omitir las pruebas de integración ni el smoke test.</li>
+    <li>La validación YAML del workflow y de las plantillas de Issues fue ejecutada localmente con éxito (<code>YAML OK</code>) junto con <code>bash -n</code> en todos los scripts.</li>
+    <li><strong>Verificación remota:</strong> los 5 jobs terminaron correctamente en 2 min 33 s sobre el commit <code>0338ee8</code>. Captura y enlace en la sección 17.</li>
+  </ul>
+</div>
+
+<!-- ==================== PÁGINA 12: SEGURIDAD ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">11</span> Seguridad, privacidad y análisis de amenazas</h2>
+  <p>El diseño de seguridad aplica defensa en profundidad en las capas de autenticación, autorización, persistencia y operación en contenedores, reconociendo explícitamente los límites propios de una entrega académica local.</p>
+
+  <h3>11.1 Controles de seguridad implementados</h3>
+  <table>
+    <thead><tr><th style="width:24%">Área</th><th>Control implementado</th><th style="width:26%">Archivo / Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>Almacenamiento de claves</td><td>Hash adaptativo con <code>bcryptjs</code> (factor de costo 10). Nunca se devuelve <code>password_hash</code> en respuestas JSON ni se registra en logs.</td><td><code>app.ts</code>, <code>server.ts</code>, CP-I01</td></tr>
+      <tr><td>Sesiones JWT revocables</td><td>JWT firmado con expiración de 2 h que incluye <code>id</code> y <code>version</code>. Cada petición verifica <code>version</code> y <code>activo=TRUE</code> en DB; logout, cambio de clave y desactivación incrementan <code>version</code>.</td><td><code>app.ts</code> (lín. 52–68, 125–151), CP-S02, CP-I09</td></tr>
+      <tr><td>Autorización (RBAC)</td><td>Middleware <code>soloAdmin</code> en rutas administrativas y validación de autor/responsable/admin dentro de <code>Incidencia</code> y <code>GestorIncidencias</code>. La UI oculta opciones pero el servidor decide.</td><td><code>app.ts</code>, <code>incidencia.ts</code>, CP-I05, CP-S04</td></tr>
+      <tr><td>Prevención de inyección SQL</td><td>Todas las consultas emplean parámetros posicionales (<code>$1, $2, ...</code>). En <code>PATCH /api/admin/usuarios/:id</code> los nombres de columna proceden de una lista blanca fija.</td><td><code>app.ts</code> (lín. 102–138), <code>repositorio.ts</code></td></tr>
+      <tr><td>Protección anti-bloqueo</td><td>El administrador activo no puede cambiar su propio rol ni desactivar su propia cuenta desde los endpoints administrativos.</td><td>CP-I07, CP-I08</td></tr>
+      <tr><td>Contenedores endurecidos</td><td>La imagen final del backend ejecuta bajo usuario no-root (<code>USER node</code>) y omite <code>devDependencies</code>.</td><td><code>backend/Dockerfile</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.2 Matriz de amenazas consideradas y mitigaciones</h3>
+  <table>
+    <thead><tr><th style="width:24%">Amenaza</th><th style="width:12%">Riesgo</th><th>Mitigación actual</th><th>Trabajo futuro (producción)</th></tr></thead>
+    <tbody>
+      <tr><td>Exposición de secretos en historial Git</td><td><span class="badge b-bad">Alto</span></td><td><code>envs/*.env</code> ignorados en <code>.gitignore</code> y retirados en commit <code>48fc596</code>; CI bloquea cualquier <code>.env</code> rastreado.</td><td>Los secretos se rotaron el 30-12-2026. Queda decidir si se reescribe el historial.</td></tr>
+      <tr><td>Uso de token tras logout o baja</td><td><span class="badge b-ok">Mitigado</span></td><td>Invalidación inmediata en servidor mediante <code>usuarios.version</code> y bandera <code>activo</code>.</td><td>Añadir refresh tokens y lista de revocación distribuida si escala a múltiples réplicas.</td></tr>
+      <tr><td>Vulnerabilidades en paquetes npm</td><td><span class="badge b-warn">Medio</span></td><td>Auditoría de producción registró 0 hallazgos; CI bloquea severidad <code>high/critical</code> en prod y exporta JSON completo de dev.</td><td>Revisar las 7 alertas de desarrollo reportadas previamente (<code>RT-001</code>) y actualizar de forma compatible.</td></tr>
+      <tr><td>Fuerza bruta sobre <code>/api/login</code></td><td><span class="badge b-warn">Medio</span></td><td>Factor de costo bcrypt 10 y mensajes genéricos (<em>Credenciales incorrectas</em>) sin revelar si el correo existe.</td><td>Incorporar <em>rate limiting</em> en Nginx/Express y bloqueo temporal por IP.</td></tr>
+      <tr><td>Intercepción en red (HTTP plano)</td><td><span class="badge b-warn">Medio</span></td><td>API y PostgreSQL limitados a <code>127.0.0.1</code> o a la red interna de Compose. La web sí es accesible desde la red local.</td><td>Terminación TLS/HTTPS con certificados renovables y cabeceras HSTS/CSP.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Advertencia sobre secretos históricos (<code>RT-005</code>):</strong> Aunque <code>envs/dev.env</code>, <code>envs/test.env</code> y <code>envs/prod.env</code> ya no están en el árbol actual ni se volverán a subir gracias a <code>.gitignore</code> y al chequeo del workflow CI/CD, el commit inicial <code>705c22b</code> conserva su contenido. Las contraseñas y claves JWT de los tres ambientes se rotaron el 30-12-2026, por lo que los valores publicados ya no sirven en el equipo de desarrollo. Los demás integrantes deben regenerar sus archivos locales.
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 13: ESTRATEGIA V&V Y RESULTADOS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">12</span> Estrategia de V&amp;V y resultados automatizados</h2>
+  <p>La estrategia de Verificación y Validación combina cinco niveles complementarios: <strong>pruebas unitarias de dominio</strong> (aislando reglas con un doble de repositorio), <strong>pruebas de integración/API</strong> contra PostgreSQL real, <strong>pruebas de sistema</strong> (flujos HTTP completos y salud), <strong>pruebas negativas y de valores límite</strong>, y <strong>pruebas de rendimiento</strong> en JMeter.</p>
+
+  <h3>12.1 Criterios de entrada y salida</h3>
+  <div class="two-col">
+    <div class="callout" style="margin:0">
+      <strong>Criterios de entrada</strong>
+      <ul style="margin-bottom:0">
+        <li>Dependencias instaladas con <code>npm ci</code>.</li>
+        <li>Compilación TypeScript y Vite sin errores.</li>
+        <li>Instancia PostgreSQL limpia disponible.</li>
+        <li>Scripts Bash verificados con <code>bash -n</code> y LF.</li>
+      </ul>
+    </div>
+    <div class="callout ok" style="margin:0">
+      <strong>Criterios de salida</strong>
+      <ul style="margin-bottom:0">
+        <li>100 % de pruebas unitarias e integración en verde.</li>
+        <li>Web HTTP 200 y <code>/health</code> devuelve <code>estado: ok</code>.</li>
+        <li>p95 de carga (20 VU × 180 s) &lt; 2000 ms (RNF02).</li>
+        <li>Defectos hallados corregidos o documentados.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>12.2 Cobertura V8 de dominio — ejecución del 30-12-2026</h3>
+  <table>
+    <thead><tr><th>Archivo evaluado</th><th class="num">% Sentencias</th><th class="num">% Ramas</th><th class="num">% Funciones</th><th class="num">% Líneas</th><th>Líneas con rama parcial</th></tr></thead>
+    <tbody>
+      <tr><td><code>backend/src/gestor.ts</code></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>Ninguna</td></tr>
+      <tr><td><code>backend/src/incidencia.ts</code></td><td class="num"><strong>100 %</strong></td><td class="num">93.93 %</td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>56, 74</td></tr>
+      <tr><td><strong>Total núcleo de dominio</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>95.83 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:8pt;color:#526072"><em>Nota metodológica:</em> Esta cobertura mide específicamente los dos archivos de lógica de negocio configurados en el script <code>npm test</code>; no pretende representar el 100 % de las capas de transporte o interfaz.</p>
+
+  <h3>12.3 Evidencia de ejecución local (30-12-2026)</h3>
+  <pre># 1. Build backend + Pruebas unitarias (Vitest v3.2.7)
+✓ tests/dominio.test.ts (17 tests) 5ms
+  Test Files  1 passed (1)  |  Tests  17 passed (17)  |  Duration  250ms
+
+# 2. Pruebas de integración contra PostgreSQL temporal (127.0.0.1:55433)
+✓ tests/api.int.test.ts (17 tests) 625ms
+  CP-I01..I09 (registro hash, login, CRUD, historial, permisos, perfil, admin usuarios, revocación)
+  CP-S01..S06 (health, logout, actividad, RBAC admin, duplicidad, filtros)
+  CP-N05..N06 (perfil vacío, incidencia sin título)
+  Test Files  1 passed (1)  |  Tests  17 passed (17)  |  Duration  1.01s
+
+# 3. Build frontend tras corrección de DF-002 y DF-003 (tsc &amp;&amp; vite build)
+✓ 2254 modules transformed.
+dist/index.html                   0.47 kB │ gzip:  0.34 kB
+dist/assets/index-D9cy8P5I.css    4.29 kB │ gzip:  1.54 kB
+dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
+✓ built in 1.18s</pre>
+
+  <h3>12.4 Resumen de validación de despliegue multi-ambiente</h3>
+  <table>
+    <thead><tr><th>Comprobación</th><th>Ambiente</th><th>Resultado registrado</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Validación <code>docker compose config --quiet</code></td><td>dev / test / prod</td><td>Sin errores sintácticos ni de variables requeridas</td><td><span class="badge b-ok">Pasó</span></td></tr>
+      <tr><td>Acceso web y salud API</td><td>DEV (8080/3000)</td><td>Web HTTP 200 · <code>/health</code> 200 <code>{"estado":"ok"}</code></td><td><span class="badge b-ok">Pasó</span></td></tr>
+      <tr><td>Acceso web y salud API</td><td>TEST (8081/3001)</td><td>Web HTTP 200 · <code>/health</code> 200 · DB aislada</td><td><span class="badge b-ok">Pasó</span></td></tr>
+      <tr><td>Acceso web y salud API</td><td>PROD demo (8082/3002)</td><td>Web HTTP 200 · <code>/health</code> 200 · DB aislada</td><td><span class="badge b-ok">Pasó</span></td></tr>
+      <tr><td>Simulación de caída y recuperación de DB</td><td>DEV / TEST</td><td>Al detener DB: <code>/health</code> 503 · Al iniciar: 200</td><td><span class="badge b-ok">Pasó</span></td></tr>
+      <tr><td>Calidad LF, <code>bash -n</code> y YAML</td><td>Repositorio completo</td><td>0 CRLF en texto · 5 scripts y 7 YAML válidos</td><td><span class="badge b-ok">Pasó</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PÁGINA 14: MATRIZ DE 38 CASOS ==================== -->
+<div class="page" style="zoom:.92">
+  <h2 class="sec"><span class="num">13</span> Matriz completa de casos de prueba (41 casos)</h2>
+  <p>La matriz supera el mínimo de 25 casos requerido en la guía e integra pruebas <strong>unitarias (8)</strong>, <strong>integración (9)</strong>, <strong>sistema (9)</strong>, <strong>negativas/límite (8)</strong>, <strong>orientadas a objetos (3)</strong> y <strong>rendimiento (4)</strong>. Todos los casos automatizados pasaron en la ejecución del 30-12-2026 y los de rendimiento corresponden a los reportes JMeter del 28-12-2026.</p>
+
+  <table class="compact">
+    <thead><tr><th style="width:9%">ID</th><th style="width:10%">Req.</th><th style="width:27%">Objetivo / precondición</th><th style="width:24%">Resultado esperado</th><th style="width:20%">Estado / Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td><code>CP-U01</code></td><td>RF03, RF07</td><td>Crear incidencia con datos válidos</td><td>Inicia en estado <code>pendiente</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U02</code></td><td>RF03</td><td>Rechazar título vacío / espacios</td><td>Lanza <code>ReglaError</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U03</code></td><td>RF03</td><td>Rechazar prioridad inválida (<code>urgente</code>)</td><td>Lanza <code>ReglaError</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U04</code></td><td>RF05, RF07</td><td>Cambiar estado válido (pendiente → en_proceso)</td><td>Actualiza estado e historial</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U05</code></td><td>RF06</td><td>Asignar a usuario inexistente (ID 99)</td><td>Error y no invoca <code>guardar</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U06</code></td><td>RN-06</td><td>Restringir eliminación al rol admin</td><td>Usuario falla; admin elimina</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U07</code></td><td>RF08</td><td>Filtrar por estado, prioridad y responsable</td><td>Solo devuelve coincidencias</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U08</code></td><td>RF10</td><td>Calcular indicadores consolidados</td><td>Total y contadores consistentes</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-I01</code></td><td>RF01, RNF03</td><td>Registrar usuario y verificar hash en PG</td><td>201; hash bcrypt ≠ texto plano</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I02</code></td><td>RF02</td><td>Autenticar usuario válido</td><td>200 con token JWT</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I03</code></td><td>RF03, RF04</td><td>Crear y leer incidencia persistida</td><td>201 y GET conserva datos</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I04</code></td><td>RF07, RF09</td><td>Persistir cambio de estado e historial</td><td>200; 2 eventos registrados</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I05</code></td><td>RN-06</td><td>Prohibir borrado a usuario estándar</td><td>HTTP 403; registro permanece</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I06</code></td><td>RF01</td><td>Consultar y actualizar nombre de perfil</td><td>GET/PATCH 200; persiste cambio</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I07</code></td><td>RF11</td><td>Admin lista usuarios y edita roles (no propio)</td><td>200, 200, 400 (propio), 404</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I08</code></td><td>RF11</td><td>CRUD admin: duplicado y auto-protección</td><td>201, 200, 409, 400</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I09</code></td><td>RF11, RN-10</td><td>Desactivar/reactivar conservando trazabilidad</td><td>Revoca sesión; preserva historial</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S01</code></td><td>RNF01, RNF08</td><td>Comprobar salud de API y DB</td><td>HTTP 200 <code>estado: ok</code></td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S02</code></td><td>RF02</td><td>Cerrar sesión e invalidar token</td><td>204; petición posterior 401</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S03</code></td><td>RF09</td><td>Consultar actividad reciente</td><td>200 con eventos ordenados</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S04</code></td><td>RF11</td><td>Bloquear <code>/api/admin/usuarios</code> a no admin</td><td>HTTP 403</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S05</code></td><td>RF01</td><td>Evitar registro de correo duplicado</td><td>HTTP 409</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S06</code></td><td>RF08</td><td>Filtrar incidencias por prioridad en API</td><td>Todos los resultados = alta</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-S07</code></td><td>RF02–RF05</td><td>Flujo completo desde la interfaz web</td><td>Cada acción confirma su resultado</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
+      <tr><td><code>CP-S08</code></td><td>Usabilidad</td><td>Formulario sin título y vista móvil 390 px</td><td>No se envía; sin desborde</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
+      <tr><td><code>CP-S09</code></td><td>Compatib.</td><td>Chromium, Firefox y WebKit</td><td>30/30 comprobaciones</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
+      <tr><td><code>CP-N01</code></td><td>RN-03</td><td>No editar ni asignar incidencia cerrada</td><td>Error exige reabrir</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-N02</code></td><td>Seguridad</td><td>Rechazar edición por usuario ajeno</td><td>Error de autorización</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-N03</code></td><td>RF07</td><td>Rechazar transición pendiente → cerrada</td><td>Error de transición inválida</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-N04</code></td><td>RF04</td><td>Consultar incidencia inexistente</td><td>Error <em>no encontrada</em></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-N05</code></td><td>RF01</td><td>Rechazar nombre de perfil vacío en HTTP</td><td>HTTP 400; sin cambios</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-N06</code></td><td>RN-01</td><td>Rechazar alta HTTP sin título</td><td>HTTP 400; no se inserta</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-L01</code></td><td>RN-01</td><td>Frontera de longitud título: 150 vs. 151</td><td>150 acepta; 151 rechaza</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-L02</code></td><td>RN-05</td><td>Frontera fecha resolución: igual vs. −1 ms</td><td>Igual acepta; −1 ms rechaza</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-O01</code></td><td>RNF05</td><td>Reapertura limpia fecha resolución y habilita edición</td><td>Permite editar; fecha = undefined</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-O02</code></td><td>RNF05</td><td>Edición fallida no genera mutación parcial</td><td>Título conserva valor original</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-O03</code></td><td>RNF05</td><td>Interacción gestor ↔ repositorio simulado</td><td>Cambia dominio y llama <code>guardar</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-P01</code></td><td>RNF02</td><td>Carga 20 VU × 180 s (listado autenticado)</td><td>p95 &lt; 2000 ms (medido 25 ms)</td><td><span class="badge b-ok">Pasó</span> JMeter</td></tr>
+      <tr><td><code>CP-P02</code></td><td>RNF02</td><td>Estrés nivel 1: 20 VU × 60 s</td><td>Línea base (p95 18 ms, 0 err)</td><td><span class="badge b-ok">Pasó</span> JMeter</td></tr>
+      <tr><td><code>CP-P03</code></td><td>RNF02</td><td>Estrés nivel 2: 40 VU × 60 s</td><td>Escala lineal (p95 22 ms, 0 err)</td><td><span class="badge b-ok">Pasó</span> JMeter</td></tr>
+      <tr><td><code>CP-P04</code></td><td>RNF02</td><td>Estrés nivel 3: 60 VU × 60 s</td><td>p95 34 ms, máx. 2290 ms, 0 err</td><td><span class="badge b-warn">Pasó c/obs.</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== PÁGINA 15: RENDIMIENTO JMETER ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">14</span> Pruebas de carga y estrés (Apache JMeter 5.6.3)</h2>
+  <p>Se evaluó el cumplimiento de <strong>RNF02</strong> utilizando Apache JMeter 5.6.3 en modo no-GUI (<code>performance/listado.jmx</code>) contra el stack DEV en Docker Compose. Entorno de ejecución: macOS, Docker Desktop 29.9.2 (<code>aarch64</code>), 6 CPU lógicas y 8 GiB RAM. Cada hilo autentica una vez al inicio (<em>Iniciar sesión</em>) y ejecuta iterativamente consultas autenticadas a <code>GET /api/incidencias</code> (<em>Consultar listado</em>), permitiendo separar la latencia de bcrypt del login respecto a la latencia real de consulta.</p>
+
+  <h3>14.1 Métricas completas de <em>Consultar listado</em> (<code>statistics.json</code>)</h3>
+  <table>
+    <thead><tr><th>Escenario</th><th class="num">VU</th><th class="num">Dur.</th><th class="num">Muestras</th><th class="num">Errores</th><th class="num">Mín.</th><th class="num">Med.</th><th class="num">Prom.</th><th class="num">p90</th><th class="num">p95</th><th class="num">p99</th><th class="num">Máx.</th><th class="num">Req/s</th></tr></thead>
+    <tbody>
+      <tr><td>Smoke</td><td class="num">2</td><td class="num">5 s</td><td class="num">6</td><td class="num">0 %</td><td class="num">5 ms</td><td class="num">11 ms</td><td class="num">11.7 ms</td><td class="num">22 ms</td><td class="num">22 ms</td><td class="num">22 ms</td><td class="num">22 ms</td><td class="num">2.52</td></tr>
+      <tr><td><strong>Carga (RNF02)</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>180 s</strong></td><td class="num"><strong>3480</strong></td><td class="num"><strong>0 %</strong></td><td class="num">1 ms</td><td class="num">11 ms</td><td class="num">12.9 ms</td><td class="num">21 ms</td><td class="num"><strong>25 ms</strong></td><td class="num">40 ms</td><td class="num">69 ms</td><td class="num"><strong>19.71</strong></td></tr>
+      <tr><td>Estrés N1</td><td class="num">20</td><td class="num">60 s</td><td class="num">1135</td><td class="num">0 %</td><td class="num">2 ms</td><td class="num">9 ms</td><td class="num">9.9 ms</td><td class="num">15 ms</td><td class="num">18 ms</td><td class="num">30 ms</td><td class="num">44 ms</td><td class="num">19.77</td></tr>
+      <tr><td>Estrés N2</td><td class="num">40</td><td class="num">60 s</td><td class="num">2239</td><td class="num">0 %</td><td class="num">1 ms</td><td class="num">8 ms</td><td class="num">14.7 ms</td><td class="num">18 ms</td><td class="num">22 ms</td><td class="num">44 ms</td><td class="num">1073 ms</td><td class="num">38.75</td></tr>
+      <tr><td>Estrés N3</td><td class="num">60</td><td class="num">60 s</td><td class="num">3294</td><td class="num">0 %</td><td class="num">0 ms</td><td class="num">11 ms</td><td class="num">28.7 ms</td><td class="num">29 ms</td><td class="num">34 ms</td><td class="num">429 ms</td><td class="num">2290 ms</td><td class="num">57.01</td></tr>
+    </tbody>
+  </table>
+
+  <h3>14.2 Métricas separadas de <em>Iniciar sesión</em> (bcrypt cost 10)</h3>
+  <table>
+    <thead><tr><th>Escenario</th><th class="num">Logins</th><th class="num">Errores</th><th class="num">Promedio</th><th class="num">Mediana</th><th class="num">p95</th><th class="num">Máximo</th><th class="num">KB/s recibidos (Total)</th></tr></thead>
+    <tbody>
+      <tr><td>Carga 20 VU × 180 s</td><td class="num">20</td><td class="num">0 / 20</td><td class="num">890.8 ms</td><td class="num">861 ms</td><td class="num">1377 ms</td><td class="num">1396 ms</td><td class="num">7.45 KB/s</td></tr>
+      <tr><td>Estrés 20 VU × 60 s</td><td class="num">20</td><td class="num">0 / 20</td><td class="num">218.0 ms</td><td class="num">206 ms</td><td class="num">382 ms</td><td class="num">384 ms</td><td class="num">7.50 KB/s</td></tr>
+      <tr><td>Estrés 40 VU × 60 s</td><td class="num">40</td><td class="num">0 / 40</td><td class="num">751.0 ms</td><td class="num">782 ms</td><td class="num">1279 ms</td><td class="num">1313 ms</td><td class="num">14.71 KB/s</td></tr>
+      <tr><td>Estrés 60 VU × 60 s</td><td class="num">60</td><td class="num">0 / 60</td><td class="num">1333.2 ms</td><td class="num">1295 ms</td><td class="num">2391 ms</td><td class="num">2473 ms</td><td class="num">21.66 KB/s</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="svg-box">
+      <svg viewBox="0 0 340 195" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+        <text x="170" y="16" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#132a3a">Latencia listado (ms): Promedio, p95 y p99</text>
+        <!-- Grid -->
+        <line x1="40" y1="158" x2="322" y2="158" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="40" y1="30" x2="40" y2="158" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="40" y1="126" x2="322" y2="126" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+        <line x1="40" y1="94" x2="322" y2="94" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+        <line x1="40" y1="62" x2="322" y2="62" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+        <text x="35" y="161" text-anchor="end" font-size="7" fill="#647084">0</text>
+        <text x="35" y="129" text-anchor="end" font-size="7" fill="#647084">125</text>
+        <text x="35" y="97" text-anchor="end" font-size="7" fill="#647084">250</text>
+        <text x="35" y="65" text-anchor="end" font-size="7" fill="#647084">375</text>
+        <text x="35" y="34" text-anchor="end" font-size="7" fill="#647084">500</text>
+        <!-- Scale: 500ms = 128px => 0.256 px/ms -->
+        <!-- Carga 20 (12.9, 25, 40) -->
+        <rect x="56" y="154.7" width="14" height="3.3" fill="#245c73"/><rect x="71" y="151.6" width="14" height="6.4" fill="#1d64c0"/><rect x="86" y="147.8" width="14" height="10.2" fill="#b65a12"/>
+        <text x="78" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Carga 20</text>
+        <!-- Estres 20 (9.9, 18, 30) -->
+        <rect x="126" y="155.5" width="14" height="2.5" fill="#245c73"/><rect x="141" y="153.4" width="14" height="4.6" fill="#1d64c0"/><rect x="156" y="150.3" width="14" height="7.7" fill="#b65a12"/>
+        <text x="148" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Estrés 20</text>
+        <!-- Estres 40 (14.7, 22, 44) -->
+        <rect x="196" y="154.2" width="14" height="3.8" fill="#245c73"/><rect x="211" y="152.4" width="14" height="5.6" fill="#1d64c0"/><rect x="226" y="146.7" width="14" height="11.3" fill="#b65a12"/>
+        <text x="218" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Estrés 40</text>
+        <!-- Estres 60 (28.7, 34, 429) -->
+        <rect x="266" y="150.6" width="14" height="7.4" fill="#245c73"/><rect x="281" y="149.3" width="14" height="8.7" fill="#1d64c0"/><rect x="296" y="48.2" width="14" height="109.8" fill="#b65a12"/>
+        <text x="288" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Estrés 60</text>
+        <text x="303" y="44" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#b65a12">429</text>
+        <!-- Legend -->
+        <rect x="92" y="181" width="8" height="8" fill="#245c73"/><text x="103" y="188" font-size="7" fill="#526072">Prom.</text>
+        <rect x="140" y="181" width="8" height="8" fill="#1d64c0"/><text x="151" y="188" font-size="7" fill="#526072">p95</text>
+        <rect x="180" y="181" width="8" height="8" fill="#b65a12"/><text x="191" y="188" font-size="7" fill="#526072">p99 (cola)</text>
+      </svg>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 340 195" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+        <text x="170" y="16" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#132a3a">Throughput de listado (solicitudes/seg)</text>
+        <line x1="40" y1="158" x2="322" y2="158" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="40" y1="30" x2="40" y2="158" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="40" y1="126" x2="322" y2="126" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+        <line x1="40" y1="94" x2="322" y2="94" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+        <line x1="40" y1="62" x2="322" y2="62" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+        <text x="35" y="161" text-anchor="end" font-size="7" fill="#647084">0</text>
+        <text x="35" y="129" text-anchor="end" font-size="7" fill="#647084">15</text>
+        <text x="35" y="97" text-anchor="end" font-size="7" fill="#647084">30</text>
+        <text x="35" y="65" text-anchor="end" font-size="7" fill="#647084">45</text>
+        <text x="35" y="34" text-anchor="end" font-size="7" fill="#647084">60</text>
+        <!-- Scale: 60 req/s = 128px => 2.133 px/req -->
+        <rect x="60" y="116" width="38" height="42" rx="2" fill="#24784a"/>
+        <text x="79" y="111" text-anchor="middle" font-size="7.3" font-weight="bold" fill="#1d603b">19.71</text>
+        <text x="79" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Carga 20</text>
+
+        <rect x="130" y="115.8" width="38" height="42.2" rx="2" fill="#245c73"/>
+        <text x="149" y="111" text-anchor="middle" font-size="7.3" font-weight="bold" fill="#245c73">19.77</text>
+        <text x="149" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Estrés 20</text>
+
+        <rect x="200" y="75.3" width="38" height="82.7" rx="2" fill="#245c73"/>
+        <text x="219" y="70" text-anchor="middle" font-size="7.3" font-weight="bold" fill="#245c73">38.75</text>
+        <text x="219" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Estrés 40</text>
+
+        <rect x="270" y="36.4" width="38" height="121.6" rx="2" fill="#132a3a"/>
+        <text x="289" y="32" text-anchor="middle" font-size="7.3" font-weight="bold" fill="#132a3a">57.01</text>
+        <text x="289" y="170" text-anchor="middle" font-size="7" fill="#132a3a">Estrés 60</text>
+        <text x="180" y="187" text-anchor="middle" font-size="7" fill="#526072">Escalado casi lineal entre 20 y 60 VU con 0 % de errores HTTP</text>
+      </svg>
+    </div>
+  </div>
+
+  <h3>14.3 Interpretación técnica</h3>
+  <p>El escenario obligatorio de carga (<strong>20 VU × 180 s</strong>) superó ampliamente el criterio RNF02 con un <strong>p95 de 25 ms</strong> (80× por debajo del límite de 2000 ms) y <strong>0 errores en 3500 solicitudes</strong>. El throughput creció casi linealmente desde 19.71 req/s (20 VU) hasta 57.01 req/s (60 VU). A 60 VU apareció degradación en la cola estadística (<code>p99 = 429 ms</code>, máximo 2290 ms) debida principalmente a la contención inicial de CPU provocada por los 60 hashes simultáneos de <code>bcrypt</code> durante el arranque de rampa de 1 segundo.</p>
+</div>
+
+<!-- ==================== PÁGINA 16: EVIDENCIA VISUAL 1 ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">15</span> Evidencia visual actualizada de la aplicación</h2>
+  <p>Las siete capturas presentadas en las páginas 16 a 18 fueron tomadas el <strong>30 de diciembre de 2026</strong> directamente desde la compilación real del frontend y backend conectados a una instancia real de PostgreSQL (datos ficticios de demostración para TechSolutions). Todas las vistas autenticadas con rol administrador incluyen el menú <strong>Usuarios</strong> en la barra lateral y en la cabecera móvil.</p>
+
+  <h3>15.1 Pantalla de acceso (Inicio de sesión / Registro)</h3>
+  <figure>
+    <img src="capturas/login_escritorio.png" style="max-height:74mm">
+    <figcaption>Figura 5. Vista de acceso (login_escritorio.png, 1280×800 @2x): formulario accesible con validación HTML5 y alternancia a creación de cuenta.</figcaption>
+  </figure>
+
+  <h3>15.2 Resumen de la operación (con menú Usuarios y nombres resueltos)</h3>
+  <figure>
+    <img src="capturas/resumen_escritorio.png" style="max-height:110mm">
+    <figcaption>Figura 6. Dashboard principal (resumen_escritorio.png): menú lateral con <strong>Usuarios</strong>, 4 tarjetas KPI (2/3/2/1), barras por prioridad, actividad reciente con nombres resueltos tras corregir DF-003 e incidencias recientes.</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== PÁGINA 17: EVIDENCIA VISUAL 2 ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">15</span> Evidencia visual (continuación)</h2>
+  <h3>15.3 Listado de incidencias — Escritorio y diseño responsivo móvil</h3>
+  <div class="fig-grid-2">
+    <figure style="margin:0">
+      <img src="capturas/incidencias_escritorio.png">
+      <figcaption>Figura 7. Vista Incidencias en escritorio (1280×800): búsqueda por título, filtros por estado/prioridad/responsable, paginación y menú <strong>Usuarios</strong>.</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <img src="capturas/incidencias_celular.png" style="max-height:84mm">
+      <figcaption>Figura 8. Vista móvil responsiva (390×844) con tarjetas adaptadas y menú <strong>Usuarios</strong> visible.</figcaption>
+    </figure>
+  </div>
+
+  <h3 style="margin-top:10px">15.4 Modal de detalle, historial y preservación de usuario desactivado</h3>
+  <figure>
+    <img src="capturas/detalle_incidencia.png" style="max-height:104mm">
+    <figcaption>Figura 9. Detalle de la Incidencia 6 (detalle_incidencia.png): transiciones permitidas, edición, selector de responsable mostrando <strong>Diego Salazar (desactivado)</strong> preservado conforme a RN-10, historial auditable y eliminación administrativa.</figcaption>
+  </figure>
+</div>
+
+<!-- ==================== PÁGINA 18: USUARIOS, PERFIL Y DEFECTOS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">15</span> Evidencia visual — Usuarios y Perfil</h2>
+  <div class="two-col">
+    <figure style="margin:0">
+      <img src="capturas/usuarios_escritorio.png">
+      <figcaption>Figura 10. Vista <strong>Administración de usuarios</strong> (usuarios_escritorio.png): menú activo, roles, estado Activo/Desactivado, Editar/Desactivar/Reactivar y corrección DF-002 verificada.</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <img src="capturas/perfil_modal.png">
+      <figcaption>Figura 11. Modal <strong>Mi perfil</strong> (perfil_modal.png): edición segura del nombre propio con correo electrónico en modo solo lectura.</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="sec" style="margin-top:16px"><span class="num">16</span> Registro de defectos y riesgos técnicos</h2>
+  <p>Durante las pruebas operativas y la inspección visual real del 30-12-2026 se corrigieron dos defectos de interfaz (<strong>DF-002</strong> y <strong>DF-003</strong>) y dos operativos (<strong>DF-004</strong> y <strong>DF-005</strong>), sumados al conflicto previo (<strong>DF-001</strong>). Se mantienen trazados cinco riesgos técnicos/de proceso (<code>RT-001</code> a <code>RT-005</code>).</p>
+
+  <table class="compact">
+    <thead><tr><th style="width:9%">ID</th><th style="width:11%">Severidad</th><th style="width:30%">Descripción</th><th style="width:28%">Acción correctiva / mitigación</th><th style="width:12%">Estado</th></tr></thead>
+    <tbody>
+      <tr><td><code>DF-001</code></td><td>Media</td><td>Conflicto del puerto host 5432 al levantar PostgreSQL de DEV junto a otro servicio local.</td><td>Se parametrizó <code>DB_HOST_PORT</code> en <code>compose.dev.yaml</code>; validado con puerto 5433.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-002</code></td><td>Media</td><td>La vista <strong>Administración de usuarios</strong> renderizaba también la tabla de incidencias debajo de los usuarios.</td><td>Se condicionó el renderizado a <code>vista !== 'usuarios'</code> en <code>frontend/src/main.tsx</code>; verificado en Figura 10.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-003</code></td><td>Baja</td><td><strong>Actividad reciente</strong> mostraba IDs numéricos (<code>Responsable: 2</code>) en lugar del nombre.</td><td>Se aplicó sustitución por <code>nombre(id)</code> en <code>frontend/src/main.tsx</code>; verificado en Figura 6.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-004</code></td><td>Alta</td><td>Al reiniciar Docker, <code>db</code> quedaba detenida y <code>api</code> se reiniciaba en bucle.</td><td>Se añadió <code>restart: unless-stopped</code> a <code>db</code> (<code>0338ee8</code>); recuperación comprobada en TEST.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-005</code></td><td>Media</td><td>El pipeline fallaba por seis <code>jmeter.log</code> versionados.</td><td>Se dejaron de versionar (<code>664608c</code>); la siguiente ejecución terminó en verde.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>RT-001</code></td><td>Alta p/rev.</td><td><code>npm ci</code> reportó 7 alertas en <code>devDependencies</code>; producción reportó 0.</td><td>CI bloquea severidad <code>high/critical</code> en prod y exporta artefacto JSON para revisión de dev.</td><td><span class="badge b-warn">Abierto</span></td></tr>
+      <tr><td><code>RT-002</code></td><td>Media</td><td>Reportes JMeter inicialmente no generados.</td><td>Ejecutados carga 20×180 s y estrés 20/40/60×60 s; 0 errores.</td><td><span class="badge b-ok">Cerrado</span></td></tr>
+      <tr><td><code>RT-003</code></td><td>Media</td><td>Workflow CI/CD completo pendiente de ejecución remota verificada en GitHub Actions.</td><td>Ejecución correcta de los 5 jobs en GitHub Actions (sección 17).</td><td><span class="badge b-ok">Cerrado</span></td></tr>
+      <tr><td><code>RT-004</code></td><td>Baja</td><td>El repositorio no usaba Issues para el seguimiento.</td><td>Plantillas en <code>.github/ISSUE_TEMPLATE/</code> y registro con <code>scripts/crear_issues.sh</code>.</td><td><span class="badge b-info">En curso</span></td></tr>
+      <tr><td><code>RT-005</code></td><td>Alta</td><td>Archivos <code>envs/*.env</code> presentes en el historial del commit inicial <code>705c22b</code>.</td><td>Retirados en <code>48fc596</code> y rotados el 30-12-2026. Siguen en el historial, ya sin validez en el equipo de desarrollo.</td><td><span class="badge b-info">Mitigado</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout ok">
+    <strong>Valor de la inspección visual real:</strong> Ejecutar la aplicación real contra PostgreSQL y revisar cada captura permitió detectar <strong>DF-002</strong> y <strong>DF-003</strong> que no habían sido cubiertos por las pruebas unitarias o de API. Ambos fueron corregidos, recompilados y re-verificados visualmente antes del cierre de este informe.
+  </div>
+</div>
+
+<div class="page">
+  <h2 class="sec"><span class="num">17</span> Verificación del despliegue y evidencias de cierre</h2>
+  <h3>17.1 Pipeline remoto en GitHub Actions</h3>
+  <p>La primera ejecución del pipeline ampliado falló porque el control de calidad detectó archivos <code>jmeter.log</code> versionados (DF-005). Tras corregirlo, los 5 jobs terminaron correctamente: calidad y build (26 s), pruebas (37 s), auditoría (9 s), Docker y smoke test (1 min 28 s) y empaquetado (5 s). Ejecución: <a href="https://github.com/emyzuri/incidentflow/actions/runs/52867091984">github.com/emyzuri/incidentflow/actions/runs/52867091984</a>.</p>
+  <figure><img src="evidencias/pipeline_github_actions.png" alt="Ejecución correcta en GitHub Actions" style="max-height:78mm"><figcaption>Figura 12. Ejecución del commit 0338ee8 con los 5 jobs correctos y 4 artefactos.</figcaption></figure>
+  <h3>17.2 Ambientes y recuperación ante fallos</h3>
+  <table><thead><tr><th>Comprobación (30-12-2026)</th><th>DEV</th><th>TEST</th><th>PROD (demo)</th></tr></thead><tbody>
+  <tr><td>Web / <code>/health</code> / inicio de sesión</td><td>200 / 200 / 200</td><td>200 / 200 / 200</td><td>200 / 200 / 200</td></tr>
+  <tr><td>Servicios activos a la vez</td><td>web, api, db</td><td>web, api, db</td><td>web, api, db</td></tr>
+  <tr><td>Caída de la base de datos</td><td>200 → 503 → 200 con <code>simular_fallo.sh</code></td><td>Reinicio automático del contenedor</td><td>No se provocó</td></tr>
+  </tbody></table>
+  <p>En DEV, <code>/health</code> respondió 503 al detener PostgreSQL y el log de la API registró <code>Error de base de datos: terminating connection due to administrator command</code>. El servicio volvió a responder 200 unos 2 segundos después, sin reiniciar la API.</p>
+  <h3>17.3 Compatibilidad y usabilidad</h3>
+  <table><thead><tr><th>Motor</th><th>Versión</th><th>Flujo completo</th><th>Errores visibles y formulario</th><th>Móvil 390 px</th><th>Resultado</th></tr></thead><tbody>
+  <tr><td>Chromium (Chrome, Edge)</td><td>148</td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td>10/10</td></tr>
+  <tr><td>Firefox</td><td>150</td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td>10/10</td></tr>
+  <tr><td>WebKit (motor de Safari)</td><td>26.4</td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td>10/10</td></tr>
+  </tbody></table>
+  <h3>17.4 Representatividad de la carga</h3>
+  <p>Veinte usuarios concurrentes son adecuados para un equipo de soporte pequeño: cada usuario virtual consulta cerca de una vez por segundo, un ritmo mayor que el de una persona. La limitación de la prueba original es que el listado casi no tenía datos (0,4 KB por respuesta). Por eso se repitió en TEST con <strong>1000 incidencias</strong> durante 60 s: 1126 consultas, 0 errores, <strong>p95 de 33 ms</strong> y 19,59 req/s, con respuestas de unos 194 KB. RNF02 se mantiene, aunque el tamaño de la respuesta aconseja paginar en la API. JMeter y los contenedores compartieron equipo, así que estas cifras no representan un servidor en Internet.</p>
+</div>
+
+<!-- ==================== PÁGINA 19: CONCLUSIONES, RECOMENDACIONES Y ANEXOS ==================== -->
+<div class="page">
+  <h2 class="sec"><span class="num">18</span> Conclusiones, recomendaciones y plan de cierre</h2>
+
+  <h3>18.1 Conclusiones</h3>
+  <ol>
+    <li><strong>Arquitectura sólida y reproducible:</strong> IncidentFlow demuestra una separación clara de responsabilidades entre presentación React/Nginx, API Express con dominio OO (<code>Incidencia</code>, <code>GestorIncidencias</code>) y persistencia PostgreSQL 16 con transacciones ACID, empaquetados en contenedores Docker Compose aislados por ambiente.</li>
+    <li><strong>Verificación cuantitativa consistente:</strong> Las 17 pruebas unitarias (100 % cobertura de líneas/funciones/sentencias y 95.83 % en ramas de dominio) y las 17 pruebas de integración sobre PostgreSQL real pasaron al 100 % el 30-12-2026, respaldadas por una matriz trazable de 41 casos y 5 defectos resueltos.</li>
+    <li><strong>Cumplimiento de rendimiento (RNF02):</strong> La prueba de carga obligatoria de 20 usuarios concurrentes durante 180 s obtuvo un <strong>p95 de 25 ms</strong> y 0 errores, mientras que el estrés hasta 60 VU mantuvo cero errores con degradación puntual en cola por la contención inicial de <code>bcrypt</code>.</li>
+    <li><strong>Repositorio limpio y CI/CD verificado:</strong> Se eliminaron problemas de CRLF mediante <code>.gitattributes</code> y <code>.editorconfig</code>, se asignaron permisos ejecutables a los scripts, se dejó de rastrear <code>jmeter.log</code> y el pipeline de 5 jobs terminó en verde en GitHub Actions.</li>
+    <li><strong>Evidencia visual fiel al producto final:</strong> El informe incorpora 7 capturas reales de alta resolución incluyendo el menú y tabla <strong>Administración de usuarios</strong>, el detalle con usuario desactivado preservado y la vista móvil responsiva.</li>
+  </ol>
+
+  <h3>18.2 Recomendaciones y lista de cierre previo a la defensa</h3>
+  <table class="compact">
+    <thead><tr><th style="width:6%">#</th><th style="width:26%">Acción final</th><th>Detalle operativo</th><th style="width:16%">Responsable</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Confirmar nombres y roles</td><td>Nombres completos y roles asignados en <code>README.md</code>, <code>organizacion_agil.md</code>, <code>plan_pruebas.md</code> y portada PDF.</td><td><span class="badge b-ok">Hecho</span></td></tr>
+      <tr><td>2</td><td>Publicar y verificar el pipeline</td><td>Commits en <code>origin/main</code> y 5 jobs en verde.</td><td><span class="badge b-ok">Hecho</span></td></tr>
+      <tr><td>3</td><td>Actualizar <code>vitest</code></td><td>Resolver las 7 alertas de desarrollo (<code>RT-001</code>) con una versión mayor y repetir las pruebas.</td><td>Mateo Arevalo</td></tr>
+      <tr><td>4</td><td>Gestionar los Issues</td><td>Mantener en GitHub los riesgos abiertos y las mejoras, enlazando cada cambio con su Issue.</td><td>Mateo Arevalo</td></tr>
+      <tr><td>5</td><td>Paginar el listado en la API</td><td>Evitar que <code>GET /api/incidencias</code> devuelva todos los registros cuando crezca el volumen.</td><td>Alejandro Rivadeneira</td></tr>
+      <tr><td>6</td><td>Despliegue productivo futuro</td><td>Añadir HTTPS/TLS, rate limiting en <code>/api/login</code>, migraciones formales y respaldos automatizados de PostgreSQL.</td><td>Evolución futura</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec" style="margin-top:8px"><span class="num">19</span> Anexos — Comandos reproducibles y referencias</h2>
+  <pre style="font-size:6.6pt;padding:5px 8px;line-height:1.25"># Preparar ambiente y levantar stack DEV
+bash setup.sh &amp;&amp; bash run.sh dev
+bash run.sh dev ps &amp;&amp; bash run.sh dev logs
+
+# Validaciones completas (build + 17 unit + 17 int con PG temporal) y fallo/recuperación
+bash test.sh &amp;&amp; bash scripts/simular_fallo.sh dev
+
+# Rendimiento con Apache JMeter 5.6.3
+bash performance/run.sh smoke &amp;&amp; bash performance/run.sh load &amp;&amp; bash performance/run.sh stress</pre>
+
+  <h3>Documentos y entregables del repositorio</h3>
+  <table class="compact">
+    <thead><tr><th style="width:38%">Ruta en el repositorio</th><th>Descripción del entregable</th></tr></thead>
+    <tbody>
+      <tr><td><code>README.md</code></td><td>Guía rápida, arquitectura, ejecución local, pruebas, CI/CD y tabla de integrantes.</td></tr>
+      <tr><td><code>.github/workflows/ci.yml</code></td><td>Pipeline CI/CD completo de 5 jobs (calidad/CRLF, pruebas PG16, seguridad, Docker+smoke, CD).</td></tr>
+      <tr><td><code>.github/ISSUE_TEMPLATE/*</code> &amp; <code>pull_request_template.md</code></td><td>Plantillas estandarizadas para trazabilidad de defectos, mejoras, QA y Pull Requests.</td></tr>
+      <tr><td><code>docs/plan_pruebas.md</code> &amp; <code>docs/casos_prueba.md</code></td><td>Plan formal de V&amp;V y matriz completa de 41 casos de prueba.</td></tr>
+      <tr><td><code>docs/registro_defectos.md</code></td><td>Registro de defectos resueltos (DF-001..005) y riesgos técnicos (RT-001..005).</td></tr>
+      <tr><td><code>docs/resultado_pruebas_final.md</code></td><td>Evidencia consolidada de ejecución automatizada (30-12-2026) y métricas JMeter.</td></tr>
+      <tr><td><code>docs/capturas/*.png</code></td><td>7 capturas reales 2× Retina de todas las vistas, incluido el menú <strong>Usuarios</strong>.</td></tr>
+      <tr><td><code>docs/performance/results/*/html/index.html</code></td><td>Reportes HTML y archivos JTL completos generados por Apache JMeter 5.6.3.</td></tr>
+      <tr><td><code>docs/informe_tecnico.md</code> &amp; <code>docs/informe_tecnico.pdf</code></td><td>Fuente Markdown y versión final paginada e imprimible (20 páginas).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

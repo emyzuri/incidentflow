@@ -1,0 +1,39 @@
+$ docker compose ls
+NAME                STATUS              CONFIG FILES
+incidentflow-dev    running(3)          ./compose.yaml,./compose.dev.yaml
+incidentflow-prod   running(3)          ./compose.yaml
+incidentflow-test   running(3)          ./compose.yaml
+
+$ bash run.sh dev ps
+NAME                     IMAGE                  COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+incidentflow-dev-api-1   incidentflow-dev-api   "docker-entrypoint.s…"   api       5 minutes ago   Up 5 minutes (healthy)   127.0.0.1:3000->3000/tcp
+incidentflow-dev-db-1    postgres:16-alpine     "docker-entrypoint.s…"   db        5 minutes ago   Up 5 minutes (healthy)   127.0.0.1:5433->5432/tcp
+incidentflow-dev-web-1   incidentflow-dev-web   "/docker-entrypoint.…"   web       5 minutes ago   Up 5 minutes             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+$ bash run.sh test ps
+NAME                      IMAGE                   COMMAND                  SERVICE   CREATED         STATUS                        PORTS
+incidentflow-test-api-1   incidentflow-test-api   "docker-entrypoint.s…"   api       4 minutes ago   Up 2 minutes (healthy)        127.0.0.1:3001->3000/tcp
+incidentflow-test-db-1    postgres:16-alpine      "docker-entrypoint.s…"   db        4 minutes ago   Up About a minute (healthy)   5432/tcp
+incidentflow-test-web-1   incidentflow-test-web   "/docker-entrypoint.…"   web       4 minutes ago   Up 2 minutes                  0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+
+$ bash run.sh prod ps
+NAME                      IMAGE                   COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+incidentflow-prod-api-1   incidentflow-prod-api   "docker-entrypoint.s…"   api       4 minutes ago   Up 2 minutes (healthy)   127.0.0.1:3002->3000/tcp
+incidentflow-prod-db-1    postgres:16-alpine      "docker-entrypoint.s…"   db        4 minutes ago   Up 4 minutes (healthy)   5432/tcp
+incidentflow-prod-web-1   incidentflow-prod-web   "/docker-entrypoint.…"   web       4 minutes ago   Up 2 minutes             0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+
+$ docker images
+IMAGE                                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+incidentflow-dev-api:latest              8e3a8a3e1e7b        249MB         63.7MB   U    
+incidentflow-dev-web:latest              6ba1f1c166db       76.3MB         21.9MB   U    
+incidentflow-prod-api:latest             fd199ef869c2        249MB         63.7MB   U    
+incidentflow-prod-web:latest             23df2c6659eb       76.3MB         21.9MB   U    
+incidentflow-test-api:latest             46083d7a1b41        249MB         63.7MB   U    
+incidentflow-test-web:latest             74dc33b1d285       76.3MB         21.9MB   U    
+
+$ curl localhost:3000/health
+{"estado":"ok"}
+$ curl localhost:3001/health
+{"estado":"ok"}
+$ curl localhost:3002/health
+{"estado":"ok"}

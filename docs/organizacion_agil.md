@@ -30,7 +30,7 @@ se hayan celebrado reuniones o seguido un tablero histórico.
 | B07 | Alta | Agregar administración, perfil y actividad reciente | API / Frontend | Hecho; CP-I06 a CP-I09 |
 | B08 | Alta | Formalizar plan y matriz mínima de 25 casos | QA | Documentado en `plan_pruebas.md` y `casos_prueba.md` |
 | B09 | Alta | Ejecutar 20 VU × 3 min y estrés 20/40/60 | DevOps / QA | Hecho; reportes en `docs/performance/results/` |
-| B10 | Media | Revisar alertas de dependencias con detalle | API | Revisado; queda actualizar `vitest` (RT-001) |
+| B10 | Media | Revisar alertas de dependencias con detalle | API | Hecho; `vitest` 4.1.12 y 0 alertas |
 | B11 | Media | Capturar evidencia visual actualizada | Frontend | Hecho; 7 capturas en `docs/capturas/` |
 | B12 | Media | Completar informe técnico y guion de defensa | Todo el equipo | Informe de 20 páginas y `guion_defensa.md`; falta el ensayo |
 

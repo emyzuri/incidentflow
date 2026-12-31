@@ -21,7 +21,7 @@
 **IncidentFlow** es una plataforma web para centralizar el registro, asignación, seguimiento, auditoría y resolución de incidencias de soporte técnico para TechSolutions. Está construida como un monolito modular en tres contenedores Docker Compose (`web` en React/TypeScript/Vite/Nginx, `api` en Node.js 22/Express/TypeScript y `db` en PostgreSQL 16).
 
 La verificación ejecutada al **30 de diciembre de 2026** confirmó:
-- **17/17 pruebas unitarias** aprobadas con **100 % de cobertura de líneas, sentencias y funciones** (95.83 % en ramas) sobre `incidencia.ts` y `gestor.ts`.
+- **17/17 pruebas unitarias** aprobadas con **100 % de cobertura de líneas y funciones** (98,5 % de sentencias y 95,34 % de ramas) sobre `incidencia.ts` y `gestor.ts`.
 - **17/17 pruebas de integración** aprobadas contra una instancia real de PostgreSQL.
 - **Compilaciones limpias** de backend (`tsc`) y frontend (`tsc && vite build`), incluyendo las correcciones de los defectos visuales **DF-002** y **DF-003**.
 - **Pruebas de carga y estrés JMeter 5.6.3**: escenario obligatorio de 20 VU × 180 s con **p95 = 25 ms** (< 2000 ms) y **0 errores** en 3500 solicitudes; estrés hasta 60 VU sin errores (p95 = 34 ms, pico máximo puntual 2290 ms).
@@ -171,7 +171,7 @@ Riesgos residuales documentados: los archivos `envs/*.env` se retiraron del árb
 ## 12. Estrategia y resultados de V&V (30-12-2026)
 
 Ver detalle completo en [`plan_pruebas.md`](./plan_pruebas.md), [`casos_prueba.md`](./casos_prueba.md) y [`resultado_pruebas_final.md`](./resultado_pruebas_final.md):
-- **Unitarias (Vitest):** 17/17 aprobadas en 250 ms; **100 % Stmts / 95.83 % Branch / 100 % Funcs / 100 % Lines** en `gestor.ts` e `incidencia.ts`.
+- **Unitarias (Vitest):** 17/17 aprobadas; **98.5 % Stmts / 95.34 % Branch / 100 % Funcs / 100 % Lines** en `gestor.ts` e `incidencia.ts`.
 - **Integración (Vitest + Supertest + PostgreSQL):** 17/17 aprobadas en 1.01 s cubriendo registro, login, CRUD, historial, permisos, perfil, actividad, filtros, CRUD administrativo de usuarios, revocación y preservación de trazabilidad.
 - **Matriz completa:** 41 casos trazados (`CP-U01`–`U08`, `CP-I01`–`I09`, `CP-S01`–`S09`, `CP-N01`–`N06`, `CP-L01`–`L02`, `CP-O01`–`O03`, `CP-P01`–`P04`).
 
@@ -208,7 +208,7 @@ Consultar la tabla completa en [`registro_defectos.md`](./registro_defectos.md):
 - **DF-003 (Resuelto):** IDs numéricos sin resolver en **Actividad reciente**; corregido en `frontend/src/main.tsx`.
 - **DF-004 (Resuelto):** `db` no volvía a iniciar tras reiniciar Docker; se añadió una política de reinicio.
 - **DF-005 (Resuelto):** el pipeline fallaba por archivos `jmeter.log` versionados.
-- **RT-001–RT-005:** queda abierta la actualización de `vitest`. Los secretos del commit inicial se rotaron.
+- **RT-001–RT-005:** `vitest` se actualizó a 4.1.12 (0 alertas) y se registraron 10 Issues. Los secretos del commit inicial se rotaron.
 
 ## 16. Conclusiones y recomendaciones
 
@@ -217,9 +217,8 @@ IncidentFlow cumple los requerimientos funcionales y no funcionales evaluables e
 El pipeline de 5 jobs terminó en verde en [GitHub Actions](https://github.com/emyzuri/incidentflow/actions/runs/52867091984), los tres ambientes respondieron a la vez y la interfaz pasó 30/30 comprobaciones en Chromium, Firefox y WebKit.
 
 Se recomienda:
-1. Actualizar `vitest` para resolver las 7 alertas de desarrollo (RT-001).
-2. Paginar `GET /api/incidencias` en el servidor.
-3. Añadir HTTPS, límite de intentos de acceso y respaldos antes de un uso público.
+1. Paginar `GET /api/incidencias` en el servidor.
+2. Añadir HTTPS, límite de intentos de acceso y respaldos antes de un uso público.
 
 ## 17. Referencias
 

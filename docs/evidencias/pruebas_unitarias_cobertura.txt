@@ -3,21 +3,26 @@
 > vitest run tests/dominio --coverage --coverage.include=src/incidencia.ts --coverage.include=src/gestor.ts
 
 
- RUN  v3.2.7 ./backend
+ RUN  v4.1.12 ./backend
       Coverage enabled with v8
 
- ✓ tests/dominio.test.ts (17 tests) 11ms
 
  Test Files  1 passed (1)
       Tests  17 passed (17)
-   Start at  18:54:39
-   Duration  647ms (transform 159ms, setup 0ms, collect 192ms, tests 11ms, environment 0ms, prepare 86ms)
+   Start at  19:24:15
+   Duration  355ms (transform 112ms, setup 0ms, import 137ms, tests 18ms, environment 0ms)
 
  % Coverage report from v8
 ---------------|---------|----------|---------|---------|-------------------
 File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ---------------|---------|----------|---------|---------|-------------------
-All files      |     100 |    95.83 |     100 |     100 |                   
- gestor.ts     |     100 |      100 |     100 |     100 |                   
- incidencia.ts |     100 |    93.93 |     100 |     100 | 56,74             
+All files      |    98.5 |    95.34 |     100 |     100 |                   
+ incidencia.ts |   97.72 |    93.54 |     100 |     100 | 56,74             
 ---------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.5% ( 66/67 )
+Branches     : 95.34% ( 41/43 )
+Functions    : 100% ( 16/16 )
+Lines        : 100% ( 54/54 )
+================================================================================

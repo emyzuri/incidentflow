@@ -3,88 +3,53 @@ Análisis estático
 > build
 > tsc
 
-
 > build
 > tsc && vite build
 
 vite v6.4.6 building for production...
 transforming...
-node_modules/lucide-react/dist/esm/context.mjs (2:0): Module level directives cause errors when bundled, "use client" in "node_modules/lucide-react/dist/esm/context.mjs" was ignored.
-node_modules/lucide-react/dist/esm/Icon.mjs (2:0): Module level directives cause errors when bundled, "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" was ignored.
 ✓ 2254 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.47 kB │ gzip:  0.34 kB
-dist/assets/index-BGbTBh_1.css    4.19 kB │ gzip:  1.52 kB
-dist/assets/index-DwF8DvgJ.js   238.14 kB │ gzip: 74.71 kB
-✓ built in 3.13s
+dist/assets/index-D9cy8P5I.css    4.29 kB │ gzip:  1.54 kB
+dist/assets/index-CicYzn1I.js   242.87 kB │ gzip: 75.81 kB
+✓ built in 2.34s
 Pruebas unitarias
 
 > test
 > vitest run tests/dominio --coverage --coverage.include=src/incidencia.ts --coverage.include=src/gestor.ts
 
-
- RUN  v3.2.7 /tmp/repro/backend
+ RUN  v4.1.12 ./backend
       Coverage enabled with v8
 
- ✓ tests/dominio.test.ts (17 tests) 12ms
-
  Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:17:03
-   Duration  611ms (transform 94ms, setup 0ms, collect 109ms, tests 12ms, environment 0ms, prepare 133ms)
+      Tests  21 passed (21)
+   Start at  14:24:02
+   Duration  305ms (transform 55ms, setup 0ms, import 75ms, tests 15ms, environment 0ms)
 
  % Coverage report from v8
 ---------------|---------|----------|---------|---------|-------------------
 File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 ---------------|---------|----------|---------|---------|-------------------
-All files      |     100 |    95.83 |     100 |     100 |                   
- gestor.ts     |     100 |      100 |     100 |     100 |                   
- incidencia.ts |     100 |    93.93 |     100 |     100 | 56,74             
 ---------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 87/87 )
+Branches     : 100% ( 59/59 )
+Functions    : 100% ( 18/18 )
+Lines        : 100% ( 68/68 )
+================================================================================
 Pruebas de integración
 
 > test:int
 > vitest run tests/api
 
-
- RUN  v3.2.7 /tmp/repro/backend
-
-stdout | tests/api.int.test.ts > CP-I01 registra y guarda hash
-{"metodo":"POST","ruta":"/api/registro","estado":201,"ms":92}
-
-stdout | tests/api.int.test.ts > CP-I02 inicia sesión
-{"metodo":"POST","ruta":"/api/login","estado":200,"ms":81}
-
-stdout | tests/api.int.test.ts > CP-I03 crea y consulta una incidencia persistida
-{"metodo":"POST","ruta":"/api/incidencias","estado":201,"ms":4}
-
-stdout | tests/api.int.test.ts > CP-I03 crea y consulta una incidencia persistida
-{"metodo":"GET","ruta":"/api/incidencias/1","estado":200,"ms":2}
-
-stdout | tests/api.int.test.ts > CP-I04 cambia estado y guarda historial
-{"metodo":"PUT","ruta":"/api/incidencias/1/estado","estado":200,"ms":4}
-
-stdout | tests/api.int.test.ts > CP-I04 cambia estado y guarda historial
-{"metodo":"GET","ruta":"/api/incidencias/1/historial","estado":200,"ms":2}
-
-stdout | tests/api.int.test.ts > CP-I05 usuario sin rol admin no elimina
-{"metodo":"DELETE","ruta":"/api/incidencias/1","estado":403,"ms":2}
-
-stdout | tests/api.int.test.ts > CP-S01 /health responde
-{"metodo":"GET","ruta":"/health","estado":200,"ms":1}
-
-stdout | tests/api.int.test.ts > CP-S02 cerrar sesión invalida el token
-{"metodo":"POST","ruta":"/api/logout","estado":204,"ms":3}
-
-stdout | tests/api.int.test.ts > CP-S02 cerrar sesión invalida el token
-{"metodo":"GET","ruta":"/incidencias","estado":401,"ms":1}
-
- ✓ tests/api.int.test.ts (7 tests) 278ms
+ RUN  v4.1.12 ./backend
 
  Test Files  1 passed (1)
-      Tests  7 passed (7)
-   Start at  21:17:05
-   Duration  918ms (transform 141ms, setup 0ms, collect 333ms, tests 278ms, environment 0ms, prepare 123ms)
+      Tests  20 passed (20)
+   Start at  14:24:03
+   Duration  1.41s (transform 131ms, setup 0ms, import 260ms, tests 1.04s, environment 0ms)
 
 Todo correcto

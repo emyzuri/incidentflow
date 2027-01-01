@@ -7,3 +7,6 @@ node_modules/
 
 *.log
 .DS_Store
+
+# Recursos de los reportes HTML de JMeter: sin ellos no se ven bien
+!docs/performance/results/**/dist/

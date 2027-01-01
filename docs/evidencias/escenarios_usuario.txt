@@ -1,0 +1,12 @@
+[chromium] versión 159.0.8154.112
+[CP-S10 usuario] PASA  crea su cuenta e inicia sesión
+[CP-S10 usuario] PASA  reporta una incidencia
+[CP-S10 usuario] PASA  corrige la descripción y ve el cambio en el historial
+[CP-S10 usuario] PASA  no puede eliminar, asignar ni administrar usuarios
+[CP-S12 administrador] PASA  asigna un responsable
+[CP-S11 responsable] PASA  encuentra su incidencia con el filtro
+[CP-S11 responsable] PASA  la atiende y la marca como resuelta
+[CP-S12 administrador] PASA  la cierra y queda bloqueada
+[CP-S12 administrador] PASA  la reabre y vuelve a ser editable
+[CP-S12 administrador] PASA  desactiva cuentas y se revocan sus sesiones
+[CP-S12 administrador] PASA  elimina la incidencia con confirmación

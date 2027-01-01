@@ -51,6 +51,24 @@ issue "DF-005: el pipeline falla por archivos jmeter.log versionados" "defecto,d
 **Ejecución:** https://github.com/emyzuri/incidentflow/actions/runs/52865957548
 $nota" "Resuelto en 664608c: se dejaron de versionar los seis archivos."
 
+issue "DF-006: el historial no refleja los cambios de descripción" "defecto" \
+"**Pasos:** editar solo la descripción de una incidencia y abrir su historial.
+**Esperado:** valor anterior y nuevo. **Obtenido:** \`\"VPN\" (alta) → \"VPN\" (alta)\`.
+**Requerimiento:** RF09.
+$nota" "Resuelto: el historial registra solo los campos modificados. Pruebas CP-U09, CP-U10 y CP-I10."
+
+issue "DF-007: la API permite asignar incidencias a un usuario desactivado" "defecto" \
+"**Pasos:** desactivar un usuario y enviar PUT /api/incidencias/:id/responsable con su ID.
+**Esperado:** HTTP 400. **Obtenido:** HTTP 204.
+**Requerimiento:** RF06.
+$nota" "Resuelto: el responsable debe estar activo. Prueba CP-N08."
+
+issue "DF-008: los filtros no válidos devuelven una lista vacía" "defecto" \
+"**Pasos:** GET /api/incidencias?estado=foo.
+**Esperado:** HTTP 400. **Obtenido:** HTTP 200 con lista vacía.
+**Requerimiento:** RF08.
+$nota" "Resuelto: se validan estado y prioridad. Pruebas CP-N07 y CP-N09."
+
 issue "RT-001: actualizar vitest por alertas en dependencias de desarrollo" "riesgo,v-v" \
 "\`npm audit\` informa 7 alertas en el backend (5 moderadas y 2 críticas, por tinypool, glob y minimatch).
 Solo afectan a herramientas de prueba: producción tiene 0 alertas.

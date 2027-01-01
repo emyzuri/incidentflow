@@ -1,7 +1,22 @@
 # Resultado de validación local
 
-**Fecha de última verificación:** 30-12-2026  
+**Fecha de última verificación:** 01-01-2027  
 **Versión:** build con menú/CRUD administrativo de usuarios, perfil, actividad reciente, correcciones visuales DF-002/DF-003, `.gitattributes` LF y workflow CI/CD completo.
+
+## Verificación tras corregir DF-006 a DF-009 (01-01-2027)
+
+Ejecutada en Linux con Node.js 22 y PostgreSQL 16, sin Docker.
+
+| Comprobación | Resultado |
+|---|---|
+| Compilación de backend y frontend | Pasó |
+| Pruebas unitarias | 21/21; 100 % de sentencias, ramas, funciones y líneas en `incidencia.ts` y `gestor.ts` |
+| Pruebas de integración API + DB | 20/20 |
+| Escenarios por rol en Chromium 159 | 11/11 pasos |
+| Interfaz en Chromium 159 | 10/10 comprobaciones |
+| Punto de degradación con 1000 incidencias | p95 de 12 ms (150 usuarios), 179 ms (200) y 2466 ms (400); 0 errores |
+
+Las secciones siguientes conservan los resultados anteriores a esta corrección.
 
 ## Automatización local (30-12-2026)
 

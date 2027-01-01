@@ -115,7 +115,7 @@ function Panel({ salir }: { salir: () => void }) {
           <section className="bloque"><h2>Por prioridad ({ind.total} en total)</h2>
             {Object.entries(PRIOS).map(([k, t]) => <div className="medida" key={k}><span>{t}</span><i><b className={`prio-${k}`} style={{ width: `${(ind.porPrioridad[k] / (ind.total || 1)) * 100}%` }} /></i>{ind.porPrioridad[k]}</div>)}</section>
           <section className="bloque"><h2>Actividad reciente</h2>
-            {actividad.length ? <ul>{actividad.map(a => <li key={a.id}>{a.detalle.replace(/Responsable: (\d+)/, (_: string, id: string) => 'Responsable: ' + nombre(Number(id)))}: <strong>{a.titulo}</strong><small>{a.usuario}, {new Date(a.fecha).toLocaleString('es')}</small></li>)}</ul> : <p>Sin actividad reciente.</p>}
+            {actividad.length ? <ul>{actividad.map(a => <li key={a.id}>{a.detalle.replace(/^Responsable: (\d+)$/, (_: string, id: string) => 'Responsable: ' + nombre(Number(id)))}: <strong>{a.titulo}</strong><small>{a.usuario}, {new Date(a.fecha).toLocaleString('es')}</small></li>)}</ul> : <p>Sin actividad reciente.</p>}
           </section>
           <h2>Incidencias recientes</h2></>}
         {vista === 'usuarios' && s.rol === 'admin' && <table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
@@ -187,7 +187,7 @@ function Panel({ salir }: { salir: () => void }) {
       {s.rol === 'admin' && <label>Responsable<select disabled={sel.estado === 'cerrada'} value={sel.responsableId ?? ''} onChange={e => actualizar('/responsable', 'PUT', { responsableId: e.target.value }, 'Responsable asignado')}>
         <option value="" disabled>Sin asignar</option>{usuarios.filter(u => u.activo || u.id === sel.responsableId).map(u =>
           <option key={u.id} value={u.id} disabled={!u.activo}>{u.nombre}{u.activo ? '' : ' (desactivado)'}</option>)}</select></label>}
-      <h3>Historial</h3>{hist.length ? <ul>{hist.map((h, n) => <li key={n}>{h.detalle.replace(/Responsable: (\d+)/, (_: string, id: string) => 'Responsable: ' + nombre(Number(id)))}<small>{nombre(h.usuario_id)}, {new Date(h.fecha).toLocaleString('es')}</small></li>)}</ul> : <p>Sin cambios registrados.</p>}
+      <h3>Historial</h3>{hist.length ? <ul>{hist.map((h, n) => <li key={n}>{h.detalle.replace(/^Responsable: (\d+)$/, (_: string, id: string) => 'Responsable: ' + nombre(Number(id)))}<small>{nombre(h.usuario_id)}, {new Date(h.fecha).toLocaleString('es')}</small></li>)}</ul> : <p>Sin cambios registrados.</p>}
       {s.rol === 'admin' && <button className="peligro" onClick={async () => { if (!borrar) return setBorrar(true); if (await hacer('/incidencias/' + sel.id, 'DELETE', undefined, 'Incidencia eliminada')) { setSel(undefined); setBorrar(false); } }}>{borrar ? 'Confirmar eliminación' : 'Eliminar incidencia'}</button>}
     </Modal>}
   </div>;

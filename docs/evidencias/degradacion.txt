@@ -1,0 +1,26 @@
+# node performance/degradacion.mjs (20 s por nivel, 1 s de pausa por usuario) - 01-01-2027
+# Entorno: Linux, 2 CPU virtuales a 2,1 GHz, 7 GB de RAM, Node.js 22 y PostgreSQL 16 sin Docker.
+# El generador de carga, la API y la base de datos compartieron el mismo equipo.
+
+== Listado con 20 incidencias
+usuarios | muestras | errores | prom ms | p95 ms | p99 ms | máx ms | req/s | KB/resp | RNF02
+20 | 399 | 0 | 4.0 | 5 | 7 | 11 | 19.0 | 3.5 | cumple
+60 | 1197 | 0 | 3.1 | 4 | 6 | 9 | 57.0 | 3.5 | cumple
+200 | 3986 | 0 | 2.1 | 3 | 5 | 19 | 190.1 | 3.5 | cumple
+400 | 7984 | 0 | 2.1 | 3 | 5 | 30 | 380.2 | 3.5 | cumple
+800 | 15945 | 0 | 4.0 | 11 | 34 | 54 | 759.3 | 3.5 | cumple
+1200 | 23154 | 0 | 33.4 | 181 | 273 | 472 | 1102.7 | 3.5 | cumple
+
+== Listado con 1000 incidencias
+usuarios | muestras | errores | prom ms | p95 ms | p99 ms | máx ms | req/s | KB/resp | RNF02
+20 | 397 | 0 | 7.9 | 10 | 12 | 14 | 18.9 | 175.6 | cumple
+40 | 795 | 0 | 7.9 | 10 | 19 | 45 | 37.9 | 175.6 | cumple
+60 | 1191 | 0 | 7.3 | 9 | 12 | 18 | 56.8 | 175.6 | cumple
+80 | 1587 | 0 | 7.1 | 9 | 16 | 67 | 75.6 | 175.6 | cumple
+100 | 1988 | 0 | 6.8 | 9 | 12 | 30 | 94.7 | 175.6 | cumple
+150 | 2979 | 0 | 7.4 | 12 | 18 | 75 | 141.9 | 175.6 | cumple
+200 | 3792 | 0 | 55.5 | 179 | 226 | 323 | 180.5 | 175.6 | cumple
+250 | 3398 | 0 | 484.7 | 608 | 1478 | 2023 | 159.3 | 175.6 | cumple
+300 | 3503 | 0 | 743.0 | 1026 | 1806 | 2089 | 161.8 | 175.6 | cumple
+400 | 3400 | 0 | 1442.1 | 2466 | 6443 | 7322 | 152.0 | 175.6 | NO cumple
+600 | 3691 | 0 | 2449.9 | 8249 | 13343 | 13948 | 157.4 | 175.6 | NO cumple

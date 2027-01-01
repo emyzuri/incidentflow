@@ -15,7 +15,7 @@ se hayan celebrado reuniones o seguido un tablero histórico.
 | Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, usabilidad y capturas |
 | Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST, dominio OO, PostgreSQL, bcrypt/JWT revocable y RBAC |
 | Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose, scripts Bash, CI/CD GitHub Actions y pruebas JMeter |
-| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan V&V, matriz de 41 casos, pruebas automatizadas, defectos e informe técnico |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan V&V, matriz de 52 casos, pruebas automatizadas, defectos e informe técnico |
 
 ## Backlog
 
@@ -33,6 +33,8 @@ se hayan celebrado reuniones o seguido un tablero histórico.
 | B10 | Media | Revisar alertas de dependencias con detalle | API | Hecho; `vitest` 4.1.12 y 0 alertas |
 | B11 | Media | Capturar evidencia visual actualizada | Frontend | Hecho; 7 capturas en `docs/capturas/` |
 | B12 | Media | Completar informe técnico y guion de defensa | Todo el equipo | Informe de 20 páginas y `guion_defensa.md`; falta el ensayo |
+| B13 | Alta | Corregir DF-006, DF-007 y DF-008 con pruebas de regresión | API / QA | Hecho; CP-U09, CP-U10, CP-I10 y CP-N07 a CP-N09 |
+| B14 | Media | Validar escenarios por rol y hallar el punto de degradación | QA / DevOps | Hecho; `docs/evidencias/escenarios_usuario.txt` y `degradacion.txt` |
 
 ## Seguimiento
 

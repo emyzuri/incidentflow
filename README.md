@@ -13,7 +13,7 @@ y workflow de CI/CD.
 | Emily Anahi Zurita Rivera | Líder de Frontend y UI/UX | Interfaz React/TypeScript/Vite, diseño responsivo, accesibilidad, corrección de defectos visuales (DF-002/DF-003) y evidencias visuales |
 | Vicente Alejandro Rivadeneira Piñas | Líder de Backend, API y Seguridad | API REST Node.js/Express, modelo OO, persistencia PostgreSQL, autenticación JWT revocable, bcrypt y RBAC |
 | Danny Gabriel Allauca Guaranga | Ingeniero DevOps y Rendimiento | Docker Compose (`dev`/`test`/`prod`), scripts Bash, normalización LF, pipeline CI/CD en GitHub Actions y pruebas Apache JMeter |
-| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan de pruebas V&V, matriz de 41 casos, suite Vitest/Supertest, registro de defectos, organización ágil e informe técnico |
+| Mateo Alexander Arevalo Llangari | Líder de QA y Documentación | Plan de pruebas V&V, matriz de 52 casos, suite Vitest/Supertest, registro de defectos, organización ágil e informe técnico |
 
 ## Requisitos
 
@@ -94,6 +94,12 @@ pip install playwright && playwright install chromium firefox webkit
 python3 scripts/prueba_navegadores.py
 ```
 
+Para recorrer una incidencia con los tres roles (usuario, responsable y administrador):
+
+```bash
+python3 scripts/prueba_escenarios.py
+```
+
 ## Rendimiento
 
 El escenario JMeter hace login y consulta el listado autenticado:
@@ -110,13 +116,20 @@ activo y `envs/dev.env`. HTML/JTL se generan en `docs/performance/results/`.
 Antes de informar RNF02, comparar el p95 medido contra 2 segundos y documentar
 hardware, versión Docker, datos y porcentaje de error.
 
+Para buscar el punto de degradación, sin JMeter y con la API activa:
+
+```bash
+BASE=http://127.0.0.1:3001 EMAIL=admin@incidentflow.test CLAVE='<clave de envs/test.env>' \
+  node performance/degradacion.mjs 20,60,100,200,400 20
+```
+
 ## DevOps / CI-CD
 
 El workflow [CI/CD](.github/workflows/ci.yml) se ejecuta en `push` y `pull_request`
 a `main`, y manualmente con `workflow_dispatch`. Consta de **5 jobs**:
 
 1. **`calidad-y-build`:** verifica saltos de línea LF (sin CRLF), bloquea archivos `.env`/`*.log` rastreados, valida sintaxis Bash (`bash -n`), compila backend/frontend y sube `build-dist`.
-2. **`pruebas`:** levanta PostgreSQL 16 efímero, ejecuta las 17 pruebas unitarias con cobertura V8 y las 17 de integración, y sube `backend-coverage`.
+2. **`pruebas`:** levanta PostgreSQL 16 efímero, ejecuta las 21 pruebas unitarias con cobertura V8 y las 20 de integración, y sube `backend-coverage`.
 3. **`seguridad`:** ejecuta `npm audit --omit=dev --audit-level=high` en backend/frontend y publica `npm-audit-reports` (incluyendo `devDependencies`).
 4. **`docker-y-smoke`:** valida Compose (`dev`, `test`, `prod`), construye imágenes Docker, levanta un stack temporal, verifica HTTP 200 web, `/health`, login admin, `/api/admin/usuarios` y simula caída (503) / recuperación (200) de PostgreSQL.
 5. **`entrega-continua`:** en `push` a `main` o `workflow_dispatch`, genera `release-manifest.json`, resume el resultado en Actions y publica `incidentflow-release-<sha>`.

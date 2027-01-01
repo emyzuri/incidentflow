@@ -90,6 +90,7 @@
   }
   .cover-meta tr:last-child td { border-bottom: 0; }
   .cover-meta th { color: #9ecbd8; font-weight: 600; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cover-meta tbody tr:nth-child(even) td { background: transparent; }
   .cover-note { font-size: 8pt; color: #b7d7e2; margin-top: 8px; }
   .cover-footer {
     display: flex; justify-content: space-between; align-items: flex-end;
@@ -253,7 +254,7 @@
           <tr><td>Emily Anahi Zurita Rivera</td><td>Líder de Frontend y UI/UX</td><td>React/TS/Vite, responsividad y evidencias visuales</td></tr>
           <tr><td>Vicente Alejandro Rivadeneira Piñas</td><td>Líder de Backend, API y Seguridad</td><td>API REST, dominio OO, PostgreSQL, JWT y RBAC</td></tr>
           <tr><td>Danny Gabriel Allauca Guaranga</td><td>Ingeniero DevOps y Rendimiento</td><td>Docker Compose, CI/CD GitHub Actions y JMeter</td></tr>
-          <tr><td>Mateo Alexander Arevalo Llangari</td><td>Líder de QA y Documentación</td><td>Plan V&amp;V, 41 casos, Vitest/Supertest e informe</td></tr>
+          <tr><td>Mateo Alexander Arevalo Llangari</td><td>Líder de QA y Documentación</td><td>Plan V&amp;V, 52 casos, Vitest/Supertest e informe</td></tr>
         </tbody>
       </table>
     </div>
@@ -266,7 +267,7 @@
     </div>
     <div style="text-align:right">
       <strong>Riobamba, Ecuador</strong><br>
-      30 de diciembre de 2026
+      1 de enero de 2027
     </div>
   </div>
 </div>
@@ -274,11 +275,11 @@
 <!-- ==================== PÁGINA 2: RESUMEN EJECUTIVO E ÍNDICE ==================== -->
 <div class="page">
   <h2 class="sec"><span class="num">0</span> Resumen ejecutivo e índice</h2>
-  <p><strong>IncidentFlow</strong> centraliza la operación de soporte técnico de TechSolutions mediante un monolito modular desplegado en tres contenedores Docker Compose: interfaz web en React/TypeScript servida por Nginx, API REST en Node.js 22/Express 5/TypeScript y base de datos relacional PostgreSQL 16. El proyecto articula prácticas de ingeniería DevOps (ambientes aislados, scripts reproducibles, normalización LF, monitoreo por salud y pipeline CI/CD en GitHub Actions) con un proceso formal de Verificación y Validación (pruebas unitarias con cobertura de dominio, integración real sobre PostgreSQL, matriz trazable de 41 casos, registro de defectos y pruebas de carga/estrés en Apache JMeter).</p>
+  <p><strong>IncidentFlow</strong> centraliza la operación de soporte técnico de TechSolutions mediante un monolito modular desplegado en tres contenedores Docker Compose: interfaz web en React/TypeScript servida por Nginx, API REST en Node.js 22/Express 5/TypeScript y base de datos relacional PostgreSQL 16. El proyecto articula prácticas de ingeniería DevOps (ambientes aislados, scripts reproducibles, normalización LF, monitoreo por salud y pipeline CI/CD en GitHub Actions) con un proceso formal de Verificación y Validación (pruebas unitarias con cobertura de dominio, integración real sobre PostgreSQL, matriz trazable de 52 casos, registro de defectos y pruebas de carga/estrés en Apache JMeter).</p>
 
   <div class="kpi-row">
-    <div class="kpi ok"><strong>17 / 17</strong><small>Pruebas unitarias aprobadas<br>100 % cobertura de líneas</small></div>
-    <div class="kpi ok"><strong>17 / 17</strong><small>Pruebas de integración PG<br>CRUD, usuarios y sesiones</small></div>
+    <div class="kpi ok"><strong>21 / 21</strong><small>Pruebas unitarias aprobadas<br>100 % líneas y ramas</small></div>
+    <div class="kpi ok"><strong>20 / 20</strong><small>Pruebas de integración PG<br>CRUD, usuarios y sesiones</small></div>
     <div class="kpi ok"><strong>25 ms</strong><small>p95 listado (20 VU × 180 s)<br>Umbral RNF02: &lt; 2000 ms</small></div>
     <div class="kpi"><strong>5 Jobs</strong><small>Pipeline CI/CD GitHub Actions<br>7 capturas reales actualizadas</small></div>
   </div>
@@ -286,7 +287,7 @@
   <h3>Ficha técnica del sistema</h3>
   <table>
     <tbody>
-      <tr><th style="width:26%">Nombre del proyecto</th><td>IncidentFlow — Gestión de incidencias para TechSolutions</td><th style="width:22%">Fecha de corte</th><td>30 de diciembre de 2026</td></tr>
+      <tr><th style="width:26%">Nombre del proyecto</th><td>IncidentFlow — Gestión de incidencias para TechSolutions</td><th style="width:22%">Fecha de corte</th><td>1 de enero de 2027</td></tr>
       <tr><th>Frontend</th><td>React 19.3, TypeScript 5.9, Vite 6.4, Lucide Icons, Nginx 1.27</td><th>Backend / API</th><td>Node.js 22, Express 5.3, TypeScript 5.9, bcryptjs, JWT</td></tr>
       <tr><th>Persistencia</th><td>PostgreSQL 16 Alpine (3 tablas, transacciones ACID)</td><th>Testing</th><td>Vitest 4.1, Supertest 7.3, cobertura V8</td></tr>
       <tr><th>Rendimiento</th><td>Apache JMeter 5.6.3 (smoke, carga 20 VU, estrés 20/40/60 VU)</td><th>CI/CD &amp; Infra</th><td>Docker Compose, Bash, GitHub Actions (5 jobs)</td></tr>
@@ -307,7 +308,7 @@
     <li><span><b>10.</b> Pipeline de CI/CD completo en GitHub Actions</span><span>11</span></li>
     <li><span><b>11.</b> Seguridad, privacidad y análisis de amenazas</span><span>12</span></li>
     <li><span><b>12.</b> Estrategia de Verificación y Validación y resultados locales</span><span>13</span></li>
-    <li><span><b>13.</b> Matriz completa de casos de prueba (41 casos)</span><span>14</span></li>
+    <li><span><b>13.</b> Matriz completa de casos de prueba (52 casos)</span><span>14</span></li>
     <li><span><b>14.</b> Pruebas de carga y estrés con Apache JMeter 5.6.3</span><span>15</span></li>
     <li><span><b>15.</b> Evidencia visual actualizada de la aplicación</span><span>16–18</span></li>
     <li><span><b>16.</b> Registro de defectos y riesgos técnicos</span><span>18</span></li>
@@ -317,7 +318,7 @@
   </ul>
 
   <div class="callout">
-    <strong>Transparencia de evidencias:</strong> Todos los resultados de compilación, pruebas unitarias, pruebas de integración, cobertura V8 y las 7 capturas de pantalla fueron verificados el <strong>30-12-2026</strong> sobre la compilación actual del repositorio. Las métricas de JMeter provienen de la ejecución registrada en <code>docs/performance/results/</code> del <strong>28-12-2026</strong>. El pipeline de 5 jobs se ejecutó correctamente en GitHub Actions el mismo día (sección 17).
+    <strong>Transparencia de evidencias:</strong> Todos los resultados de compilación, pruebas unitarias, pruebas de integración y cobertura V8 corresponden al <strong>01-01-2027</strong>; las 7 capturas, al <strong>30-12-2026</strong>. Las métricas de JMeter provienen de la ejecución registrada en <code>docs/performance/results/</code> del <strong>28-12-2026</strong>. El pipeline de 5 jobs se ejecutó correctamente en GitHub Actions el 30-12-2026 (sección 17).
   </div>
 </div>
 
@@ -347,7 +348,7 @@
     <li><strong>Seguridad y administración:</strong> implementar registro, autenticación con contraseñas derivadas por <code>bcryptjs</code>, tokens JWT revocables mediante control de <code>version</code>, perfil editable y CRUD administrativo de usuarios con desactivación reversible.</li>
     <li><strong>Operación reproducible:</strong> separar los ambientes <code>dev</code>, <code>test</code> y <code>prod</code> local mediante Docker Compose, archivos de entorno ignorados por Git, scripts Bash ejecutables, normalización de saltos de línea LF y monitoreo por logs JSON y endpoint <code>/health</code>.</li>
     <li><strong>CI/CD completo:</strong> estructurar un workflow de GitHub Actions con etapas de calidad/CRLF, compilación, pruebas unitarias e integración contra PostgreSQL 16 efímero, auditoría de dependencias, smoke test con recuperación de DB y empaquetado de artefactos CD.</li>
-    <li><strong>Verificación y validación integral:</strong> ejecutar una estrategia V&amp;V documentada con 41 casos de prueba trazables, cobertura de código V8, registro de defectos reales detectados durante la inspección visual y pruebas de carga/estrés con Apache JMeter 5.6.3.</li>
+    <li><strong>Verificación y validación integral:</strong> ejecutar una estrategia V&amp;V documentada con 52 casos de prueba trazables, cobertura de código V8, registro de defectos reales detectados durante la inspección visual y pruebas de carga/estrés con Apache JMeter 5.6.3.</li>
   </ol>
 
   <h3>2.4 Alcance y exclusiones</h3>
@@ -357,7 +358,7 @@
       <tr><td>Autenticación JWT revocable, registro, perfil y CRUD admin de usuarios con desactivación lógica reversible.</td><td>Despliegue en nube pública con certificados TLS/HTTPS administrados y dominio propio.</td></tr>
       <tr><td>CRUD completo de incidencias, ciclo de estados, asignación, filtros, búsqueda, paginación e historial auditable.</td><td>Alta disponibilidad multi-nodo, balanceadores de carga externos y backups automatizados en almacenamiento remoto.</td></tr>
       <tr><td>Contenedores Docker Compose (<code>dev/test/prod</code>), scripts Bash, simulación de caída/recuperación DB y CI/CD de 5 jobs.</td><td>Pruebas de penetración externas certificadas, WAF o rate limiting distribuido.</td></tr>
-      <tr><td>34 pruebas automatizadas (17 unit + 17 int), matriz de 41 casos, JMeter (carga/estrés) y 7 capturas reales.</td><td>Pruebas de usuario con personal externo y certificación formal de accesibilidad.</td></tr>
+      <tr><td>41 pruebas automatizadas (21 unit + 20 int), matriz de 52 casos, JMeter (carga/estrés) y 7 capturas reales.</td><td>Pruebas de usuario con personal externo y certificación formal de accesibilidad.</td></tr>
     </tbody>
   </table>
 </div>
@@ -375,11 +376,11 @@
       <tr><td><code>RF02</code></td><td>Autenticación</td><td>Inicio y cierre de sesión con JWT temporal (2 h) y revocación inmediata incrementando <code>version</code> en base de datos.</td><td>CP-I02, CP-S02</td></tr>
       <tr><td><code>RF03</code></td><td>Alta de incidencias</td><td>Creación de incidencias con título obligatorio (1–150 caracteres), descripción opcional y prioridad del dominio permitido.</td><td>CP-U01, CP-U02, CP-U03, CP-I03, CP-L01, CP-N06</td></tr>
       <tr><td><code>RF04</code></td><td>Consulta</td><td>Obtención del listado completo y consulta detallada por identificador válido, devolviendo HTTP 404 si no existe.</td><td>CP-I03, CP-N04</td></tr>
-      <tr><td><code>RF05</code></td><td>Edición y permisos</td><td>Modificación de título, descripción y prioridad permitida únicamente a admin, creador o responsable sobre incidencias abiertas.</td><td>CP-N01, CP-N02, CP-O01, CP-O02</td></tr>
-      <tr><td><code>RF06</code></td><td>Asignación</td><td>Asignación de responsable reservada exclusivamente al rol <code>admin</code>, validando que el usuario destino exista.</td><td>CP-U05, CP-N01, CP-O03</td></tr>
+      <tr><td><code>RF05</code></td><td>Edición y permisos</td><td>Modificación de título, descripción y prioridad permitida únicamente a admin, creador o responsable sobre incidencias abiertas.</td><td>CP-N01, CP-N02, CP-O01, CP-O02, CP-U11</td></tr>
+      <tr><td><code>RF06</code></td><td>Asignación</td><td>Asignación de responsable reservada exclusivamente al rol <code>admin</code>, validando que el usuario destino exista.</td><td>CP-U05, CP-N01, CP-O03, CP-N08</td></tr>
       <tr><td><code>RF07</code></td><td>Ciclo de estados</td><td>Transiciones válidas (<code>pendiente ↔ en_proceso ↔ resuelta ↔ cerrada</code>), fecha de resolución coherente y reapertura.</td><td>CP-U04, CP-I04, CP-N03, CP-L02, CP-O01</td></tr>
-      <tr><td><code>RF08</code></td><td>Filtros y búsqueda</td><td>Filtrado en API por <code>estado</code>, <code>prioridad</code> y <code>responsableId</code>; búsqueda por título y paginación en frontend.</td><td>CP-U07, CP-S06</td></tr>
-      <tr><td><code>RF09</code></td><td>Auditoría e historial</td><td>Registro transaccional de eventos por incidencia y feed de los 10 eventos más recientes en <code>/api/actividad</code>.</td><td>CP-I04, CP-S03</td></tr>
+      <tr><td><code>RF08</code></td><td>Filtros y búsqueda</td><td>Filtrado en API por <code>estado</code>, <code>prioridad</code> y <code>responsableId</code>; búsqueda por título y paginación en frontend.</td><td>CP-U07, CP-S06, CP-N07, CP-N09</td></tr>
+      <tr><td><code>RF09</code></td><td>Auditoría e historial</td><td>Registro transaccional de eventos por incidencia y feed de los 10 eventos más recientes en <code>/api/actividad</code>.</td><td>CP-I04, CP-S03, CP-U09, CP-U10, CP-I10</td></tr>
       <tr><td><code>RF10</code></td><td>Indicadores</td><td>Cálculo consolidado del total de incidencias y distribución exacta por estado y prioridad en el dashboard.</td><td>CP-U08</td></tr>
       <tr><td><code>RF11</code></td><td>Admin. de usuarios</td><td>Listado, creación, edición, cambio de rol y desactivación/reactivación reversible preservando incidencias e historial.</td><td>CP-S04, CP-I07, CP-I08, CP-I09</td></tr>
     </tbody>
@@ -395,7 +396,7 @@
       <tr><td><code>RNF04</code></td><td>Portabilidad</td><td>Ejecutar la pila completa de forma idéntica en cualquier equipo con Docker Desktop y Compose.</td><td>Dockerfiles multi-stage (<code>node:22-alpine</code>, <code>nginx:1.27-alpine</code>), <code>compose.yaml</code>.</td></tr>
       <tr><td><code>RNF05</code></td><td>Mantenibilidad</td><td>Separación limpia de capas e inversión de dependencias para permitir pruebas unitarias sin DB.</td><td><code>Incidencia</code>, <code>GestorIncidencias</code>, interfaz <code>Repositorio</code> y <code>RepositorioPg</code>.</td></tr>
       <tr><td><code>RNF06</code></td><td>Automatización</td><td>Automatizar aprovisionamiento, build, pruebas, auditoría, smoke tests y validación de saltos de línea.</td><td>5 scripts Bash (<code>+x</code>, LF), <code>.gitattributes</code> y workflow <code>.github/workflows/ci.yml</code>.</td></tr>
-      <tr><td><code>RNF07</code></td><td>Trazabilidad</td><td>Cada caso de prueba, defecto y cambio se vincula a requerimientos y evidencias reproducibles.</td><td>Matriz de 41 casos CP-*, <code>registro_defectos.md</code> y plantillas de Issues/PR.</td></tr>
+      <tr><td><code>RNF07</code></td><td>Trazabilidad</td><td>Cada caso de prueba, defecto y cambio se vincula a requerimientos y evidencias reproducibles.</td><td>Matriz de 52 casos CP-*, <code>registro_defectos.md</code> y plantillas de Issues/PR.</td></tr>
       <tr><td><code>RNF08</code></td><td>Observabilidad</td><td>Registrar cada petición HTTP en formato JSON con método, ruta, estado y duración sin exponer secretos.</td><td>Middleware Express en <code>backend/src/app.ts</code> (líneas 24–28).</td></tr>
     </tbody>
   </table>
@@ -661,7 +662,7 @@
       <tr><td><strong>RN-04 Transiciones</strong></td><td>Solo se permiten las flechas del mapa <code>TRANSICIONES</code>; cualquier salto directo se rechaza.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
       <tr><td><strong>RN-05 Resolución</strong></td><td><code>fechaResolucion</code> no puede ser anterior a <code>fechaRegistro</code>; al pasar a estado distinto de resuelta/cerrada se limpia.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
       <tr><td><strong>RN-06 Eliminación</strong></td><td>Solo un usuario con rol <code>admin</code> puede eliminar incidencias mediante el gestor.</td><td><code>ReglaError</code> → HTTP 403</td></tr>
-      <tr><td><strong>RN-07 Asignación</strong></td><td>Solo <code>admin</code> puede asignar; el responsable debe existir en la tabla <code>usuarios</code>.</td><td>HTTP 403 (rol) / 400 (inexistente)</td></tr>
+      <tr><td><strong>RN-07 Asignación</strong></td><td>Solo <code>admin</code> puede asignar; el responsable debe existir y estar activo.</td><td>HTTP 403 (rol) / 400 (inexistente o inactivo)</td></tr>
       <tr><td><strong>RN-08 Atomicidad</strong></td><td><code>editar()</code> valida título y prioridad antes de mutar atributos o registrar historial, evitando cambios parciales.</td><td>Verificado por <code>CP-O02</code></td></tr>
       <tr><td><strong>RN-09 Cuentas</strong></td><td>Un administrador no puede degradar su propio rol ni desactivar su propia cuenta activa.</td><td><code>ReglaError</code> → HTTP 400</td></tr>
       <tr><td><strong>RN-10 Baja lógica</strong></td><td>Desactivar un usuario incrementa <code>version</code>, bloquea login y preserva incidencias e historial.</td><td>Verificado por <code>CP-I09</code></td></tr>
@@ -675,8 +676,13 @@
   // Validar todo antes de modificar, para no dejar cambios a medias
   const titulo = datos.titulo === undefined ? this.titulo : validarTitulo(datos.titulo);
   const prioridad = datos.prioridad === undefined ? this.prioridad : validarPrioridad(datos.prioridad);
-  this.registrar(u, `Edición: "${this.titulo}" (${this.prioridad}) → "${titulo}" (${prioridad})`);
-  Object.assign(this, { titulo, prioridad, descripcion: datos.descripcion ?? this.descripcion });
+  const descripcion = datos.descripcion ?? this.descripcion;
+  const cambios: string[] = [];   // solo los campos que cambian
+  if (titulo !== this.titulo) cambios.push(`título "${this.titulo}" → "${titulo}"`);
+  /* … prioridad y descripción, igual … */
+  if (!cambios.length) return;
+  this.registrar(u, `Edición: ${cambios.join('; ')}`);
+  Object.assign(this, { titulo, prioridad, descripcion });
 }</pre>
 </div>
 
@@ -702,12 +708,12 @@
       <tr><td><code>GET</code></td><td><code>/api/actividad</code></td><td>Autenticado</td><td>Devuelve los 10 eventos más recientes del historial unidos con título y actor.</td><td>200, 401</td></tr>
       <tr><td><code>GET</code></td><td><code>/api/indicadores</code></td><td>Autenticado</td><td>Devuelve <code>total</code>, <code>porEstado</code> y <code>porPrioridad</code> para el Resumen.</td><td>200, 401</td></tr>
       <tr><td><code>POST</code></td><td><code>/api/incidencias</code></td><td>Autenticado</td><td>Crea incidencia en estado <code>pendiente</code> e inserta evento <em>Incidencia creada</em>.</td><td>201, 400, 401</td></tr>
-      <tr><td><code>GET</code></td><td><code>/api/incidencias</code></td><td>Autenticado</td><td>Lista incidencias admitiendo query params <code>estado</code>, <code>prioridad</code>, <code>responsableId</code>.</td><td>200, 400, 401</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/incidencias</code></td><td>Autenticado</td><td>Lista incidencias admitiendo query params <code>estado</code>, <code>prioridad</code>, <code>responsableId</code>; rechaza valores no válidos.</td><td>200, 400, 401</td></tr>
       <tr><td><code>GET</code></td><td><code>/api/incidencias/:id</code></td><td>Autenticado</td><td>Devuelve el detalle completo de una incidencia por ID entero positivo.</td><td>200, 400, 401, 404</td></tr>
       <tr><td><code>GET</code></td><td><code>/api/incidencias/:id/historial</code></td><td>Autenticado</td><td>Retorna cronológicamente los eventos de auditoría (<code>usuario_id, detalle, fecha</code>).</td><td>200, 400, 401, 404</td></tr>
       <tr><td><code>PATCH</code></td><td><code>/api/incidencias/:id</code></td><td>Autorizado</td><td>Edita título, descripción y/o prioridad de una incidencia no cerrada.</td><td>200, 400, 403, 404</td></tr>
       <tr><td><code>PUT</code></td><td><code>/api/incidencias/:id/estado</code></td><td>Autorizado</td><td>Aplica transición válida y registra el cambio en historial.</td><td>200, 400, 403, 404</td></tr>
-      <tr><td><code>PUT</code></td><td><code>/api/incidencias/:id/responsable</code></td><td>Admin</td><td>Asigna un usuario registrado a una incidencia abierta.</td><td>204, 400, 403, 404</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/api/incidencias/:id/responsable</code></td><td>Admin</td><td>Asigna un usuario activo a una incidencia abierta.</td><td>204, 400, 403, 404</td></tr>
       <tr><td><code>DELETE</code></td><td><code>/api/incidencias/:id</code></td><td>Admin</td><td>Elimina definitivamente la incidencia y su historial por cascada.</td><td>204, 400, 403, 404</td></tr>
     </tbody>
   </table>
@@ -726,22 +732,24 @@
   <h2 class="sec"><span class="num">8</span> Metodología ágil, backlog e Issues</h2>
   <p>Se propuso el marco <strong>Kanban</strong> por adaptarse de forma natural a un equipo académico pequeño de cuatro integrantes con entregables paralelos de código, infraestructura, pruebas y documentación. El flujo de trabajo emplea cuatro columnas —<strong>Pendiente → En curso → En revisión → Hecho</strong>— bajo el principio de que una tarea solo pasa a <em>Hecho</em> cuando existe evidencia verificable asociada.</p>
 
-  <h3>8.1 Tablero / Backlog consolidado (B01–B12)</h3>
+  <h3>8.1 Tablero / Backlog consolidado (B01–B14)</h3>
   <table>
     <thead><tr><th style="width:7%">ID</th><th style="width:9%">Prioridad</th><th>Tarea del backlog</th><th style="width:16%">Área</th><th style="width:28%">Estado verificable</th></tr></thead>
     <tbody>
-      <tr><td><code>B01</code></td><td>Alta</td><td>Implementar dominio OO, reglas e historial</td><td>API / QA</td><td><span class="badge b-ok">Hecho</span> 17 unit tests (100 % líneas)</td></tr>
+      <tr><td><code>B01</code></td><td>Alta</td><td>Implementar dominio OO, reglas e historial</td><td>API / QA</td><td><span class="badge b-ok">Hecho</span> 21 unit tests (100 % líneas)</td></tr>
       <tr><td><code>B02</code></td><td>Alta</td><td>Implementar API REST y persistencia PostgreSQL</td><td>API</td><td><span class="badge b-ok">Hecho</span> 21 rutas + transacciones</td></tr>
       <tr><td><code>B03</code></td><td>Alta</td><td>Implementar login, registro, roles y logout revocable</td><td>API</td><td><span class="badge b-ok">Hecho</span> bcrypt + JWT + version</td></tr>
       <tr><td><code>B04</code></td><td>Alta</td><td>Entregar dashboard, filtros y ciclo de incidencias</td><td>Frontend</td><td><span class="badge b-ok">Hecho</span> DF-002/DF-003 corregidos</td></tr>
       <tr><td><code>B05</code></td><td>Alta</td><td>Contenerizar web, API y DB en ambientes aislados</td><td>DevOps</td><td><span class="badge b-ok">Hecho</span> dev/test/prod validados</td></tr>
       <tr><td><code>B06</code></td><td>Alta</td><td>Ejecutar suite unitaria e integración en CI/CD</td><td>QA / DevOps</td><td><span class="badge b-ok">Hecho</span> 5 jobs en verde</td></tr>
       <tr><td><code>B07</code></td><td>Alta</td><td>Agregar CRUD usuarios, perfil y actividad reciente</td><td>API / Frontend</td><td><span class="badge b-ok">Hecho</span> CP-I06..I09 + capturas</td></tr>
-      <tr><td><code>B08</code></td><td>Alta</td><td>Formalizar plan y matriz mínima de 25 casos</td><td>QA</td><td><span class="badge b-ok">Hecho</span> 41 casos en matriz</td></tr>
+      <tr><td><code>B08</code></td><td>Alta</td><td>Formalizar plan y matriz mínima de 25 casos</td><td>QA</td><td><span class="badge b-ok">Hecho</span> 52 casos en matriz</td></tr>
       <tr><td><code>B09</code></td><td>Alta</td><td>Ejecutar carga 20 VU × 180 s y estrés 20/40/60</td><td>DevOps / QA</td><td><span class="badge b-ok">Hecho</span> Reportes HTML y JTL</td></tr>
       <tr><td><code>B10</code></td><td>Media</td><td>Revisar alertas de dependencias con <code>npm audit</code></td><td>API / CI</td><td><span class="badge b-ok">Hecho</span> 0 alertas (vitest 4)</td></tr>
       <tr><td><code>B11</code></td><td>Media</td><td>Capturar evidencia visual con menú Usuarios</td><td>Frontend</td><td><span class="badge b-ok">Hecho</span> 7 capturas 2× Retina</td></tr>
       <tr><td><code>B12</code></td><td>Media</td><td>Completar informe (20 pág.), README y roles</td><td>Equipo</td><td><span class="badge b-ok">Hecho</span> PDF 20 pág. y roles actualizados</td></tr>
+      <tr><td><code>B13</code></td><td>Alta</td><td>Corregir DF-006 a DF-008 con pruebas de regresión</td><td>API / QA</td><td><span class="badge b-ok">Hecho</span> CP-U09, U10, I10, N07–N09</td></tr>
+      <tr><td><code>B14</code></td><td>Media</td><td>Escenarios por rol y punto de degradación</td><td>QA / DevOps</td><td><span class="badge b-ok">Hecho</span> CP-S10–S12 y CP-P05</td></tr>
     </tbody>
   </table>
 
@@ -826,7 +834,7 @@
 
       <rect x="142" y="74" width="175" height="52" rx="6" fill="#fff" stroke="#24784a" stroke-width="1.8"/>
       <text x="229" y="93" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1d603b">2. Pruebas (PG 16 efímero)</text>
-      <text x="229" y="106" text-anchor="middle" font-size="7.1" fill="#526072">17 unit (V8) + 17 int API/DB</text>
+      <text x="229" y="106" text-anchor="middle" font-size="7.1" fill="#526072">21 unit (V8) + 20 int API/DB</text>
       <text x="229" y="117" text-anchor="middle" font-size="7.1" fill="#24784a">Artifact: backend-coverage</text>
 
       <rect x="142" y="134" width="175" height="52" rx="6" fill="#fff" stroke="#a86b00" stroke-width="1.8"/>
@@ -922,7 +930,7 @@
 <!-- ==================== PÁGINA 13: ESTRATEGIA V&V Y RESULTADOS ==================== -->
 <div class="page">
   <h2 class="sec"><span class="num">12</span> Estrategia de V&amp;V y resultados automatizados</h2>
-  <p>La estrategia de Verificación y Validación combina cinco niveles complementarios: <strong>pruebas unitarias de dominio</strong> (aislando reglas con un doble de repositorio), <strong>pruebas de integración/API</strong> contra PostgreSQL real, <strong>pruebas de sistema</strong> (flujos HTTP completos y salud), <strong>pruebas negativas y de valores límite</strong>, y <strong>pruebas de rendimiento</strong> en JMeter.</p>
+  <p>La estrategia de Verificación y Validación combina cinco niveles complementarios: <strong>pruebas unitarias de dominio</strong> (aislando reglas con un doble de repositorio), <strong>pruebas de integración/API</strong> contra PostgreSQL real, <strong>pruebas de sistema</strong> (flujos HTTP completos y salud), <strong>pruebas negativas y de valores límite</strong>, y <strong>pruebas de rendimiento</strong> en JMeter. La integración es <strong>ascendente</strong>: primero el dominio con un repositorio simulado, después la API con PostgreSQL real y al final el sistema completo. Se eligió porque las reglas críticas están en el dominio y así cada fallo se localiza en la capa recién integrada.</p>
 
   <h3>12.1 Criterios de entrada y salida</h3>
   <div class="two-col">
@@ -946,35 +954,33 @@
     </div>
   </div>
 
-  <h3>12.2 Cobertura V8 de dominio — ejecución del 30-12-2026</h3>
+  <h3>12.2 Cobertura V8 de dominio — ejecución del 01-01-2027</h3>
   <table>
     <thead><tr><th>Archivo evaluado</th><th class="num">% Sentencias</th><th class="num">% Ramas</th><th class="num">% Funciones</th><th class="num">% Líneas</th><th>Líneas con rama parcial</th></tr></thead>
     <tbody>
       <tr><td><code>backend/src/gestor.ts</code></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>Ninguna</td></tr>
-      <tr><td><code>backend/src/incidencia.ts</code></td><td class="num">97.72 %</td><td class="num">93.54 %</td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>56, 74</td></tr>
-      <tr><td><strong>Total núcleo de dominio</strong></td><td class="num"><strong>98.50 %</strong></td><td class="num"><strong>95.34 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>—</td></tr>
+      <tr><td><code>backend/src/incidencia.ts</code></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>Ninguna</td></tr>
+      <tr><td><strong>Total núcleo de dominio</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td class="num"><strong>100 %</strong></td><td>—</td></tr>
     </tbody>
   </table>
   <p style="font-size:8pt;color:#526072"><em>Nota metodológica:</em> Esta cobertura mide específicamente los dos archivos de lógica de negocio configurados en el script <code>npm test</code>; no pretende representar el 100 % de las capas de transporte o interfaz.</p>
 
-  <h3>12.3 Evidencia de ejecución local (30-12-2026)</h3>
+  <h3>12.3 Evidencia de ejecución local (01-01-2027)</h3>
   <pre># 1. Build backend + Pruebas unitarias (Vitest v4.1.12)
-✓ tests/dominio.test.ts (17 tests) 5ms
-  Test Files  1 passed (1)  |  Tests  17 passed (17)  |  Cobertura de líneas 100 %
+  Test Files  1 passed (1)  |  Tests  21 passed (21)  |  Cobertura 100 % (sentencias, ramas, funciones y líneas)
 
-# 2. Pruebas de integración contra PostgreSQL temporal (127.0.0.1:55433)
-✓ tests/api.int.test.ts (17 tests) 625ms
-  CP-I01..I09 (registro hash, login, CRUD, historial, permisos, perfil, admin usuarios, revocación)
+# 2. Pruebas de integración contra PostgreSQL 16
+  CP-I01..I10 (registro hash, login, CRUD, historial, permisos, perfil, admin usuarios, revocación)
   CP-S01..S06 (health, logout, actividad, RBAC admin, duplicidad, filtros)
-  CP-N05..N06 (perfil vacío, incidencia sin título)
-  Test Files  1 passed (1)  |  Tests  17 passed (17)  |  Duration  1.01s
+  CP-N05, N06, N08 y N09 (perfil vacío, sin título, responsable desactivado, filtros no válidos)
+  Test Files  1 passed (1)  |  Tests  20 passed (20)  |  Duration  1.41s
 
-# 3. Build frontend tras corrección de DF-002 y DF-003 (tsc &amp;&amp; vite build)
+# 3. Build frontend (tsc &amp;&amp; vite build)
 ✓ 2254 modules transformed.
 dist/index.html                   0.47 kB │ gzip:  0.34 kB
 dist/assets/index-D9cy8P5I.css    4.29 kB │ gzip:  1.54 kB
-dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
-✓ built in 1.18s</pre>
+dist/assets/index-CicYzn1I.js   242.87 kB │ gzip: 75.81 kB
+✓ built in 2.34s</pre>
 
   <h3>12.4 Resumen de validación de despliegue multi-ambiente</h3>
   <table>
@@ -990,10 +996,10 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
   </table>
 </div>
 
-<!-- ==================== PÁGINA 14: MATRIZ DE 38 CASOS ==================== -->
-<div class="page" style="zoom:.92">
-  <h2 class="sec"><span class="num">13</span> Matriz completa de casos de prueba (41 casos)</h2>
-  <p>La matriz supera el mínimo de 25 casos requerido en la guía e integra pruebas <strong>unitarias (8)</strong>, <strong>integración (9)</strong>, <strong>sistema (9)</strong>, <strong>negativas/límite (8)</strong>, <strong>orientadas a objetos (3)</strong> y <strong>rendimiento (4)</strong>. Todos los casos automatizados pasaron en la ejecución del 30-12-2026 y los de rendimiento corresponden a los reportes JMeter del 28-12-2026.</p>
+<!-- ==================== PÁGINA 14: MATRIZ DE 52 CASOS ==================== -->
+<div class="page" style="zoom:.86">
+  <h2 class="sec"><span class="num">13</span> Matriz completa de casos de prueba (52 casos)</h2>
+  <p>La matriz supera el mínimo de 25 casos requerido en la guía e integra pruebas <strong>unitarias (11)</strong>, <strong>integración (10)</strong>, <strong>sistema (12)</strong>, <strong>negativas/límite (11)</strong>, <strong>orientadas a objetos (3)</strong> y <strong>rendimiento (5)</strong>. Todos los casos automatizados pasaron en la ejecución del 01-01-2027; los cinco de rendimiento (CP-P01 a CP-P05) se detallan en la sección 14.</p>
 
   <table class="compact">
     <thead><tr><th style="width:9%">ID</th><th style="width:10%">Req.</th><th style="width:27%">Objetivo / precondición</th><th style="width:24%">Resultado esperado</th><th style="width:20%">Estado / Evidencia</th></tr></thead>
@@ -1006,6 +1012,9 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
       <tr><td><code>CP-U06</code></td><td>RN-06</td><td>Restringir eliminación al rol admin</td><td>Usuario falla; admin elimina</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-U07</code></td><td>RF08</td><td>Filtrar por estado, prioridad y responsable</td><td>Solo devuelve coincidencias</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-U08</code></td><td>RF10</td><td>Calcular indicadores consolidados</td><td>Total y contadores consistentes</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U09</code></td><td>RF09</td><td>Historial registra solo los campos modificados</td><td>Valor anterior y nuevo</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U10</code></td><td>RF09</td><td>Edición sin cambios</td><td>No genera eventos</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-U11</code></td><td>RF05–RF07</td><td>El responsable asignado atiende la incidencia</td><td>Cambio de estado permitido</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-I01</code></td><td>RF01, RNF03</td><td>Registrar usuario y verificar hash en PG</td><td>201; hash bcrypt ≠ texto plano</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-I02</code></td><td>RF02</td><td>Autenticar usuario válido</td><td>200 con token JWT</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-I03</code></td><td>RF03, RF04</td><td>Crear y leer incidencia persistida</td><td>201 y GET conserva datos</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
@@ -1015,6 +1024,7 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
       <tr><td><code>CP-I07</code></td><td>RF11</td><td>Admin lista usuarios y edita roles (no propio)</td><td>200, 200, 400 (propio), 404</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-I08</code></td><td>RF11</td><td>CRUD admin: duplicado y auto-protección</td><td>201, 200, 409, 400</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-I09</code></td><td>RF11, RN-10</td><td>Desactivar/reactivar conservando trazabilidad</td><td>Revoca sesión; preserva historial</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-I10</code></td><td>RF05, RF09</td><td>Auditar la edición de la descripción</td><td>Historial con ambos valores</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-S01</code></td><td>RNF01, RNF08</td><td>Comprobar salud de API y DB</td><td>HTTP 200 <code>estado: ok</code></td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-S02</code></td><td>RF02</td><td>Cerrar sesión e invalidar token</td><td>204; petición posterior 401</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-S03</code></td><td>RF09</td><td>Consultar actividad reciente</td><td>200 con eventos ordenados</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
@@ -1024,21 +1034,23 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
       <tr><td><code>CP-S07</code></td><td>RF02–RF05</td><td>Flujo completo desde la interfaz web</td><td>Cada acción confirma su resultado</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
       <tr><td><code>CP-S08</code></td><td>Usabilidad</td><td>Formulario sin título y vista móvil 390 px</td><td>No se envía; sin desborde</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
       <tr><td><code>CP-S09</code></td><td>Compatib.</td><td>Chromium, Firefox y WebKit</td><td>30/30 comprobaciones</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
+      <tr><td><code>CP-S10</code></td><td>RF01–RF05</td><td>Escenario del usuario que reporta</td><td>Reporta y corrige; no administra</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
+      <tr><td><code>CP-S11</code></td><td>RF07, RF08</td><td>Escenario del responsable que atiende</td><td>Encuentra y resuelve</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
+      <tr><td><code>CP-S12</code></td><td>RF06, RF11</td><td>Escenario del administrador que coordina</td><td>Asigna, cierra, reabre y elimina</td><td><span class="badge b-ok">Pasó</span> Navegador</td></tr>
       <tr><td><code>CP-N01</code></td><td>RN-03</td><td>No editar ni asignar incidencia cerrada</td><td>Error exige reabrir</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-N02</code></td><td>Seguridad</td><td>Rechazar edición por usuario ajeno</td><td>Error de autorización</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-N03</code></td><td>RF07</td><td>Rechazar transición pendiente → cerrada</td><td>Error de transición inválida</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-N04</code></td><td>RF04</td><td>Consultar incidencia inexistente</td><td>Error <em>no encontrada</em></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-N05</code></td><td>RF01</td><td>Rechazar nombre de perfil vacío en HTTP</td><td>HTTP 400; sin cambios</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-N06</code></td><td>RN-01</td><td>Rechazar alta HTTP sin título</td><td>HTTP 400; no se inserta</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-N07</code></td><td>RF08</td><td>Rechazar filtros inexistentes en dominio</td><td>Lanza <code>ReglaError</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
+      <tr><td><code>CP-N08</code></td><td>RF06</td><td>No asignar a un usuario desactivado</td><td>HTTP 400; sin cambios</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
+      <tr><td><code>CP-N09</code></td><td>RF08</td><td>Rechazar filtros no válidos por HTTP</td><td>HTTP 400; vacíos 200</td><td><span class="badge b-ok">Pasó</span> PG local</td></tr>
       <tr><td><code>CP-L01</code></td><td>RN-01</td><td>Frontera de longitud título: 150 vs. 151</td><td>150 acepta; 151 rechaza</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-L02</code></td><td>RN-05</td><td>Frontera fecha resolución: igual vs. −1 ms</td><td>Igual acepta; −1 ms rechaza</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-O01</code></td><td>RNF05</td><td>Reapertura limpia fecha resolución y habilita edición</td><td>Permite editar; fecha = undefined</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-O02</code></td><td>RNF05</td><td>Edición fallida no genera mutación parcial</td><td>Título conserva valor original</td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
       <tr><td><code>CP-O03</code></td><td>RNF05</td><td>Interacción gestor ↔ repositorio simulado</td><td>Cambia dominio y llama <code>guardar</code></td><td><span class="badge b-ok">Pasó</span> Vitest</td></tr>
-      <tr><td><code>CP-P01</code></td><td>RNF02</td><td>Carga 20 VU × 180 s (listado autenticado)</td><td>p95 &lt; 2000 ms (medido 25 ms)</td><td><span class="badge b-ok">Pasó</span> JMeter</td></tr>
-      <tr><td><code>CP-P02</code></td><td>RNF02</td><td>Estrés nivel 1: 20 VU × 60 s</td><td>Línea base (p95 18 ms, 0 err)</td><td><span class="badge b-ok">Pasó</span> JMeter</td></tr>
-      <tr><td><code>CP-P03</code></td><td>RNF02</td><td>Estrés nivel 2: 40 VU × 60 s</td><td>Escala lineal (p95 22 ms, 0 err)</td><td><span class="badge b-ok">Pasó</span> JMeter</td></tr>
-      <tr><td><code>CP-P04</code></td><td>RNF02</td><td>Estrés nivel 3: 60 VU × 60 s</td><td>p95 34 ms, máx. 2290 ms, 0 err</td><td><span class="badge b-warn">Pasó c/obs.</span></td></tr>
     </tbody>
   </table>
 </div>
@@ -1053,10 +1065,10 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
     <thead><tr><th>Escenario</th><th class="num">VU</th><th class="num">Dur.</th><th class="num">Muestras</th><th class="num">Errores</th><th class="num">Mín.</th><th class="num">Med.</th><th class="num">Prom.</th><th class="num">p90</th><th class="num">p95</th><th class="num">p99</th><th class="num">Máx.</th><th class="num">Req/s</th></tr></thead>
     <tbody>
       <tr><td>Smoke</td><td class="num">2</td><td class="num">5 s</td><td class="num">6</td><td class="num">0 %</td><td class="num">5 ms</td><td class="num">11 ms</td><td class="num">11.7 ms</td><td class="num">22 ms</td><td class="num">22 ms</td><td class="num">22 ms</td><td class="num">22 ms</td><td class="num">2.52</td></tr>
-      <tr><td><strong>Carga (RNF02)</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>180 s</strong></td><td class="num"><strong>3480</strong></td><td class="num"><strong>0 %</strong></td><td class="num">1 ms</td><td class="num">11 ms</td><td class="num">12.9 ms</td><td class="num">21 ms</td><td class="num"><strong>25 ms</strong></td><td class="num">40 ms</td><td class="num">69 ms</td><td class="num"><strong>19.71</strong></td></tr>
-      <tr><td>Estrés N1</td><td class="num">20</td><td class="num">60 s</td><td class="num">1135</td><td class="num">0 %</td><td class="num">2 ms</td><td class="num">9 ms</td><td class="num">9.9 ms</td><td class="num">15 ms</td><td class="num">18 ms</td><td class="num">30 ms</td><td class="num">44 ms</td><td class="num">19.77</td></tr>
-      <tr><td>Estrés N2</td><td class="num">40</td><td class="num">60 s</td><td class="num">2239</td><td class="num">0 %</td><td class="num">1 ms</td><td class="num">8 ms</td><td class="num">14.7 ms</td><td class="num">18 ms</td><td class="num">22 ms</td><td class="num">44 ms</td><td class="num">1073 ms</td><td class="num">38.75</td></tr>
-      <tr><td>Estrés N3</td><td class="num">60</td><td class="num">60 s</td><td class="num">3294</td><td class="num">0 %</td><td class="num">0 ms</td><td class="num">11 ms</td><td class="num">28.7 ms</td><td class="num">29 ms</td><td class="num">34 ms</td><td class="num">429 ms</td><td class="num">2290 ms</td><td class="num">57.01</td></tr>
+      <tr><td><strong>Carga (CP-P01)</strong></td><td class="num"><strong>20</strong></td><td class="num"><strong>180 s</strong></td><td class="num"><strong>3480</strong></td><td class="num"><strong>0 %</strong></td><td class="num">1 ms</td><td class="num">11 ms</td><td class="num">12.9 ms</td><td class="num">21 ms</td><td class="num"><strong>25 ms</strong></td><td class="num">40 ms</td><td class="num">69 ms</td><td class="num"><strong>19.71</strong></td></tr>
+      <tr><td>Estrés (CP-P02)</td><td class="num">20</td><td class="num">60 s</td><td class="num">1135</td><td class="num">0 %</td><td class="num">2 ms</td><td class="num">9 ms</td><td class="num">9.9 ms</td><td class="num">15 ms</td><td class="num">18 ms</td><td class="num">30 ms</td><td class="num">44 ms</td><td class="num">19.77</td></tr>
+      <tr><td>Estrés (CP-P03)</td><td class="num">40</td><td class="num">60 s</td><td class="num">2239</td><td class="num">0 %</td><td class="num">1 ms</td><td class="num">8 ms</td><td class="num">14.7 ms</td><td class="num">18 ms</td><td class="num">22 ms</td><td class="num">44 ms</td><td class="num">1073 ms</td><td class="num">38.75</td></tr>
+      <tr><td>Estrés (CP-P04)</td><td class="num">60</td><td class="num">60 s</td><td class="num">3294</td><td class="num">0 %</td><td class="num">0 ms</td><td class="num">11 ms</td><td class="num">28.7 ms</td><td class="num">29 ms</td><td class="num">34 ms</td><td class="num">429 ms</td><td class="num">2290 ms</td><td class="num">57.01</td></tr>
     </tbody>
   </table>
 
@@ -1142,6 +1154,13 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
 
   <h3>14.3 Interpretación técnica</h3>
   <p>El escenario obligatorio de carga (<strong>20 VU × 180 s</strong>) superó ampliamente el criterio RNF02 con un <strong>p95 de 25 ms</strong> (80× por debajo del límite de 2000 ms) y <strong>0 errores en 3500 solicitudes</strong>. El throughput creció casi linealmente desde 19.71 req/s (20 VU) hasta 57.01 req/s (60 VU). A 60 VU apareció degradación en la cola estadística (<code>p99 = 429 ms</code>, máximo 2290 ms) debida principalmente a la contención inicial de CPU provocada por los 60 hashes simultáneos de <code>bcrypt</code> durante el arranque de rampa de 1 segundo.</p>
+  <h3>14.4 Punto de degradación (CP-P05)</h3>
+  <p>JMeter no alcanzó el límite con 60 VU. Se buscó aparte con <code>performance/degradacion.mjs</code> y 1000 incidencias, 20 s por nivel, en Linux con 2 CPU virtuales y sin Docker; por eso no es comparable con 14.1.</p>
+  <table class="compact"><thead><tr><th>Usuarios</th><th class="num">100</th><th class="num">150</th><th class="num">200</th><th class="num">300</th><th class="num">400</th></tr></thead><tbody>
+  <tr><td>p95 / p99 (ms)</td><td class="num">9 / 12</td><td class="num">12 / 18</td><td class="num"><strong>179 / 226</strong></td><td class="num">1026 / 1806</td><td class="num"><strong>2466 / 6443</strong></td></tr>
+  <tr><td>Solicitudes por segundo</td><td class="num">94,7</td><td class="num">141,9</td><td class="num">180,5</td><td class="num">161,8</td><td class="num">152,0</td></tr>
+  <tr><td>RNF02 (p95 &lt; 2000 ms)</td><td class="num">Cumple</td><td class="num">Cumple</td><td class="num">Cumple</td><td class="num">Cumple</td><td class="num"><strong>No cumple</strong></td></tr></tbody></table>
+  <p>La API se satura cerca de 180 solicitudes por segundo, sin errores: desde 200 usuarios crece la espera, no el rendimiento. Con 20 incidencias soportó 1200 usuarios con p95 de 181 ms, así que la mejora prioritaria es paginar el listado.</p>
 </div>
 
 <!-- ==================== PÁGINA 16: EVIDENCIA VISUAL 1 ==================== -->
@@ -1199,7 +1218,7 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
   </div>
 
   <h2 class="sec" style="margin-top:16px"><span class="num">16</span> Registro de defectos y riesgos técnicos</h2>
-  <p>Durante las pruebas operativas y la inspección visual real del 30-12-2026 se corrigieron dos defectos de interfaz (<strong>DF-002</strong> y <strong>DF-003</strong>) y dos operativos (<strong>DF-004</strong> y <strong>DF-005</strong>), sumados al conflicto previo (<strong>DF-001</strong>). Se mantienen trazados cinco riesgos técnicos/de proceso (<code>RT-001</code> a <code>RT-005</code>).</p>
+  <p>Durante las pruebas operativas y la inspección visual real del 30-12-2026 se corrigieron dos defectos de interfaz (<strong>DF-002</strong> y <strong>DF-003</strong>) y dos operativos (<strong>DF-004</strong> y <strong>DF-005</strong>), sumados al conflicto previo (<strong>DF-001</strong>). El 01-01-2027 se corrigieron tres de la API (<strong>DF-006</strong> a <strong>DF-008</strong>), cada uno reproducido antes con una prueba que fallaba, y uno de evidencias (<strong>DF-009</strong>). Se mantienen trazados cinco riesgos técnicos/de proceso (<code>RT-001</code> a <code>RT-005</code>).</p>
 
   <table class="compact">
     <thead><tr><th style="width:9%">ID</th><th style="width:11%">Severidad</th><th style="width:30%">Descripción</th><th style="width:28%">Acción correctiva / mitigación</th><th style="width:12%">Estado</th></tr></thead>
@@ -1209,10 +1228,14 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
       <tr><td><code>DF-003</code></td><td>Baja</td><td><strong>Actividad reciente</strong> mostraba IDs numéricos (<code>Responsable: 2</code>) en lugar del nombre.</td><td>Se aplicó sustitución por <code>nombre(id)</code> en <code>frontend/src/main.tsx</code>; verificado en Figura 6.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
       <tr><td><code>DF-004</code></td><td>Alta</td><td>Al reiniciar Docker, <code>db</code> quedaba detenida y <code>api</code> se reiniciaba en bucle.</td><td>Se añadió <code>restart: unless-stopped</code> a <code>db</code> (<code>0338ee8</code>); recuperación comprobada en TEST.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
       <tr><td><code>DF-005</code></td><td>Media</td><td>El pipeline fallaba por seis <code>jmeter.log</code> versionados.</td><td>Se dejaron de versionar (<code>664608c</code>); la siguiente ejecución terminó en verde.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-006</code></td><td>Media</td><td>El historial no reflejaba los cambios de descripción (RF09).</td><td><code>editar()</code> registra solo los campos modificados; CP-U09, CP-U10 y CP-I10.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-007</code></td><td>Media</td><td>La API permitía asignar a un usuario desactivado.</td><td>Se exige <code>activo = TRUE</code>; CP-N08.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-008</code></td><td>Baja</td><td>Un filtro inexistente devolvía una lista vacía.</td><td>Se valida y responde 400; CP-N07 y CP-N09.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
+      <tr><td><code>DF-009</code></td><td>Baja</td><td>Reporte JMeter de 1000 incidencias sin estilos.</td><td>Recursos versionados y excepción en <code>.gitignore</code>.</td><td><span class="badge b-ok">Resuelto</span></td></tr>
       <tr><td><code>RT-001</code></td><td>Alta p/rev.</td><td><code>npm ci</code> reportó 7 alertas en <code>devDependencies</code>; producción reportó 0.</td><td>Se actualizó <code>vitest</code> a 4.1.12; <code>npm audit</code> completo informa 0 vulnerabilidades y las 34 pruebas pasan.</td><td><span class="badge b-ok">Cerrado</span></td></tr>
       <tr><td><code>RT-002</code></td><td>Media</td><td>Reportes JMeter inicialmente no generados.</td><td>Ejecutados carga 20×180 s y estrés 20/40/60×60 s; 0 errores.</td><td><span class="badge b-ok">Cerrado</span></td></tr>
       <tr><td><code>RT-003</code></td><td>Media</td><td>Workflow CI/CD completo pendiente de ejecución remota verificada en GitHub Actions.</td><td>Ejecución correcta de los 5 jobs en GitHub Actions (sección 17).</td><td><span class="badge b-ok">Cerrado</span></td></tr>
-      <tr><td><code>RT-004</code></td><td>Baja</td><td>El repositorio no usaba Issues para el seguimiento.</td><td>Se registraron 10 Issues con <code>scripts/crear_issues.sh</code>; los 5 defectos están cerrados con su evidencia.</td><td><span class="badge b-ok">Cerrado</span></td></tr>
+      <tr><td><code>RT-004</code></td><td>Baja</td><td>El repositorio no usaba Issues para el seguimiento.</td><td>Se registraron 10 Issues con <code>scripts/crear_issues.sh</code>; los 5 primeros defectos están cerrados con su evidencia.</td><td><span class="badge b-ok">Cerrado</span></td></tr>
       <tr><td><code>RT-005</code></td><td>Alta</td><td>Archivos <code>envs/*.env</code> presentes en el historial del commit inicial <code>705c22b</code>.</td><td>Retirados en <code>48fc596</code> y rotados el 30-12-2026. Siguen en el historial, ya sin validez en el equipo de desarrollo.</td><td><span class="badge b-info">Mitigado</span></td></tr>
     </tbody>
   </table>
@@ -1240,6 +1263,7 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
   <tr><td>Firefox</td><td>150</td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td>10/10</td></tr>
   <tr><td>WebKit (motor de Safari)</td><td>26.4</td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td><span class="badge b-ok">Pasó</span></td><td>10/10</td></tr>
   </tbody></table>
+  <p><strong>Escenarios por rol (CP-S10 a CP-S12, 01-01-2027):</strong> en Chromium 159, un usuario reporta y corrige una incidencia, el responsable la encuentra y la resuelve, y el administrador la asigna, cierra, reabre y elimina. Pasaron 11/11 pasos, incluidas las acciones que cada rol no puede realizar.</p>
   <h3>17.4 Representatividad de la carga</h3>
   <p>Veinte usuarios concurrentes son adecuados para un equipo de soporte pequeño: cada usuario virtual consulta cerca de una vez por segundo, un ritmo mayor que el de una persona. La limitación de la prueba original es que el listado casi no tenía datos (0,4 KB por respuesta). Por eso se repitió en TEST con <strong>1000 incidencias</strong> durante 60 s: 1126 consultas, 0 errores, <strong>p95 de 33 ms</strong> y 19,59 req/s, con respuestas de unos 194 KB. RNF02 se mantiene, aunque el tamaño de la respuesta aconseja paginar en la API. JMeter y los contenedores compartieron equipo, así que estas cifras no representan un servidor en Internet.</p>
 </div>
@@ -1251,8 +1275,8 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
   <h3>18.1 Conclusiones</h3>
   <ol>
     <li><strong>Arquitectura sólida y reproducible:</strong> IncidentFlow demuestra una separación clara de responsabilidades entre presentación React/Nginx, API Express con dominio OO (<code>Incidencia</code>, <code>GestorIncidencias</code>) y persistencia PostgreSQL 16 con transacciones ACID, empaquetados en contenedores Docker Compose aislados por ambiente.</li>
-    <li><strong>Verificación cuantitativa consistente:</strong> Las 17 pruebas unitarias (100 % de cobertura de líneas y funciones, 98,5 % de sentencias y 95,34 % de ramas en el dominio) y las 17 pruebas de integración sobre PostgreSQL real pasaron al 100 % el 30-12-2026, respaldadas por una matriz trazable de 41 casos y 5 defectos resueltos.</li>
-    <li><strong>Cumplimiento de rendimiento (RNF02):</strong> La prueba de carga obligatoria de 20 usuarios concurrentes durante 180 s obtuvo un <strong>p95 de 25 ms</strong> y 0 errores, mientras que el estrés hasta 60 VU mantuvo cero errores con degradación puntual en cola por la contención inicial de <code>bcrypt</code>.</li>
+    <li><strong>Verificación cuantitativa consistente:</strong> Las 21 pruebas unitarias (100 % de cobertura del dominio) y las 20 de integración sobre PostgreSQL real pasaron el 01-01-2027, respaldadas por una matriz trazable de 52 casos y 9 defectos resueltos.</li>
+    <li><strong>Cumplimiento de rendimiento (RNF02):</strong> La prueba de carga obligatoria de 20 usuarios concurrentes durante 180 s obtuvo un <strong>p95 de 25 ms</strong> y 0 errores, mientras que el estrés hasta 60 VU mantuvo cero errores. Con 1000 incidencias, la degradación empieza en 200 usuarios y RNF02 deja de cumplirse en 400.</li>
     <li><strong>Repositorio limpio y CI/CD verificado:</strong> Se eliminaron problemas de CRLF mediante <code>.gitattributes</code> y <code>.editorconfig</code>, se asignaron permisos ejecutables a los scripts, se dejó de rastrear <code>jmeter.log</code> y el pipeline de 5 jobs terminó en verde en GitHub Actions.</li>
     <li><strong>Evidencia visual fiel al producto final:</strong> El informe incorpora 7 capturas reales de alta resolución incluyendo el menú y tabla <strong>Administración de usuarios</strong>, el detalle con usuario desactivado preservado y la vista móvil responsiva.</li>
   </ol>
@@ -1275,7 +1299,7 @@ dist/assets/index-DdREuHsi.js   242.87 kB │ gzip: 75.81 kB
 bash setup.sh &amp;&amp; bash run.sh dev
 bash run.sh dev ps &amp;&amp; bash run.sh dev logs
 
-# Validaciones completas (build + 17 unit + 17 int con PG temporal) y fallo/recuperación
+# Validaciones completas (build + 21 unit + 20 int con PG temporal) y fallo/recuperación
 bash test.sh &amp;&amp; bash scripts/simular_fallo.sh dev
 
 # Rendimiento con Apache JMeter 5.6.3
@@ -1288,9 +1312,9 @@ bash performance/run.sh smoke &amp;&amp; bash performance/run.sh load &amp;&amp;
       <tr><td><code>README.md</code></td><td>Guía rápida, arquitectura, ejecución local, pruebas, CI/CD y tabla de integrantes.</td></tr>
       <tr><td><code>.github/workflows/ci.yml</code></td><td>Pipeline CI/CD completo de 5 jobs (calidad/CRLF, pruebas PG16, seguridad, Docker+smoke, CD).</td></tr>
       <tr><td><code>.github/ISSUE_TEMPLATE/*</code> &amp; <code>pull_request_template.md</code></td><td>Plantillas estandarizadas para trazabilidad de defectos, mejoras, QA y Pull Requests.</td></tr>
-      <tr><td><code>docs/plan_pruebas.md</code> &amp; <code>docs/casos_prueba.md</code></td><td>Plan formal de V&amp;V y matriz completa de 41 casos de prueba.</td></tr>
-      <tr><td><code>docs/registro_defectos.md</code></td><td>Registro de defectos resueltos (DF-001..005) y riesgos técnicos (RT-001..005).</td></tr>
-      <tr><td><code>docs/resultado_pruebas_final.md</code></td><td>Evidencia consolidada de ejecución automatizada (30-12-2026) y métricas JMeter.</td></tr>
+      <tr><td><code>docs/plan_pruebas.md</code> &amp; <code>docs/casos_prueba.md</code></td><td>Plan formal de V&amp;V y matriz completa de 52 casos de prueba.</td></tr>
+      <tr><td><code>docs/registro_defectos.md</code></td><td>Registro de defectos resueltos (DF-001..009) y riesgos técnicos (RT-001..005).</td></tr>
+      <tr><td><code>docs/resultado_pruebas_final.md</code></td><td>Evidencia consolidada de ejecución automatizada (01-01-2027) y métricas JMeter.</td></tr>
       <tr><td><code>docs/capturas/*.png</code></td><td>7 capturas reales 2× Retina de todas las vistas, incluido el menú <strong>Usuarios</strong>.</td></tr>
       <tr><td><code>docs/performance/results/*/html/index.html</code></td><td>Reportes HTML y archivos JTL completos generados por Apache JMeter 5.6.3.</td></tr>
       <tr><td><code>docs/informe_tecnico.md</code> &amp; <code>docs/informe_tecnico.pdf</code></td><td>Fuente Markdown y versión final paginada e imprimible (20 páginas).</td></tr>

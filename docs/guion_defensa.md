@@ -37,13 +37,13 @@ El dominio es pequeño y lo mantiene un equipo de cuatro personas. Hay servicios
 Código, pruebas e infraestructura avanzan en paralelo y sin iteraciones de duración fija. Limitar el trabajo en curso evita dar por terminado algo sin evidencia.
 
 **¿Qué demuestra el 100 % de cobertura?**
-Que se ejecutó cada línea de `incidencia.ts` y `gestor.ts`, no de todo el sistema ni que no haya errores. DF-002 y DF-003 aparecieron al revisar la interfaz, no en las pruebas unitarias.
+Que se ejecutó cada línea de `incidencia.ts` y `gestor.ts`, no de todo el sistema ni que no haya errores. DF-002 y DF-003 aparecieron al revisar la interfaz, y DF-006 a DF-008 al probar casos que la suite no cubría.
 
 **¿La carga de 20 usuarios es representativa?**
 Sí para un equipo de soporte pequeño. Cada usuario virtual consulta cerca de una vez por segundo, más rápido que una persona. Además se midió con 1000 incidencias: p95 de 33 ms.
 
 **¿Cuál es el punto de degradación?**
-A 60 usuarios el p95 sigue en 34 ms, pero el p99 sube a 429 ms y el máximo a 2290 ms. No hubo errores, así que no se llegó al límite del sistema.
+Con JMeter no se alcanzó: a 60 usuarios el p95 es de 34 ms y los picos vienen de los inicios de sesión simultáneos. En una prueba aparte con 1000 incidencias, la API se satura cerca de 180 consultas por segundo: el p95 pasa de 12 ms con 150 usuarios a 179 ms con 200, y con 400 llega a 2466 ms y deja de cumplir RNF02. No hubo errores. La mejora es paginar el listado.
 
 **¿Qué estrategia de integración usaron?**
 Ascendente: primero el dominio aislado con un repositorio simulado, luego la API con PostgreSQL real y al final los contenedores completos.

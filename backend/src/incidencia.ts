@@ -1,6 +1,7 @@
 export const PRIORIDADES = ['baja', 'media', 'alta', 'critica'] as const;
 export type Prioridad = (typeof PRIORIDADES)[number];
-export type Estado = 'pendiente' | 'en_proceso' | 'resuelta' | 'cerrada';
+export const ESTADOS = ['pendiente', 'en_proceso', 'resuelta', 'cerrada'] as const;
+export type Estado = (typeof ESTADOS)[number];
 export interface Usuario { id: number; rol: 'admin' | 'usuario' }
 export interface Cambio { usuarioId: number; detalle: string; fecha: Date }
 export class ReglaError extends Error {}
@@ -17,10 +18,15 @@ function validarTitulo(t: string): string {
   if (!limpio || limpio.length > 150) throw new ReglaError('El título debe tener entre 1 y 150 caracteres');
   return limpio;
 }
-function validarPrioridad(p: string): Prioridad {
+export function validarPrioridad(p: string): Prioridad {
   if (!PRIORIDADES.includes(p as Prioridad)) throw new ReglaError('Prioridad no válida');
   return p as Prioridad;
 }
+export function validarEstado(e: string): Estado {
+  if (!ESTADOS.includes(e as Estado)) throw new ReglaError('Estado no válido');
+  return e as Estado;
+}
+const recortar = (t: string) => (t.length > 80 ? t.slice(0, 80) + '…' : t);
 
 export class Incidencia {
   titulo: string;
@@ -54,8 +60,15 @@ export class Incidencia {
     // Validar todo antes de modificar, para no dejar cambios a medias
     const titulo = datos.titulo === undefined ? this.titulo : validarTitulo(datos.titulo);
     const prioridad = datos.prioridad === undefined ? this.prioridad : validarPrioridad(datos.prioridad);
-    this.registrar(u, `Edición: "${this.titulo}" (${this.prioridad}) → "${titulo}" (${prioridad})`);
-    Object.assign(this, { titulo, prioridad, descripcion: datos.descripcion ?? this.descripcion });
+    const descripcion = datos.descripcion ?? this.descripcion;
+    const cambios: string[] = [];
+    if (titulo !== this.titulo) cambios.push(`título "${this.titulo}" → "${titulo}"`);
+    if (prioridad !== this.prioridad) cambios.push(`prioridad ${this.prioridad} → ${prioridad}`);
+    if (descripcion !== this.descripcion)
+      cambios.push(`descripción "${recortar(this.descripcion)}" → "${recortar(descripcion)}"`);
+    if (!cambios.length) return;
+    this.registrar(u, `Edición: ${cambios.join('; ')}`);
+    Object.assign(this, { titulo, prioridad, descripcion });
   }
 
   cambiarEstado(u: Usuario, nuevo: Estado, fecha = new Date()) {

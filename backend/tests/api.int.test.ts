@@ -36,7 +36,10 @@ it('CP-I04 cambia estado y guarda historial', async () => {
   expect(h.map((c: { detalle: string }) => c.detalle)).toContain('Incidencia creada');
 });
 it('CP-I05 usuario sin rol admin no elimina', async () =>
-  { await request(app).delete(`/api/incidencias/${id}`).set(auth()).expect(403); });
+  {
+    await request(app).delete(`/api/incidencias/${id}`).set(auth()).expect(403);
+    await request(app).get(`/api/incidencias/${id}`).set(auth()).expect(200);
+  });
 it('CP-I06 muestra perfil autenticado y permite actualizar nombre', async () => {
   expect((await request(app).get('/api/perfil').set(auth()).expect(200)).body.email).toBe(cred.email);
   expect((await request(app).patch('/api/perfil').set(auth()).send({ nombre: 'Ana María' }).expect(200)).body.nombre).toBe('Ana María');
@@ -44,15 +47,21 @@ it('CP-I06 muestra perfil autenticado y permite actualizar nombre', async () => 
 it('CP-S03 actividad registra la creación y cambios', async () => {
   const r = await request(app).get('/api/actividad').set(auth()).expect(200);
   expect(r.body.map((a: { detalle: string }) => a.detalle)).toContain('Incidencia creada');
+  const fechas = r.body.map((a: { fecha: string }) => Date.parse(a.fecha));
+  expect(fechas).toEqual([...fechas].sort((a, b) => b - a));
 });
 it('CP-N05 rechaza un nombre de perfil vacío', async () => {
   await request(app).patch('/api/perfil').set(auth()).send({ nombre: ' ' }).expect(400);
+  expect((await request(app).get('/api/perfil').set(auth())).body.nombre).toBe('Ana María');
 });
 it('CP-S05 rechaza registro duplicado', async () => {
   await request(app).post('/api/registro').send(cred).expect(409);
 });
 it('CP-N06 rechaza la creación de incidencia sin título', async () => {
+  const contar = async () => (await db.query('SELECT count(*)::int AS n FROM incidencias')).rows[0].n;
+  const antes = await contar();
   await request(app).post('/api/incidencias').set(auth()).send({ titulo: ' ', prioridad: 'alta' }).expect(400);
+  expect(await contar()).toBe(antes);
 });
 it('CP-S06 filtros entrega resultados de la prioridad solicitada', async () => {
   const r = await request(app).get('/api/incidencias?prioridad=alta').set(auth()).expect(200);
@@ -108,6 +117,28 @@ it('CP-I09 desactivar usuario revoca sesiones y conserva incidencias e historial
   expect((await request(app).get(`/api/incidencias/${issue.id}/historial`).set(auth()).expect(200)).body.length).toBeGreaterThan(1);
   await request(app).patch(`/api/admin/usuarios/${luis.id}`).set(auth()).send({ activo: true }).expect(200);
   await request(app).post('/api/login').send({ email: 'luis@test.com', password: 'Clave12345' }).expect(200);
+});
+it('CP-I10 editar solo la descripción queda registrado en el historial', async () => {
+  const { body: { id: n } } = await request(app).post('/api/incidencias').set(auth())
+    .send({ titulo: 'Impresora', prioridad: 'baja', descripcion: 'No enciende' }).expect(201);
+  await request(app).patch(`/api/incidencias/${n}`).set(auth()).send({ descripcion: 'Atasco de papel' }).expect(200);
+  const h = (await request(app).get(`/api/incidencias/${n}/historial`).set(auth()).expect(200)).body;
+  expect(h.at(-1).detalle).toBe('Edición: descripción "No enciende" → "Atasco de papel"');
+});
+it('CP-N08 no se asigna una incidencia a un usuario desactivado', async () => {
+  const luis = (await db.query('SELECT id FROM usuarios WHERE email=$1', ['luis@test.com'])).rows[0];
+  const ruta = `/api/incidencias/${id}/responsable`;
+  await request(app).delete(`/api/admin/usuarios/${luis.id}`).set(auth()).expect(200);
+  const r = await request(app).put(ruta).set(auth()).send({ responsableId: luis.id }).expect(400);
+  expect(r.body.error).toContain('desactivado');
+  expect((await request(app).get(`/api/incidencias/${id}`).set(auth())).body.responsableId).toBeUndefined();
+  await request(app).patch(`/api/admin/usuarios/${luis.id}`).set(auth()).send({ activo: true }).expect(200);
+  await request(app).put(ruta).set(auth()).send({ responsableId: luis.id }).expect(204);
+});
+it('CP-N09 los filtros no válidos responden 400 y los vacíos se ignoran', async () => {
+  for (const q of ['estado=foo', 'prioridad=urgente', 'estado=pendiente&estado=cerrada', 'responsableId=abc'])
+    await request(app).get(`/api/incidencias?${q}`).set(auth()).expect(400);
+  expect((await request(app).get('/api/incidencias?estado=&prioridad=').set(auth()).expect(200)).body.length).toBeGreaterThan(0);
 });
 it('CP-S01 /health responde', async () => { await request(app).get('/health').expect(200); });
 it('CP-S02 cerrar sesión invalida el token', async () => {

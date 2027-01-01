@@ -46,7 +46,7 @@ export class RepositorioPg implements Repositorio {
     finally { c.release(); }
   }
   async eliminar(id: number) { await this.db.query('DELETE FROM incidencias WHERE id=$1', [id]); }
-  async usuarioExiste(id: number) {
-    return !!(await this.db.query('SELECT 1 FROM usuarios WHERE id=$1', [id])).rowCount;
+  async usuarioActivo(id: number) {
+    return !!(await this.db.query('SELECT 1 FROM usuarios WHERE id=$1 AND activo=TRUE', [id])).rowCount;
   }
 }
